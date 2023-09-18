@@ -1,4 +1,4 @@
-# Product name (e.g. MediaLibrary)
+# Travellers
 
 > Project vision.
 
