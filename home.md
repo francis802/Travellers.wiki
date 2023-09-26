@@ -11,14 +11,14 @@
 
 ## Artefacts Checklist
 
-* The artefacts checklist is available at: <docs.google.com/spreadsheets @ g.uporto>
+* The artefacts checklist is available at: https://docs.google.com/spreadsheets/d/1nYNhO2xZqv5mjH0ppQkET0PmGrxZkMGULmzIojvfhT8/edit?usp=sharing
+
 
 ## Team
 
-* Group member 1 name, email
-* Group member 2 name, email
-* Group member 3 name, email
-* Group member 4 name, email
+* António Romão, up202108704@up.pt
+* Francisco Campos, up202108735@up.pt
+* Henriquer Pinheiro, up202108879@up.pt
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2346, 26/09/2023
