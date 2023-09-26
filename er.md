@@ -51,7 +51,79 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 
 #### 2.2. Actor 2
 
-#### 2.N. Actor n
+#### 2.4. Group Owner
+#### 2.2.4 Group Owner
+
+<table>
+<tr>
+<td>
+
+**Identifier**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+<tr>
+<td>US 				</td>
+<td>Edit Group Information</td>
+<td>high</td>
+<td>
+As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
+</td>
+</tr>
+<tr>
+<td>US 				</td>
+<td>Remove member</td>
+<td>high</td>
+<td>
+As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
+</td>
+</tr>
+<tr>
+<td>US				</td>
+<td>Add to group</td>
+<td>medium</td>
+<td>
+As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
+</td>
+</tr>
+<tr>
+<td>US 				</td>
+<td>Remove post from group</td>
+<td>medium</td>
+<td>
+As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
+</td>
+</tr>
+<tr>
+<td>US </td>
+<td>Give Ownership</td>
+<td>medium</td>
+<td>
+As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
+</td>
+</tr>
+<tr>
+<td>US				</td>
+<td>Request New Location Creation Notification</td>
+<td>medium</td>
+<td>
+As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
+</td>
+</tr>
+</table>
+
+Table 5: Group owner user stories
 
 
 ### 3. Supplementary Requirements
