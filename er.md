@@ -17,15 +17,23 @@
 
 > Brief presentation of the artifact goals.
 
-
 ### 1. Actors
 For the *Travellers* system, the actors are represented in Figure 1 and described in Table 1.
+
 <div align="center">
   <img src="./uploads/e3184b330a253aeb3d455c81f76fd30f/travellers-actors.png" />
 </div>
 <div align="center">Figure 1: Travellers Actors</div>
 
-> Table identifying actors, including a brief description.
+| Identifier | Description |
+|-|-|
+| User | |
+| Visitor | |
+| Traveller | |
+| Group Owner | |
+| Group Member | |
+| Admin | |
+| OAuth API | |
 
 
 
@@ -90,7 +98,8 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP2346, 26/09/2023
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
+* Francisco Campos, up202108735@up.pt (Editor)
+* Henrique Pinheiro, up202108879@up.pt
+* António Romão, up202108704@up.pt
