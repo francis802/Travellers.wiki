@@ -2,12 +2,17 @@
 
 > Project vision.
 
-## A1: Project Name
+## A1: Travellers
 
-> Goals, business context and environment.  
-> Motivation.  
-> Main features.  
-> User profiles.
+Travellers is a web-system currently in the process of developing. This product is designed with individual users in mind, catering to those who wish to share their travel experiences and discover what fellow travellers are doing in specific cities or countries.
+
+The primary aim of this project is to create a social media website that serves as a global hub for travellers around the world, allowing them to connect and exchange their individual experiences. Users have the ability to share their travel stories, access content related to the countries they are visiting, and communicate with both local residents and fellow travellers.
+
+The user base is categorized into distinct groups, each assigned specific permissions and roles. A dedicated team of administrators is responsible for supervising the website, equipped with the authority to manage user accounts and posts, thereby ensuring an enjoyable and secure experience for all users.
+
+Visitors to the platform have access to the registration and login pages, as well as static pages. Registered users, on the other hand, possess several privileges, including the ability to search, join, and contribute content to various groups. They can also propose the creation of new groups, with group owners having full control over group activities. Furthermore, registered users can track the activities of other users within the community.
+
+The platform will feature a responsive design, ensuring users enjoy a seamless browsing experience, regardless of their device, whether it be a desktop computer, tablet, or smartphone. The product will prioritize user-friendly navigation and deliver an exceptional overall user experience. 
 
 
 ---
@@ -46,7 +51,21 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 
 #### 2.1. User
 
+
+
 #### 2.2. Visitor
+
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US|Registration|High|As a visitor, I want to be able to register for an account in the system by providing my information, including a valid email address and a secure password, to create a new account and access the system's services.
+|US|Log-in|High|As a visitor, I want the ability to log into the system by providing my credentials so that I can access my account and its features securely.
+|US|OAuth API Registration|Low|As a visitor, I want to register in Travellers using my Google account, so that I don't have to create a new account just to access the website.
+|US|OAuth API Log-in|Low|As a visitor, I want to log-in in Travellers using my Google account, so that I can acess the system's services.
+|US|Password Recovery|Medium|As a visitor, I want the ability to recover my forgotten password so that I can regain access to my account in case I forget my password. 
+
+<div align="center">
+Table 3: Visitor user stories
+</div>
 
 #### 2.3. Traveller
 
