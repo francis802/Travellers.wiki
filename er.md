@@ -123,5 +123,5 @@ Changes made to the first submission:
 GROUP2346, 26/09/2023
 
 * Francisco Campos, up202108735@up.pt (Editor)
-* Henrique Pinheiro, up202108879@up.pt
 * António Romão, up202108704@up.pt
+* Henrique Pinheiro, up202108879@up.pt
