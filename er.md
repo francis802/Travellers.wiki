@@ -19,9 +19,15 @@
 
 
 ### 1. Actors
+For the *Travellers* system, the actors are represented in Figure 1 and described in Table 1.
+<div align="center">
+  <img src="./uploads/e3184b330a253aeb3d455c81f76fd30f/travellers-actors.png" />
+</div>
+<div align="center">Figure 1: Travellers Actors</div>
 
-> Diagram identifying actors and their relationships.  
 > Table identifying actors, including a brief description.
+
+
 
 
 ### 2. User Stories
@@ -88,4 +94,3 @@ GROUPYYgg, DD/MM/20YY
 
 * Group member 1 name, email (Editor)
 * Group member 2 name, email
-* ...
