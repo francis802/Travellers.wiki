@@ -69,6 +69,20 @@ Table 3: Visitor user stories
 
 #### 2.3. Traveller
 
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US|Delete Account|Medium|As a traveller, I want the option to delete my account, so that I can permanently remove my presence from the system when I no longer wish to use it.
+|US|View my profile|High|As a traveller, I want the ability to view my profile information so that I can see and review the details associated with my account, such as my personal information and settings.
+|US|Edit profile|High|As a traveller, I want to be able to edit my profile details so that I can keep my information up-to-date and accurate, including my personal information, contact details, and preferences.
+|US|Support Profile Picture|Medium|As a traveller, I want the option to upload and set a profile picture so that I can personalize my profile and make it more visually identifiable to others using the system.
+|US|View Personal Notifications|Medium|As a traveller, I want to view my personal notifications within the system so that I can stay informed about important updates, messages, or alerts relevant to my account and activities.
+|US|Appeal for Unblock|Low|As a traveller, I want the ability to submit an appeal to unblock my account, so that I can have my access reinstated, provide additional information, or address any issues that led to the blockage.
+|US|Exact Match Search |High|As a traveller, I want to perform an exact match search so that I can find specific items or information that exactly match the criteria I provide, ensuring precise and accurate search results.
+|US|Full-text Search|High|As a traveller, I want the capability to perform a full-text search so that I can find items or information based on keywords or phrases, allowing for broader and more comprehensive search results.
+|US|Search over Multiple Attributes|Medium|As a traveller, I want to be able to search over multiple attributes or fields in the system so that I can narrow down my search by specifying criteria across various aspects, such as name, location, date, and more.
+|US|Search Filters|Medium|As a traveller, I want access to search filters so that I can refine my search results by applying filters such as date range, category, location, and other relevant attributes, making it easier to find what I need.
+|US|Ordering of Results|Low|As a traveller, I want the option to order or sort search results so that I can arrange them in a way that is most useful to me, such as by relevance, date, popularity, or other relevant criteria. This helps me quickly identify the most relevant information.
+
 #### 2.4. Group Owner
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
