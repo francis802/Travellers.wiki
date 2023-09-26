@@ -23,17 +23,21 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 <div align="center">
   <img src="./uploads/e3184b330a253aeb3d455c81f76fd30f/travellers-actors.png" />
 </div>
+
 <div align="center">Figure 1: Travellers Actors</div>
+<br/>
 
 | Identifier | Description |
 |-|-|
-| User | |
-| Visitor | |
-| Traveller | |
-| Group Owner | |
-| Group Member | |
-| Admin | |
-| OAuth API | |
+| User | Common user, which has access to generic information of the website (about us, contact us, ...). It must be signed in to have acess to the feed|
+| Visitor | User which has not logged in or created an account yet. It can only access the generic pages and login/register pages|
+| Traveller | Authorized user, which has acess to all common functionalities of Travellers: have a personalized feed, post content, comment on other's posts, enter groups, ...|
+| Group Owner | Traveller which has created a group (with the authorization of one admin). He can manage the group content and its members|
+| Group Member | Traveller which has entered a group|
+| Admin | Authenticated user that is responsible for the management of all travellers, and moderation of all the social network |
+| OAuth API | External OAuth API that can be used to register or authenticate into the system. |
+
+<div align="center">Figure 1: Travellers Actors Description</div>
 
 
 
