@@ -47,12 +47,13 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 > User stories organized by actor.  
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
-#### 2.1. Actor 1
+#### 2.1. User
 
-#### 2.2. Actor 2
+#### 2.2. Visitor
+
+#### 2.3. Traveller
 
 #### 2.4. Group Owner
-#### 2.2.4 Group Owner
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
@@ -67,6 +68,9 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 Table 5: Group owner user stories
 </div>
 
+#### 2.5. Group Member
+
+#### 2.6. Admin
 
 ### 3. Supplementary Requirements
 
