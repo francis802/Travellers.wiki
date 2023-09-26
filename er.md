@@ -51,7 +51,18 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 
 #### 2.1. User
 
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US|||
+|US|||
+|US|||
+|US|||
+|US|||
+|US|||
 
+<div align="center">
+Table 2: User user stories
+</div>
 
 #### 2.2. Visitor
 
@@ -83,6 +94,10 @@ Table 3: Visitor user stories
 |US|Search Filters|Medium|As a traveller, I want access to search filters so that I can refine my search results by applying filters such as date range, category, location, and other relevant attributes, making it easier to find what I need.
 |US|Ordering of Results|Low|As a traveller, I want the option to order or sort search results so that I can arrange them in a way that is most useful to me, such as by relevance, date, popularity, or other relevant criteria. This helps me quickly identify the most relevant information.
 
+<div align="center">
+Table 4: Traveller user stories
+</div>
+
 #### 2.4. Group Owner
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
@@ -99,6 +114,10 @@ Table 5: Group owner user stories
 </div>
 
 #### 2.5. Group Member
+
+<div align="center">
+Table 6: Group Member user stories
+</div>
 
 #### 2.6. Admin
 
