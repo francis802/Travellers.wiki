@@ -27,7 +27,7 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 <div align="center">Figure 1: Travellers Actors</div>
 <br/>
 
-| Identifier | Description |
+| <div align="center">Identifier</div> | <div align="center">Description</div> |
 |-|-|
 | User | Common user, which has access to generic information of the website (about us, contact us, ...). It must be signed in to have acess to the feed|
 | Visitor | User which has not logged in or created an account yet. It can only access the generic pages and login/register pages|
@@ -54,76 +54,18 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 #### 2.4. Group Owner
 #### 2.2.4 Group Owner
 
-<table>
-<tr>
-<td>
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US|Edit Group Information|high|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
+|US|Remove member|high|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
+|US|Add to group|medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
+|US|Remove post from group|medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
+|US|Give Ownership|medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
+|US|Request New Location Creation Notification|medium|As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
 
-**Identifier**
-</td>
-<td>
-
-**Name**
-</td>
-<td>
-
-**Priority**
-</td>
-<td>
-
-**Description**
-</td>
-</tr>
-<tr>
-<td>US 				</td>
-<td>Edit Group Information</td>
-<td>high</td>
-<td>
-As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
-</td>
-</tr>
-<tr>
-<td>US 				</td>
-<td>Remove member</td>
-<td>high</td>
-<td>
-As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
-</td>
-</tr>
-<tr>
-<td>US				</td>
-<td>Add to group</td>
-<td>medium</td>
-<td>
-As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
-</td>
-</tr>
-<tr>
-<td>US 				</td>
-<td>Remove post from group</td>
-<td>medium</td>
-<td>
-As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
-</td>
-</tr>
-<tr>
-<td>US </td>
-<td>Give Ownership</td>
-<td>medium</td>
-<td>
-As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
-</td>
-</tr>
-<tr>
-<td>US				</td>
-<td>Request New Location Creation Notification</td>
-<td>medium</td>
-<td>
-As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
-</td>
-</tr>
-</table>
-
+<div align="center">
 Table 5: Group owner user stories
+</div>
 
 
 ### 3. Supplementary Requirements
