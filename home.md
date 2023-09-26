@@ -18,7 +18,7 @@
 
 * António Romão, up202108704@up.pt
 * Francisco Campos, up202108735@up.pt
-* Henriquer Pinheiro, up202108879@up.pt
+* Henrique Pinheiro, up202108879@up.pt
 
 ***
 GROUP2346, 26/09/2023
