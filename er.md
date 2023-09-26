@@ -21,7 +21,7 @@
 For the *Travellers* system, the actors are represented in Figure 1 and described in Table 1.
 
 <div align="center">
-  <img src="./uploads/e3184b330a253aeb3d455c81f76fd30f/travellers-actors.png" />
+  <img src="./uploads/c4d283f7a3fcd1df8c957730770437b7/final-travellers-actors.png" />
 </div>
 
 <div align="center">Figure 1: Travellers Actors</div>
@@ -33,14 +33,11 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 | Visitor | User which has not logged in or created an account yet. It can only access the generic pages and login/register pages|
 | Traveller | Authorized user, which has acess to all common functionalities of Travellers: have a personalized feed, post content, comment on other's posts, enter groups, ...|
 | Group Owner | Traveller which has created a group (with the authorization of one admin). He can manage the group content and its members|
-| Group Member | Traveller which has entered a group|
-| Admin | Authenticated user that is responsible for the management of all travellers, and moderation of all the social network |
-| OAuth API | External OAuth API that can be used to register or authenticate into the system. |
+| Group Member | Traveller which has entered a group. He is able to see specific content from the group he's entered, and post content related to the group.|
+| Admin | Authenticated user that is responsible for the management of all travellers, and moderation of all the social network. He can also post and use the website like a traveller |
+| OAuth API | External OAuth API that can be employed for system registration or user authentication. |
 
 <div align="center">Figure 1: Travellers Actors Description</div>
-
-
-
 
 ### 2. User Stories
 
@@ -57,12 +54,12 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|Edit Group Information|high|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
-|US|Remove member|high|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
-|US|Add to group|medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
-|US|Remove post from group|medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
-|US|Give Ownership|medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
-|US|Request New Location Creation Notification|medium|As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
+|US|Edit Group Information|High|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
+|US|Remove member|High|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
+|US|Add to group|Medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
+|US|Remove post from group|Medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
+|US|Give Ownership|Medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
+|US|Request New Location Creation Notification|Medium|As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
 
 <div align="center">
 Table 5: Group owner user stories
@@ -71,6 +68,20 @@ Table 5: Group owner user stories
 #### 2.5. Group Member
 
 #### 2.6. Admin
+
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US|Administrator Account Management|Medium|As an Administrator, I want to have my own secure account on the system, so that I can access administrative tools and functions necessary for managing the platform effectively.
+|US|User Account Administration|High|As an Administrator, I want the ability to search for user accounts, view user details, edit user information, and create new user accounts when necessary, so that efficient management of user data and accounts on the platform is guaranteed.
+|US|User Account Blocking and Unblocking|Medium|As an Administrator, I want the capability to block or unblock user accounts as needed, so that i can enforce user restrictions or grant access based on specific circumstances or policy violations.
+|US|User Account Deletion|Medium|As an Administrator, I want to be able to delete user accounts when necessary, so that I can ensure that inactive or problematic accounts are removed from the system to maintain platform integrity and security.
+|US|Remove group|Low|As an Administrator, I want the ability to remove a country or city from the platform, so that I'm allowed to eliminate invalid or inappropriate content.
+|US|Approve group proposals|Medium|As an Administrator, I want to be able to approve proposals for new countries or cities submitted by authenticated users, so that I can enable the addition of these locations to the platform.
+|US|User Membership promotion|Low|As an Administrator, I want to be able to promote other user to the status of Admin or Group Owner, so that I can have more human resources taking care of the logistics of the social network.
+
+<div align="center">
+Table 7: Admin user stories
+</div>
 
 ### 3. Supplementary Requirements
 
