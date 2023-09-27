@@ -20,7 +20,7 @@ The platform will feature a responsive design, ensuring users enjoy a seamless b
 
 ## A2: Actors and User stories
 
-> Brief presentation of the artifact goals.
+This artifact contains the specification of the actors and their user stories, so *Travellers* has an agile documentation of the project's requeriments
 
 ### 1. Actors
 For the *Travellers* system, the actors are represented in Figure 1 and described in Table 1.
@@ -30,7 +30,6 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 </div>
 
 <div align="center">Figure 1: Travellers Actors</div>
-<br/>
 
 | <div align="center">Identifier</div> | <div align="center">Description</div> |
 |-|-|
@@ -42,12 +41,11 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 | Admin | Authenticated user that is responsible for the management of all travellers, and moderation of all the social network. He can also post and use the website like a traveller |
 | OAuth API | External OAuth API that can be employed for system registration or user authentication. |
 
-<div align="center">Figure 1: Travellers Actors Description</div>
+<div align="center">Table 1: Travellers Actors Description</div>
 
 ### 2. User Stories
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
+For *Travellers*, consider the following user stories, divided by each main actor.
 
 #### 2.1. User
 
@@ -198,6 +196,11 @@ Table 7: Admin user stories
 > Each page must be identified in the sitemap.  
 > Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
 
+<div align="center">
+  <img src="./uploads/cf59af3389a74130b9b99fab6c43e3a1/sitemap.png" />
+</div>
+
+<div align="center">Figure 1: Travellers Sitemap</div>
 
 ### 2. Wireframes
 
