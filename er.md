@@ -172,9 +172,6 @@ Table 7: Admin user stories
 
 ### 3. Supplementary Requirements
 
-> Section including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
-
 #### 3.1. Business rules
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
@@ -208,25 +205,19 @@ Table 9: Travellers Technical Requirements
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
 |-|-|-|
 |C01||
-
 <div align="center">
 Table 10: Travellers Restrictions
 </div>
-
 
 ---
 
 
 ## A3: Information Architecture
 
-> Brief presentation of the artifact goals.
+This document provides an overview of the Travellers' information structure, aiding in user requirement identification and UI design testing through sitemaps and wireframes.
 
 
 ### 1. Sitemap
-
-> Sitemap presenting the overall structure of the web application.  
-> Each page must be identified in the sitemap.  
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
 
 <div align="center">
   <img src="./uploads/9b001581b8bcc169c4426e9e1e63f60e/sitemap-final.png" />
