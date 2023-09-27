@@ -53,12 +53,14 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|Placeholders in Help Form|Medium|As a user, I want to see placeholders in help form so that I can understand the expected format or content for each input field, making it easier for me to provide the relevant information when submitting my questions or feedback.
-|US|Contextual Error Messages|Medium|As a user, I want to receive contextual error messages when I do something wrong in the website, or incomplete/incorrect information, so that I can quickly identify and understand the issues and correct them as needed.
-|US|Contextual Help|Medium|As a user, I want access to contextual help within the system so that I can receive relevant guidance or information based on my current context or the task I'm trying to accomplish, enhancing my overall user experience and making it easier to use the system effectively.
-|US|Consult About Us|Medium|As a user, I want to access an "About Us" section in the system so that I can learn more about the organization, its mission, history, and the people behind it, helping me to better understand the context and purpose of the system.
-|US|Visit Main Features Page|Medium|As a user, I want to view a list of the main features and functionalities of the system so that I can quickly grasp the capabilities it offers and determine if it meets my needs and expectations.
-|US|Visit FAQ/Help Page|Medium|As a user, I want to access a Frequently Asked Questions (FAQ) section in the system so that I can find answers to common questions and troubleshoot issues on my own, improving my user experience and reducing the need for support.
+|US01|Placeholders in Help Form|Medium|As a user, I want to see placeholders in help form so that I can understand the expected format or content for each input field, making it easier for me to provide the relevant information when submitting my questions or feedback.
+|US02|Contextual Error Messages|Medium|As a user, I want to receive contextual error messages when I do something wrong in the website, or incomplete/incorrect information, so that I can quickly identify and understand the issues and correct them as needed.
+|US03|Contextual Help|Medium|As a user, I want access to contextual help within the system so that I can receive relevant guidance or information based on my current context or the task I'm trying to accomplish, enhancing my overall user experience and making it easier to use the system effectively.
+|US04|Consult About Us|Medium|As a user, I want to access an "About Us" section in the system so that I can learn more about the organization, its mission, history, and the people behind it, helping me to better understand the context and purpose of the system.
+|US05|Visit Main Features Page|Medium|As a user, I want to view a list of the main features and functionalities of the system so that I can quickly grasp the capabilities it offers and determine if it meets my needs and expectations.
+|US06|Visit FAQ/Help Page|Medium|As a user, I want to access a Frequently Asked Questions (FAQ) section in the system so that I can find answers to common questions and troubleshoot issues on my own, improving my user experience and reducing the need for support.
+|US07|Responsive Design|Medium|As a user, I want the platform to be responsive so that it adapts to different devices and screen sizes, ensuring a seamless and user-friendly experience whether I'm using a computer, tablet, or smartphone.
+|US08|Visit Terms and conditions page|Low|As a user, I want to access and review the terms and conditions of using the platform so that I can understand the rules, guidelines, and legal obligations associated with my use of the service.
 
 <div align="center">
 Table 2: User user stories
@@ -68,11 +70,11 @@ Table 2: User user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|Registration|High|As a visitor, I want to be able to register for an account in the system by providing my information, including a valid email address and a secure password, to create a new account and access the system's services.
-|US|Log-in|High|As a visitor, I want the ability to log into the system by providing my credentials so that I can access my account and its features securely.
-|US|Password Recovery|Medium|As a visitor, I want the ability to recover my forgotten password so that I can regain access to my account in case I forget my password. 
-|US|OAuth API Registration|Low|As a visitor, I want to register in Travellers using my Google account, so that I don't have to create a new account just to access the website.
-|US|OAuth API Log-in|Low|As a visitor, I want to log-in in Travellers using my Google account, so that I can acess the system's services.
+|US09|Registration|High|As a visitor, I want to be able to register for an account in the system by providing my information, including a valid email address and a secure password, to create a new account and access the system's services.
+|US10|Log-in|High|As a visitor, I want the ability to log into the system by providing my credentials so that I can access my account and its features securely.
+|US11|Password Recovery|Medium|As a visitor, I want the ability to recover my forgotten password so that I can regain access to my account in case I forget my password. 
+|US12|OAuth API Registration|Low|As a visitor, I want to register in Travellers using my Google account, so that I don't have to create a new account just to access the website.
+|US13|OAuth API Log-in|Low|As a visitor, I want to log-in in Travellers using my Google account, so that I can acess the system's services.
 
 <div align="center">
 Table 3: Visitor user stories
@@ -82,43 +84,45 @@ Table 3: Visitor user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|View my profile|High|As a traveller, I want the ability to view my profile information so that I can see and review the details associated with my account, such as my personal information and settings.
-|US|Edit profile|High|As a traveller, I want to be able to edit my profile details so that I can keep my information up-to-date and accurate, including my personal information, contact details, and preferences.
-|US|Exact Match Search |High|As a traveller, I want to perform an exact match search so that I can find specific items or information that exactly match the criteria I provide, ensuring precise and accurate search results.
-|US|Full-text Search|High|As a traveller, I want the capability to perform a full-text search so that I can find items or information based on keywords or phrases, allowing for broader and more comprehensive search results.
-|US|View Public Timeline|High|As a traveller, I want the ability to view the public timeline of activities or posts within the system so that I can stay updated on what's happening and engage with content from other users.
-|US|View Public Profiles|High|As a traveller, I want to be able to view public profiles of other users so that I can learn more about their activities, interests, and contributions within the system, facilitating better connections and engagement.
-|US|Search for Public Users|High|As a traveller, I want the ability to search for public users within the system so that I can discover and connect with other users who share similar interests or expertise, enhancing my networking and interaction capabilities.
-|US|View Personalized Timeline|High|As a traveller, I want to view a personalized timeline so that I can see posts and updates that match my interests and connections within the system, ensuring a more engaging and relevant experience.
-|US|View User Profiles|High|As a traveller, I want to be able to view user profiles so that I can learn more about other users, their activities, and interests, allowing me to connect and engage effectively.
-|US|Create Post|High|As a traveller, I want to create and publish posts so that I can share my thoughts, content, and updates with others on the platform, facilitating communication and engagement.
-|US|Edit Post|High|As a traveller, I want the ability to edit a post that I've previously made so that I can update the content or correct any errors, ensuring that my posts remain accurate and relevant.
-|US|Delete Post|High|As a traveller, I want the option to delete a post that I've created so that I can remove content that is no longer relevant or that I wish to take down, maintaining control over my posts.
-|US|Edit Comment|Medium|As a traveller, I want to be able to edit a comment that I've previously made on a post so that I can correct mistakes or provide additional information, improving the quality of my contributions and interactions.
-|US|Delete Comment|Medium|As a traveller, I want the option to delete a comment that I've posted on a post so that I can remove comments that are no longer relevant or that I wish to retract, maintaining control over my contributions to discussions.
-|US|Likes on Own Post|Medium|As a traveller, I want the ability to like my own posts so that I can express my appreciation or support for my own content within the system.
-|US|Comments on Own Posts|Medium|As a traveller, I want to be able to comment on my own posts so that I can provide additional context, engage in discussions, or answer questions related to my own content.
-|US|Friend Requests|Medium|As a traveller, I want the option to send friend requests to other users within the system so that I can establish connections and expand my network of contacts for social interactions and networking.
-|US|Delete Account|Medium|As a traveller, I want the option to delete my account, so that I can permanently remove my presence from the system when I no longer wish to use it.
-|US|Support Profile Picture|Medium|As a traveller, I want the option to upload and set a profile picture so that I can personalize my profile and make it more visually identifiable to others using the system.
-|US|View Personal Notifications|Medium|As a traveller, I want to view my personal notifications within the system so that I can stay informed about important updates, messages, or alerts relevant to my account and activities.
-|US|Search over Multiple Attributes|Medium|As a traveller, I want to be able to search over multiple attributes or fields in the system so that I can narrow down my search by specifying criteria across various aspects, such as name, location, date, and more.
-|US|Search Filters|Medium|As a traveller, I want access to search filters so that I can refine my search results by applying filters such as date range, category, location, and other relevant attributes, making it easier to find what I need.
-|US|Search for Posts, Comments, Groups and Users|Medium|As a traveller, I want the ability to search for posts, comments, groups, and users within the system so that I can find relevant content, connect with others, and explore the platform more efficiently.
-|US|Send Friend Requests|Medium|As a traveller, I want to send friend requests so that I can establish connections with other users on the platform and expand my network of contacts.
-|US|Manage Received Friend Requests|Medium|As a traveller, I want to be able to manage and respond to friend requests that I receive from other users, so that I can control my connections effectively.
-|US|Manage Friends|Medium|As a traveller, I want to manage my list of friends so that I can add or remove friends as needed, maintaining a curated and relevant social network.
-|US|Comment on Posts|Medium|As a traveller, I want to be able to comment on posts made by others so that I can engage in discussions, provide feedback, and participate in conversations.
-|US|React to Post|Medium|As a traveller, I want to have the option to react to posts, so that I to express my thoughts and feelings on the content.
-|US|React to Comment|Medium|As a traveller, I want to be able to react to comments on posts so that I can engage with the discussions and express my agreement, disagreement, or appreciation.
-|US|Create Group|Medium|As a traveller, I want to create groups within the system so that I can gather like-minded individuals around specific topics or interests, fostering communities and discussions.
-|US|Manage Group Invitations|Medium|As a traveller, I want to manage invitations to join groups so that I can accept or decline them as needed, so that I can participate in the groups that align with my interests.
-|US|View Friends’ Feed|Low|As a traveller, I want to view a feed that displays updates and posts from my friends so that I can stay connected with their activities and updates, even though it is of lower priority.
-|US|Tag Friends in Post|Low|As a traveller, I want to have the ability to tag friends in my posts so that I can mention or involve them in discussions, although this feature is of lower priority.
-|US|Request to Join Public Group|Low|As a traveller, I want to be able to request to join public groups that interest me, even though it is of lower priority, to explore and participate in relevant communities.
-|US|Ordering of Results|Low|As a traveller, I want the option to order or sort search results so that I can arrange them in a way that is most useful to me, such as by relevance, date, popularity, or other relevant criteria. This helps me quickly identify the most relevant information.
-|US|Appeal for Unblock|Low|As a traveller, I want the ability to submit an appeal to unblock my account, so that I can have my access reinstated, provide additional information, or address any issues that led to the blockage.
-|US|Manage Post Visibility|Low|As a traveller, I want to have the capability to manage the visibility of my posts, controlling who can see them and when, ensuring that I can share content with the right audience at the right time.
+|US14|View my profile|High|As a traveller, I want the ability to view my profile information so that I can see and review the details associated with my account, such as my personal information and settings.
+|US15|Edit profile|High|As a traveller, I want to be able to edit my profile details so that I can keep my information up-to-date and accurate, including my personal information, contact details, and preferences.
+|US16|Exact Match Search |High|As a traveller, I want to perform an exact match search so that I can find specific items or information that exactly match the criteria I provide, ensuring precise and accurate search results.
+|US17|Full-text Search|High|As a traveller, I want the capability to perform a full-text search so that I can find items or information based on keywords or phrases, allowing for broader and more comprehensive search results.
+|US18|View Public Timeline|High|As a traveller, I want the ability to view the public timeline of activities or posts within the system so that I can stay updated on what's happening and engage with content from other users.
+|US19|View Public Profiles|High|As a traveller, I want to be able to view public profiles of other users so that I can learn more about their activities, interests, and contributions within the system, facilitating better connections and engagement.
+|US20|Search for Public Users|High|As a traveller, I want the ability to search for public users within the system so that I can discover and connect with other users who share similar interests or expertise, enhancing my networking and interaction capabilities.
+|US21|View Personalized Timeline|High|As a traveller, I want to view a personalized timeline so that I can see posts and updates that match my interests and connections within the system, ensuring a more engaging and relevant experience.
+|US22|View User Profiles|High|As a traveller, I want to be able to view user profiles so that I can learn more about other users, their activities, and interests, allowing me to connect and engage effectively.
+|US23|Create Post|High|As a traveller, I want to create and publish posts so that I can share my thoughts, content, and updates with others on the platform, facilitating communication and engagement.
+|US24|Edit Post|High|As a traveller, I want the ability to edit a post that I've previously made so that I can update the content or correct any errors, ensuring that my posts remain accurate and relevant.
+|US25|Delete Post|High|As a traveller, I want the option to delete a post that I've created so that I can remove content that is no longer relevant or that I wish to take down, maintaining control over my posts.
+|US26|Edit Comment|Medium|As a traveller, I want to be able to edit a comment that I've previously made on a post so that I can correct mistakes or provide additional information, improving the quality of my contributions and interactions.
+|US27|Delete Comment|Medium|As a traveller, I want the option to delete a comment that I've posted on a post so that I can remove comments that are no longer relevant or that I wish to retract, maintaining control over my contributions to discussions.
+|US28|Likes on Own Post|Medium|As a traveller, I want the ability to like my own posts so that I can express my appreciation or support for my own content within the system.
+|US29|Comments on Own Posts|Medium|As a traveller, I want to be able to comment on my own posts so that I can provide additional context, engage in discussions, or answer questions related to my own content.
+|US30|Friend Requests|Medium|As a traveller, I want the option to send friend requests to other users within the system so that I can establish connections and expand my network of contacts for social interactions and networking.
+|US31|Delete Account|Medium|As a traveller, I want the option to delete my account, so that I can permanently remove my presence from the system when I no longer wish to use it.
+|US32|Support Profile Picture|Medium|As a traveller, I want the option to upload and set a profile picture so that I can personalize my profile and make it more visually identifiable to others using the system.
+|US33|View Personal Notifications|Medium|As a traveller, I want to view my personal notifications within the system so that I can stay informed about important updates, messages, or alerts relevant to my account and activities.
+|US34|Search over Multiple Attributes|Medium|As a traveller, I want to be able to search over multiple attributes or fields in the system so that I can narrow down my search by specifying criteria across various aspects, such as name, location, date, and more.
+|US35|Search Filters|Medium|As a traveller, I want access to search filters so that I can refine my search results by applying filters such as date range, category, location, and other relevant attributes, making it easier to find what I need.
+|US36|Search for Posts, Comments, Groups and Users|Medium|As a traveller, I want the ability to search for posts, comments, groups, and users within the system so that I can find relevant content, connect with others, and explore the platform more efficiently.
+|US37|Send Friend Requests|Medium|As a traveller, I want to send friend requests so that I can establish connections with other users on the platform and expand my network of contacts.
+|US38|Manage Received Friend Requests|Medium|As a traveller, I want to be able to manage and respond to friend requests that I receive from other users, so that I can control my connections effectively.
+|US39|Manage Friends|Medium|As a traveller, I want to manage my list of friends so that I can add or remove friends as needed, maintaining a curated and relevant social network.
+|US40|Comment on Posts|Medium|As a traveller, I want to be able to comment on posts made by others so that I can engage in discussions, provide feedback, and participate in conversations.
+|US41|React to Post|Medium|As a traveller, I want to have the option to react to posts, so that I to express my thoughts and feelings on the content.
+|US42|React to Comment|Medium|As a traveller, I want to be able to react to comments on posts so that I can engage with the discussions and express my agreement, disagreement, or appreciation.
+|US43|Create Group|Medium|As a traveller, I want to create groups within the system so that I can gather like-minded individuals around specific topics or interests, fostering communities and discussions.
+|US44|Manage Group Invitations|Medium|As a traveller, I want to manage invitations to join groups so that I can accept or decline them as needed, so that I can participate in the groups that align with my interests.
+|US45|Local Tag|Medium|As a traveller, I want to easily identify locals from a country/city through a tag, so that I can discover places more frequented by people of said country/city.
+|US46|Report Abuse|Medium|As a traveller, I want to be able to report instances of abuse, harassment, or inappropriate content within the system so that I can help maintain a safe and respectful community for all users.
+|US47|View Friends’ Feed|Low|As a traveller, I want to view a feed that displays updates and posts from my friends so that I can stay connected with their activities and updates, even though it is of lower priority.
+|US48|Tag Friends in Post|Low|As a traveller, I want to have the ability to tag friends in my posts so that I can mention or involve them in discussions, although this feature is of lower priority.
+|US49|Request to Join Public Group|Low|As a traveller, I want to be able to request to join public groups that interest me, even though it is of lower priority, to explore and participate in relevant communities.
+|US50|Ordering of Results|Low|As a traveller, I want the option to order or sort search results so that I can arrange them in a way that is most useful to me, such as by relevance, date, popularity, or other relevant criteria. This helps me quickly identify the most relevant information.
+|US51|Appeal for Unblock|Low|As a traveller, I want the ability to submit an appeal to unblock my account, so that I can have my access reinstated, provide additional information, or address any issues that led to the blockage.
+|US52|Manage Post Visibility|Low|As a traveller, I want to have the capability to manage the visibility of my posts, controlling who can see them and when, ensuring that I can share content with the right audience at the right time.
 
 <div align="center">
 Table 4: Traveller user stories
@@ -128,12 +132,12 @@ Table 4: Traveller user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|Edit Group Information|High|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
-|US|Remove member|High|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
-|US|Add to group|Medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
-|US|Remove post from group|Medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
-|US|Give Ownership|Medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
-|US|Request New Location Creation Notification|Medium|As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
+|US53|Edit Group Information|High|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
+|US54|Remove member|High|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
+|US55|Add to group|Medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
+|US56|Remove post from group|Medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
+|US57|Give Ownership|Medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
+|US58|Request New Location Creation Notification|Medium|As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
 
 <div align="center">
 Table 5: Group owner user stories
@@ -143,9 +147,10 @@ Table 5: Group owner user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|View Group’s Members|Medium|As a group member, I want to be able to view the list of members in the group so that I can see who else is part of the group and connect with other members if needed.
-|US|Post on Group|Medium|As a group member, I want the ability to post content or updates within the group so that I can share information, engage in discussions, and contribute to the group's activities and conversations.
-|US|Leave Group|Medium|As a group member, I want the option to leave the group so that I can discontinue my membership if the group is no longer relevant or if I choose to no longer participate in the group's activities.
+|US59|View Group’s Members|Medium|As a group member, I want to be able to view the list of members in the group so that I can see who else is part of the group and connect with other members if needed.
+|US60|Post on Group|Medium|As a group member, I want the ability to post content or updates within the group so that I can share information, engage in discussions, and contribute to the group's activities and conversations.
+|US61|Leave Group|Medium|As a group member, I want the option to leave the group so that I can discontinue my membership if the group is no longer relevant or if I choose to no longer participate in the group's activities.
+|US62|Group Chat|Low|As a user, I want access to a group chat feature so that I can engage in real-time conversations with multiple users within a group.
 
 <div align="center">
 Table 6: Group Member user stories
@@ -155,13 +160,13 @@ Table 6: Group Member user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|User Account Administration|High|As an Administrator, I want the ability to search for user accounts, view user details, edit user information, and create new user accounts when necessary, so that efficient management of user data and accounts on the platform is guaranteed.
-|US|Administrator Account Management|Medium|As an Administrator, I want to have my own secure account on the system, so that I can access administrative tools and functions necessary for managing the platform effectively.
-|US|User Account Blocking and Unblocking|Medium|As an Administrator, I want the capability to block or unblock user accounts as needed, so that i can enforce user restrictions or grant access based on specific circumstances or policy violations.
-|US|User Account Deletion|Medium|As an Administrator, I want to be able to delete user accounts when necessary, so that I can ensure that inactive or problematic accounts are removed from the system to maintain platform integrity and security.
-|US|Approve group proposals|Medium|As an Administrator, I want to be able to approve proposals for new countries or cities submitted by authenticated users, so that I can enable the addition of these locations to the platform.
-|US|Remove group|Low|As an Administrator, I want the ability to remove a country or city from the platform, so that I'm allowed to eliminate invalid or inappropriate content.
-|US|User Membership promotion|Low|As an Administrator, I want to be able to promote other user to the status of Admin or Group Owner, so that I can have more human resources taking care of the logistics of the social network.
+|US63|User Account Administration|High|As an Administrator, I want the ability to search for user accounts, view user details, edit user information, and create new user accounts when necessary, so that efficient management of user data and accounts on the platform is guaranteed.
+|US64|Administrator Account Management|Medium|As an Administrator, I want to have my own secure account on the system, so that I can access administrative tools and functions necessary for managing the platform effectively.
+|US65|User Account Blocking and Unblocking|Medium|As an Administrator, I want the capability to block or unblock user accounts as needed, so that i can enforce user restrictions or grant access based on specific circumstances or policy violations.
+|US66|User Account Deletion|Medium|As an Administrator, I want to be able to delete user accounts when necessary, so that I can ensure that inactive or problematic accounts are removed from the system to maintain platform integrity and security.
+|US67|Approve group proposals|Medium|As an Administrator, I want to be able to approve proposals for new countries or cities submitted by authenticated users, so that I can enable the addition of these locations to the platform.
+|US68|Remove group|Low|As an Administrator, I want the ability to remove a country or city from the platform, so that I'm allowed to eliminate invalid or inappropriate content.
+|US69|User Membership promotion|Low|As an Administrator, I want to be able to promote other user to the status of Admin or Group Owner, so that I can have more human resources taking care of the logistics of the social network.
 
 <div align="center">
 Table 7: Admin user stories
