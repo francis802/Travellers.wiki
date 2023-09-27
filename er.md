@@ -200,7 +200,7 @@ Table 7: Admin user stories
   <img src="./uploads/cf59af3389a74130b9b99fab6c43e3a1/sitemap.png" />
 </div>
 
-<div align="center">Figure 1: Travellers Sitemap</div>
+<div align="center">Figure 2: Travellers Sitemap</div>
 
 ### 2. Wireframes
 
