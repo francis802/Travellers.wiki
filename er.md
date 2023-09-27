@@ -53,12 +53,12 @@ For the *Travellers* system, the actors are represented in Figure 1 and describe
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US|||
-|US|||
-|US|||
-|US|||
-|US|||
-|US|||
+|US|Placeholders in Help Form|Medium|As a user, I want to see placeholders in help form so that I can understand the expected format or content for each input field, making it easier for me to provide the relevant information when submitting my questions or feedback.
+|US|Contextual Error Messages|Medium|As a user, I want to receive contextual error messages when I do something wrong in the website, or incomplete/incorrect information, so that I can quickly identify and understand the issues and correct them as needed.
+|US|Contextual Help|Medium|As a user, I want access to contextual help within the system so that I can receive relevant guidance or information based on my current context or the task I'm trying to accomplish, enhancing my overall user experience and making it easier to use the system effectively.
+|US|Consult About Us|Medium|As a user, I want to access an "About Us" section in the system so that I can learn more about the organization, its mission, history, and the people behind it, helping me to better understand the context and purpose of the system.
+|US|Visit Main Features Page|Medium|As a user, I want to view a list of the main features and functionalities of the system so that I can quickly grasp the capabilities it offers and determine if it meets my needs and expectations.
+|US|Visit FAQ/Help Page|Medium|As a user, I want to access a Frequently Asked Questions (FAQ) section in the system so that I can find answers to common questions and troubleshoot issues on my own, improving my user experience and reducing the need for support.
 
 <div align="center">
 Table 2: User user stories
