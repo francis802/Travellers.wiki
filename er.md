@@ -229,7 +229,7 @@ Table 10: Travellers Restrictions
 > Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
 
 <div align="center">
-  <img src="./uploads/cf59af3389a74130b9b99fab6c43e3a1/sitemap.png" />
+  <img src="./uploads/9b001581b8bcc169c4426e9e1e63f60e/sitemap-final.png" />
 </div>
 
 <div align="center">Figure 2: Travellers Sitemap</div>
