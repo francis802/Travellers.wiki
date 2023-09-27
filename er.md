@@ -93,6 +93,24 @@ Table 3: Visitor user stories
 |US|Search over Multiple Attributes|Medium|As a traveller, I want to be able to search over multiple attributes or fields in the system so that I can narrow down my search by specifying criteria across various aspects, such as name, location, date, and more.
 |US|Search Filters|Medium|As a traveller, I want access to search filters so that I can refine my search results by applying filters such as date range, category, location, and other relevant attributes, making it easier to find what I need.
 |US|Ordering of Results|Low|As a traveller, I want the option to order or sort search results so that I can arrange them in a way that is most useful to me, such as by relevance, date, popularity, or other relevant criteria. This helps me quickly identify the most relevant information.
+|US|View Public Timeline|High|As a traveller, I want the ability to view the public timeline of activities or posts within the system so that I can stay updated on what's happening and engage with content from other users.
+|US|View Public Profiles|High|As a traveller, I want to be able to view public profiles of other users so that I can learn more about their activities, interests, and contributions within the system, facilitating better connections and engagement.
+|US|Search for Public Users|High|As a traveller, I want the ability to search for public users within the system so that I can discover and connect with other users who share similar interests or expertise, enhancing my networking and interaction capabilities.
+|US|View Personalized Timeline|High|As a traveller, I want to view a personalized timeline so that I can see posts and updates that match my interests and connections within the system, ensuring a more engaging and relevant experience.
+|US|View User Profiles|High|As a traveller, I want to be able to view user profiles so that I can learn more about other users, their activities, and interests, allowing me to connect and engage effectively.
+|US|Search for Posts, Comments, Groups and Users|Medium|As a traveller, I want the ability to search for posts, comments, groups, and users within the system so that I can find relevant content, connect with others, and explore the platform more efficiently.
+|US|Send Friend Requests|Medium|As a traveller, I want to send friend requests so that I can establish connections with other users on the platform and expand my network of contacts.
+|US|Manage Received Friend Requests|Medium|As a traveller, I want to be able to manage and respond to friend requests that I receive from other users, so that I can control my connections effectively.
+|US|Manage Friends|Medium|As a traveller, I want to manage my list of friends so that I can add or remove friends as needed, maintaining a curated and relevant social network.
+|US|Create Post|High|As a traveller, I want to create and publish posts so that I can share my thoughts, content, and updates with others on the platform, facilitating communication and engagement.
+|US|Comment on Posts|Medium|As a traveller, I want to be able to comment on posts made by others so that I can engage in discussions, provide feedback, and participate in conversations.
+|US|React to Post|Medium|As a traveller, I want to have the option to react to posts, so that I to express my thoughts and feelings on the content.
+|US|React to Comment|Medium|As a traveller, I want to be able to react to comments on posts so that I can engage with the discussions and express my agreement, disagreement, or appreciation.
+|US|Create Group|Medium|As a traveller, I want to create groups within the system so that I can gather like-minded individuals around specific topics or interests, fostering communities and discussions.
+|US|Manage Group Invitations|Medium|As a traveller, I want to manage invitations to join groups so that I can accept or decline them as needed, so that I can participate in the groups that align with my interests.
+|US|View Friends’ Feed|Low|As a traveller, I want to view a feed that displays updates and posts from my friends so that I can stay connected with their activities and updates, even though it is of lower priority.
+|US|Tag Friends in Post|Low|As a traveller, I want to have the ability to tag friends in my posts so that I can mention or involve them in discussions, although this feature is of lower priority.
+|US|Request to Join Public Group|Low|As a traveller, I want to be able to request to join public groups that interest me, even though it is of lower priority, to explore and participate in relevant communities.
 
 <div align="center">
 Table 4: Traveller user stories
