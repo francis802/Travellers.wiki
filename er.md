@@ -179,7 +179,8 @@ Table 7: Admin user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
 |-|-|-|
-|BR01||
+|BR01|Data Anonymization on Account Deletion|Upon account deletion, shared user data (e.g., comments, posts, likes) must be retained within the system. However, this data should be anonymized to remove any personally identifiable information, ensuring the privacy of the user while still maintaining the integrity of shared content.
+|BR02|Profile Visibility|User profiles within the system can be configured as either public or private. Private profiles are restricted in visibility and are only accessible to the user's approved friends. Public profiles, on the other hand, are accessible to all users of the platform. This rule governs the visibility settings for user profiles.
 
 <div align="center">
 Table 8: Travellers Business Rules
@@ -188,10 +189,19 @@ Table 8: Travellers Business Rules
 #### 3.2. Technical requirements
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
 |-|-|-|
-|TR01||
+|<strong>TR01</strong>|<strong>Availability</strong>|<strong>The system is required to maintain an availability rate of 99 percent within each 24-hour period. This ensures that users can reliably access the system and its services.</strong>
+|<strong>TR02</strong>|<strong>Performance</strong>|<strong>The system is required to maintain response times shorter than 2 seconds to ensure that user attention is retained.</strong>
+|<strong>TR03</strong>|<strong>Robustness</strong>|<strong>The system must be designed and equipped to handle and continue operating seamlessly when runtime errors occur, ensuring uninterrupted service availability.</strong>
+|TR04|Scalability|The system must be designed to handle the expected growth in the number of users and their actions, allowing for efficient scaling of resources as the user base expands.
+|TR05|Accessibility|The system is mandated to guarantee accessibility to all users, irrespective of disabilities or web browsers used, ensuring that everyone can access its web pages with ease.
+|TR06|Web Application|The Travellers system must be implemented as a web application, utilising dynamic web technologies such as HTML5, JavaScript, CSS3, and PHP. This approach ensures easy access without the need for specific installations, making it accessible from any device with web browsing capabilities.
+|TR07|Portability|The server-side components of the system should be platform-independent, functioning seamlessly across various operating systems like Linux and Mac OS. This flexibility allows a wider user base to access and utilize the Travellers system.
+|TR08|Database|The system must utilize the PostgreSQL database management system, with a version of 11 or higher.
+|TR09|Security|Security is paramount. The system must safeguard information from unauthorized access through robust authentication and verification mechanisms. 
+|TR10|Ethics|The system is obligated to adhere to ethical principles in software development. This includes not collecting or sharing personal user details or usage data without explicit acknowledgement and authorization from the data owner.
 
 <div align="center">
-Table 9: Travellers Technical requirements
+Table 9: Travellers Technical Requirements
 </div>
 
 #### 3.3. Restrictions
