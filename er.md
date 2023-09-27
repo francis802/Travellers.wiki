@@ -177,9 +177,31 @@ Table 7: Admin user stories
 
 #### 3.1. Business rules
 
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
+|-|-|-|
+|BR01||
+
+<div align="center">
+Table 8: Travellers Business Rules
+</div>
+
 #### 3.2. Technical requirements
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
+|-|-|-|
+|TR01||
+
+<div align="center">
+Table 9: Travellers Technical requirements
+</div>
 
 #### 3.3. Restrictions
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
+|-|-|-|
+|C01||
+
+<div align="center">
+Table 10: Travellers Restrictions
+</div>
 
 
 ---
