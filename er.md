@@ -111,6 +111,14 @@ Table 3: Visitor user stories
 |US|View Friends’ Feed|Low|As a traveller, I want to view a feed that displays updates and posts from my friends so that I can stay connected with their activities and updates, even though it is of lower priority.
 |US|Tag Friends in Post|Low|As a traveller, I want to have the ability to tag friends in my posts so that I can mention or involve them in discussions, although this feature is of lower priority.
 |US|Request to Join Public Group|Low|As a traveller, I want to be able to request to join public groups that interest me, even though it is of lower priority, to explore and participate in relevant communities.
+|US|Edit Post|High|As a traveller, I want the ability to edit a post that I've previously made so that I can update the content or correct any errors, ensuring that my posts remain accurate and relevant.
+|US|Delete Post|High|As a traveller, I want the option to delete a post that I've created so that I can remove content that is no longer relevant or that I wish to take down, maintaining control over my posts.
+|US|Manage Post Visibility|Low|As a traveller, I want to have the capability to manage the visibility of my posts, controlling who can see them and when, ensuring that I can share content with the right audience at the right time.
+|US|Edit Comment|Medium|As a traveller, I want to be able to edit a comment that I've previously made on a post so that I can correct mistakes or provide additional information, improving the quality of my contributions and interactions.
+|US|Delete Comment|Medium|As a traveller, I want the option to delete a comment that I've posted on a post so that I can remove comments that are no longer relevant or that I wish to retract, maintaining control over my contributions to discussions.
+|US|Likes on Own Post|Medium|As a traveller, I want the ability to like my own posts so that I can express my appreciation or support for my own content within the system.
+|US|Comments on Own Posts|Medium|As a traveller, I want to be able to comment on my own posts so that I can provide additional context, engage in discussions, or answer questions related to my own content.
+|US|Friend Requests|Medium|As a traveller, I want the option to send friend requests to other users within the system so that I can establish connections and expand my network of contacts for social interactions and networking.
 
 <div align="center">
 Table 4: Traveller user stories
@@ -132,6 +140,12 @@ Table 5: Group owner user stories
 </div>
 
 #### 2.5. Group Member
+
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US|View Group’s Members|Medium|As a group member, I want to be able to view the list of members in the group so that I can see who else is part of the group and connect with other members if needed.
+|US|Post on Group|Medium|As a group member, I want the ability to post content or updates within the group so that I can share information, engage in discussions, and contribute to the group's activities and conversations.
+|US|Leave Group|Medium|As a group member, I want the option to leave the group so that I can discontinue my membership if the group is no longer relevant or if I choose to no longer participate in the group's activities.
 
 <div align="center">
 Table 6: Group Member user stories
