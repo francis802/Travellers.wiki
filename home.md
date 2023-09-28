@@ -1,6 +1,6 @@
 # Travellers
 
-> Project vision.
+> Travellers aims to be the global hub where wanderlust meets community. We envision a world where individuals share, connect, and explore together, creating an inclusive space for unforgettable travel experiences.
 
 ## Project Components
 
@@ -21,4 +21,4 @@
 * Henrique Pinheiro, up202108879@up.pt
 
 ***
-GROUP2346, 26/09/2023
+GROUP2346, 28/09/2023
