@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Project vision.
+> Travellers aims to be the global hub where wanderlust meets community. We envision a world where individuals share, connect, and explore together, creating an inclusive space for unforgettable travel experiences.
 
 ## A1: Travellers
 
