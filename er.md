@@ -226,26 +226,35 @@ This document provides an overview of the Travellers' information structure, aid
 <div align="center">Figure 2: Travellers Sitemap</div>
 
 ### 2. Wireframes
+#### UI07: User Feed Page
+![UI07_Feed_Page](uploads/0610d4f6b39d395c384266d3912f4c5d/UI07_Feed_Page.png)
+
+<div align="center">Figure 3: Travellers User Feed Page</div>
+
+1.  Side-bar menu with buttons to reach each page and create a new post
+2. Access to user profile
+3. Direct access to search feature
+4. Zone to interact with Posts (with options to edit/delete for creator/admin)
 
 #### UI08: Profile Page
 ![UI08_Profile_Page](uploads/8b82d931a437c558e14a1da03cd1b1e0/UI08_Profile_Page.png)
 
-<div align="center">Figure 3: Travellers Profile Page</div>
+<div align="center">Figure 4: Travellers Profile Page</div>
 
-1.  Side-bar menu with button to reach each page and create a new post/group
+1.  Side-bar menu with buttons to reach each page and create a new post/group
 2. Access to groups, followers and following pages, respectively
-3. Buttons to access edite profile page and to log out
-4. Zone to interact with Posts with  options to edit/delete
+3. Buttons to access edit profile page and to log out
+4. Zone to interact with Posts (with options to edit/delete for creator/admin)
 
 
 #### UI13: Post Page
 ![UI13_Post_Image_Page](uploads/55af528f91015c344598ee1de3bfc394/UI13_Post_Image_Page.png)
 
-<div align="center">Figure 4: Travellers Post Image Page</div>
+<div align="center">Figure 5: Travellers Post Image Page</div>
 
 ![UI13_Post_Quote_Page](uploads/8a31ac39099b0cc16e3ca4e542316009/UI13_Post_Quote_Page.png)
 
-<div align="center">Figure 5: Travellers Post Quote Page</div>
+<div align="center">Figure 6: Travellers Post Quote Page</div>
 
 1. Side-bar menu with button to reach each page and create a new post
 2. Zone to interact with Post (add like and comment)
@@ -255,11 +264,11 @@ This document provides an overview of the Travellers' information structure, aid
 #### UI16: Group Page
 ![UI16_Goup_Page](uploads/2293cec81da964ebdbab3628ea4ecede/UI16_Goup_Page.png)
 
-<div align="center">Figure 6: Travellers Group Page</div>
+<div align="center">Figure 7: Travellers Group Page</div>
 
 1. Side-bar menu with button to reach each page and create a new post
 2. Access to subgroups and visitors (who follow the group) pages, respectively
-3. Zone to interact with Posts (owner have options to edit/delete)
+3. Zone to interact with Posts (with options to edit/delete for creator/admin)
 4. Button to edit group (only for users with permission)
 
 
