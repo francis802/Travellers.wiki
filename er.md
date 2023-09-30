@@ -178,6 +178,8 @@ Table 7: Admin user stories
 |-|-|-|
 |BR01|Data Anonymization on Account Deletion|Upon account deletion, shared user data (e.g., comments, posts, likes) must be retained within the system. However, this data should be anonymized to remove any personally identifiable information, ensuring the privacy of the user while still maintaining the integrity of shared content.
 |BR02|Profile Visibility|User profiles within the system can be configured as either public or private. Private profiles are restricted in visibility and are only accessible to the user's approved friends. Public profiles, on the other hand, are accessible to all users of the platform. This rule governs the visibility settings for user profiles.
+|BR03|Users' reaction in their own post| Allows users to engage with their own posts by liking and commenting, fostering self-expression and interaction within the platform.
+|BR04|Valid Date Range|Ensures that the exit date is greater than or equal to the entry date, maintaining the integrity of date records and preventing invalid date ranges.
 
 <div align="center">
 Table 8: Travellers Business Rules
