@@ -232,9 +232,7 @@ This document provides an overview of the Travellers' information structure, aid
 
 
 #### UI08: Profile Page
-<div align="center">
-  <img src="uploads/bbd26d722b29e956c20b1602e81f0e60/UI08_Profile_Page.pngg" />
-</div>
+![UI08_Profile_Page](uploads/8b82d931a437c558e14a1da03cd1b1e0/UI08_Profile_Page.png)
 
 <div align="center">Figure 3: Travellers Profile Page</div>
 
