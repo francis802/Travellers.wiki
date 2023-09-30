@@ -237,7 +237,7 @@ This document provides an overview of the Travellers' information structure, aid
 4. Zone to interact with Posts (with options to edit/delete for creator/admin)
 
 #### UI08: Profile Page
-![UI08_Profile_Page](uploads/8b82d931a437c558e14a1da03cd1b1e0/UI08_Profile_Page.png)
+![UI08_Profile_Page](uploads/9249ba2802791811fab139ef547d83e9/UI08_Profile_Page.png)
 
 <div align="center">Figure 4: Travellers Profile Page</div>
 
@@ -248,11 +248,11 @@ This document provides an overview of the Travellers' information structure, aid
 
 
 #### UI13: Post Page
-![UI13_Post_Image_Page](uploads/55af528f91015c344598ee1de3bfc394/UI13_Post_Image_Page.png)
+![UI13_Post_Image_Page](uploads/35de4ff76e3f76d669396dc87c272835/UI13_Post_Image_Page.png)
 
 <div align="center">Figure 5: Travellers Post Image Page</div>
 
-![UI13_Post_Quote_Page](uploads/8a31ac39099b0cc16e3ca4e542316009/UI13_Post_Quote_Page.png)
+![UI13_Post_Quote_Page](uploads/0619ac131af326d906702dc19e2f8861/UI13_Post_Quote_Page.png)
 
 <div align="center">Figure 6: Travellers Post Quote Page</div>
 
@@ -262,7 +262,7 @@ This document provides an overview of the Travellers' information structure, aid
 
 
 #### UI16: Group Page
-![UI16_Goup_Page](uploads/2293cec81da964ebdbab3628ea4ecede/UI16_Goup_Page.png)
+![UI16_Group_Page](uploads/b3b2a12ee246f931a3fc6a3508ca5b9b/UI16_Group_Page.png)
 
 <div align="center">Figure 7: Travellers Group Page</div>
 
