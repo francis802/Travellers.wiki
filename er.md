@@ -204,7 +204,7 @@ Table 9: Travellers Technical Requirements
 #### 3.3. Restrictions
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Description</div>|
 |-|-|-|
-|C01||
+|C01|Deadline|The system should be ready to be used by Christmas to facilitate travel plans for the upcoming summer season.
 <div align="center">
 Table 10: Travellers Restrictions
 </div>
@@ -226,10 +226,6 @@ This document provides an overview of the Travellers' information structure, aid
 <div align="center">Figure 2: Travellers Sitemap</div>
 
 ### 2. Wireframes
-
-> Wireframes for, at least, two main pages of the web application.
-> Do not include trivial use cases.
-
 
 #### UI08: Profile Page
 ![UI08_Profile_Page](uploads/8b82d931a437c558e14a1da03cd1b1e0/UI08_Profile_Page.png)
