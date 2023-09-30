@@ -231,9 +231,33 @@ This document provides an overview of the Travellers' information structure, aid
 > Do not include trivial use cases.
 
 
-#### UIxx: Page Name
+#### UI08: Profile Page
+<div align="center">Figure 3: Travellers Profile Page</div>
 
-#### UIxx: Page Name
+1.  Side-bar menu with button to reach each page and create a new post/group
+2. Access to groups, followers and following pages, respectively
+3. Buttons to access edite profile page and to log out
+4. Zone to interact with Posts with  options to edit/delete
+
+
+#### UI13: Post Page
+<div align="center">Figure 4: Travellers Post Image Page</div>
+<div align="center">Figure 5: Travellers Post Quote Page</div>
+
+1. Side-bar menu with button to reach each page and create a new post
+2. Zone to interact with Post (add like and comment)
+3. Button for the owner to edit/delete the Post
+
+
+#### UI08: Profile Page
+<div align="center">Figure 6: Travellers Group Page</div>
+
+1. Side-bar menu with button to reach each page and create a new post
+2. Access to subgroups and visitors (who follow the group) pages, respectively
+3. Zone to interact with Posts (owner have options to edit/delete)
+4. Button to edit group (only for users with permission)
+
+
 
 
 ---
