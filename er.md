@@ -232,6 +232,10 @@ This document provides an overview of the Travellers' information structure, aid
 
 
 #### UI08: Profile Page
+<div align="center">
+  <img src="./uploads/bbd26d722b29e956c20b1602e81f0e60/UI08_Profile_Page.pngg" />
+</div>
+
 <div align="center">Figure 3: Travellers Profile Page</div>
 
 1.  Side-bar menu with button to reach each page and create a new post/group
@@ -250,6 +254,7 @@ This document provides an overview of the Travellers' information structure, aid
 
 
 #### UI08: Profile Page
+
 <div align="center">Figure 6: Travellers Group Page</div>
 
 1. Side-bar menu with button to reach each page and create a new post
@@ -272,6 +277,6 @@ Changes made to the first submission:
 ***
 GROUP2346, 28/09/2023
 
-* Francisco Campos, up202108735@up.pt (Editor)
+* Francisco Campos, up202108735@up.pt
 * António Romão, up202108704@up.pt
 * Henrique Pinheiro, up202108879@up.pt
