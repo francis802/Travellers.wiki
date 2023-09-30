@@ -243,7 +243,12 @@ This document provides an overview of the Travellers' information structure, aid
 
 
 #### UI13: Post Page
+![UI13_Post_Image_Page](uploads/55af528f91015c344598ee1de3bfc394/UI13_Post_Image_Page.png)
+
 <div align="center">Figure 4: Travellers Post Image Page</div>
+
+![UI13_Post_Quote_Page](uploads/8a31ac39099b0cc16e3ca4e542316009/UI13_Post_Quote_Page.png)
+
 <div align="center">Figure 5: Travellers Post Quote Page</div>
 
 1. Side-bar menu with button to reach each page and create a new post
@@ -251,7 +256,8 @@ This document provides an overview of the Travellers' information structure, aid
 3. Button for the owner to edit/delete the Post
 
 
-#### UI08: Profile Page
+#### UI16: Group Page
+![UI16_Goup_Page](uploads/2293cec81da964ebdbab3628ea4ecede/UI16_Goup_Page.png)
 
 <div align="center">Figure 6: Travellers Group Page</div>
 
