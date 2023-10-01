@@ -278,13 +278,6 @@ This document provides an overview of the Travellers' information structure, aid
 
 ---
 
-
-## Revision history
-
-Changes made to the first submission:
-1. Item 1
-1. ...
-
 ***
 GROUP2346, 30/09/2023
 
