@@ -285,6 +285,6 @@ This document provides an overview of the Travellers' information structure, aid
 ***
 GROUP2346, 30/09/2023
 
-* Francisco Campos, up202108735@up.pt
+* Francisco Campos, up202108735@up.pt (Editor)
 * António Romão, up202108704@up.pt
 * Henrique Pinheiro, up202108879@up.pt
