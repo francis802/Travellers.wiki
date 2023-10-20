@@ -7,7 +7,7 @@
 > Brief presentation of the artifact goals.
 
 ### 1. Class diagram
-> Something nice here
+The following UML diagram consists of the modeling of the *Travellers* database, and its respective attributes, associations and restrictions:
 
 ![UML_LBAW](uploads/5f379878b72c1d2905bd2054b0edfe0c/UML_LBAW.png)
 
