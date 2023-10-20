@@ -91,7 +91,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | Domain Name                | Domain Specification                                                     |
 | ---------------------------| -------------------------------------------------------------------------|
 | today                      | DATE DEFAULT CURRENT_DATE                                                |
-| comment_notification_types | ENUM(‘mention_comment’, ‘liked_comment’, ‘new_commentt’, ‘reply_comment’)|
+| comment_notification_types | ENUM(‘mention_comment’, ‘liked_comment’, ‘new_comment’, ‘reply_comment’)|
 | post_notification_types    | ENUM(‘new_like’, ‘mention_description’)                                  |
 | group_notification_types   | ENUM(‘group_invite’, ‘group_join’, ‘group_leave’, ‘group_ban’, ‘group_owner’) |
 | follow_notification_types  | ENUM(‘follow_request’, ‘follow_accept’)                                  |
