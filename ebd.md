@@ -105,7 +105,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0101          | {id} → {email, username, name, country, password, profile_photo, profile_private, is_deleted}   |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R02**   | Admin                |
@@ -113,7 +112,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0201          | *none*               |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R03**   | Banned               |
@@ -121,7 +119,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0301          | *none*               |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R04**   | Unban_Request        |
@@ -129,7 +126,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0401          | {id} → {title, description, banned_user_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R05**   | Common_Help          |
@@ -137,7 +133,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0501          | {id} → {title, description, user_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R06**   | FAQ                  |
@@ -146,7 +141,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Functional Dependencies:** |         |
 | FD0601          | {id} → {answer, question, last_edited, author_id} |
 | FD0602          | {question} → {id, answer, last_edited, author_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R07**   | Report               |
@@ -154,7 +148,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0701          | {id} → {description, evaluater_id, reporter_id, infractor_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R08**   | Requests             |
@@ -162,7 +155,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
 | FD0801          | *none*|
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R09**   | Follows              |
@@ -170,7 +162,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
 | FD0901          | *none* |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R10**   | Blocks               |
@@ -178,7 +169,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
 | FD1001          | *none* |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R11**   | Like_Post            |
@@ -186,7 +176,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { user_id, post_id } |
 | **Functional Dependencies:** |         |
 | FD1101          | **none** |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R12**   | Post                 |
@@ -194,15 +183,13 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1201          | {id} → {date, edited, text, media, author_id, group_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R13**   | Tag                  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD1301          | {id} → {hashtag}       |
-| ...             | ...                  |
+| FD1301          | {id} → {hashtag}     |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R14**   | Post_Tag             |
@@ -210,7 +197,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { post_id, tag_id }  |
 | **Functional Dependencies:** |         |
 | FD1401          | **none** |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R15**   | Message              |
@@ -218,7 +204,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1501          | {id} → {time, content, sender_id, receiver_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R16**   | Comment              |
@@ -226,7 +211,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1601          | {id} → {text, date, post_id, author_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R17**   | Like_Comment         |
@@ -234,7 +218,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { user_id, comment_id } |
 | **Functional Dependencies:** |         |
 | FD1701          | **none** |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R18**   | Group                |
@@ -242,7 +225,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1801          | {id} → {name, banner_pic} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R19**   | Subgroup             |
@@ -250,7 +232,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD1901          | **none**  |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R20**   | Owner                |
@@ -258,7 +239,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2001          | **none**  |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R21**   | Member               |
@@ -266,7 +246,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2101          | **none**  |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R22**   | Group_Invitation     |
@@ -274,7 +253,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2201          | **none**  |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R23**   | Report_Notification  |
@@ -282,7 +260,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2301          | id → {opened, time, admin_id, user_id, report_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R24**   | Common_Help_Notification |
@@ -290,7 +267,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2401          | id → {opened, time, admin_id, user_id, common_help_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R25**   | Appeal_Notification  |
@@ -298,7 +274,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2501          | id → {opened, time, admin_id, user_id, unban_request_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R26**   | Group_Creation_Notification |
@@ -306,7 +281,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2601          | id → {opened, time, admin_id, user_id, group_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R27**   | Follow_Notification  |
@@ -314,7 +288,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2701          | id → {opened, time, sender_id, notified_id, notification_type} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R28**   | New_Message_Notification |
@@ -322,7 +295,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2801          | id → {opened, time, sender_id, notified_id, message_id} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R29**   | Comment_Notification |
@@ -330,7 +302,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2901          | id → {opened, time, sender_id, notified_id, comment_id, notification_type} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R30**   | Post_Notification    |
@@ -338,7 +309,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD3001          | id → {opened, time, sender_id, notified_id, post_id, notification_type} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R31**   | Group_Notification   |
@@ -346,7 +316,6 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD3101          | id → {opened, time, sender_id, notified_id, group_id, notification_type} |
-| ...             | ...                  |
 | **NORMAL FORM** | BCNF                 |
 
 
