@@ -278,6 +278,10 @@ This document provides an overview of the Travellers' information structure, aid
 
 ---
 
+## Revision history
+
+1. First Delivery Done
+
 ***
 GROUP2346, 30/09/2023
 
