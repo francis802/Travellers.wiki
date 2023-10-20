@@ -7,9 +7,9 @@
 > Brief presentation of the artifact goals.
 
 ### 1. Class diagram
+> Something nice here
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram.
+![UML_LBAW](uploads/5f379878b72c1d2905bd2054b0edfe0c/UML_LBAW.png)
 
 ### 2. Additional Business Rules
  
@@ -27,7 +27,7 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | user(<ins>id</ins>, username **NN**, name **NN**, country **NN**, email **NN**, password **NN**, profile_private **DF** false, profile_photo, is_deleted **DF** false) |
+| R01                | user(<ins>id</ins>, username **UK**, name, country, email **UK**, password, profile_photo, profile_private **DF** false, is_deleted **DF** false) |
 | R02                | admin(<ins>id</ins>->user)                       |
 | R03                | banned(<ins>id</ins>->user)                      |
 | R04                | unban_request(<ins>id</ins>, banned_user_id->banned **NN**)|
@@ -58,6 +58,12 @@
 | R29                | comment_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, comment_id->comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types) |
 | R30                | post_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, post_id->post **NN**, notification_type **CK** notification_type **IN** post_notification_types) |
 | R31                | group_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, group_id->group **NN**, notification_type **CK** notification_type **IN** group_notification_types) |
+
+**Legend:**
+- UK = UNIQUE KEY
+- NN = NOT NULL
+- DF = DEFAULT
+- CK = CHECK.
 
 
 ### 2. Domains
