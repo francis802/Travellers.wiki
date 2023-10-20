@@ -175,7 +175,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | --------------  | -------------------  |
 | **Keys**        | { user_id, post_id } |
 | **Functional Dependencies:** |         |
-| FD1101          | **none** |
+| FD1101          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R12**   | Post                 |
@@ -196,7 +196,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | --------------  | -------------------  |
 | **Keys**        | { post_id, tag_id }  |
 | **Functional Dependencies:** |         |
-| FD1401          | **none** |
+| FD1401          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R15**   | Message              |
@@ -217,7 +217,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | --------------  | -------------------  |
 | **Keys**        | { user_id, comment_id } |
 | **Functional Dependencies:** |         |
-| FD1701          | **none** |
+| FD1701          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R18**   | Group                |
@@ -231,28 +231,28 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
-| FD1901          | **none**  |
+| FD1901          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R20**   | Owner                |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
-| FD2001          | **none**  |
+| FD2001          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R21**   | Member               |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
-| FD2101          | **none**  |
+| FD2101          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R22**   | Group_Invitation     |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
-| FD2201          | **none**  |
+| FD2201          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R23**   | Report_Notification  |
