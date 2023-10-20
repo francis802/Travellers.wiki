@@ -13,7 +13,27 @@ The following UML diagram consists of the modeling of the *Travellers* database,
 
 ### 2. Additional Business Rules
  
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
+In the ER Component we defined 4 business rules. After the modeling of the database, these are the other ones we came with:
+
+- **BR05**: Users may only like comments from posts from groups they belong to or from users they follow.
+
+- **BR06**: Users may like posts from groups they belong to, users they follow, or their own posts.
+
+- **BR07**: Users may only post to groups they are members of.
+
+- **BR08**: Users cannot follow themselves.
+
+- **BR09**: Users may comment on posts from public users, their own posts, posts from users they follow, or posts from groups they belong to.
+
+- **BR10**: The owner of a group is automatically a member of that group.
+
+- **BR11**: Users cannot request to follow someone they are already following.
+
+- **BR12**: Users cannot request to follow themselves.
+
+- **BR12**: Users cannot request to join a group they are already a part of.
+
+- **BR14**: Follow requests can only be sent to private profiles.
 
 
 ---
@@ -67,8 +87,6 @@ The following UML diagram consists of the modeling of the *Travellers* database,
 
 
 ### 2. Domains
-
-> The specification of additional domains can also be made in a compact form, using the notation:  
 
 | Domain Name                | Domain Specification                                                     |
 | ---------------------------| -------------------------------------------------------------------------|
