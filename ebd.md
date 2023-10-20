@@ -1,6 +1,6 @@
 # EBD: Database Specification Component
 
-> Project vision.
+> Travellers aims to be the global hub where wanderlust meets community. We envision a world where individuals share, connect, and explore together, creating an inclusive space for unforgettable travel experiences.
 
 ## A4: Conceptual Data Model
 
@@ -423,6 +423,7 @@ Changes made to the first submission:
 ***
 GROUPYYgg, DD/MM/20YY
  
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Francisco Campos, up202108735@fe.up.pt (Editor)
+* José Henrique Pinheiro, up202108879@fe.up.pt
+* António Romão, up202108704@fe.up.pt
+* Rui Teixeira, email
