@@ -23,10 +23,7 @@
 
 > Brief presentation of the artifact goals.
 
-### 1. Relational Schema
-
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
-> Relation schemas are specified in the compact notation:  
+### 1. Relational Schema 
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
@@ -56,21 +53,24 @@
 | R24                | common_help_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, common_help_id->common_help **NN**) |
 | R25                | appeal_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, unban_request_id->unban_request **NN**) |
 | R26                | group_creation_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, group_id->group **NN**)|
-| R27                | follow_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, notification_type **IN** follow_notification_types)                     |
+| R27                | follow_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, notification_type **CK** notification_type **IN** follow_notification_types)                     |
 | R28                | new_message_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, message_id->message **NN**) |
-| R29                | comment_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, comment_id->comment **NN**, notification_type **IN** comment_notification_types) |
-| R30                | post_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, post_id->post **NN**, notification_type **IN** post_notification_types) |
-| R31                | group_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, group_id->group **NN**, notification_type **IN** group_notification_types) |
+| R29                | comment_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, comment_id->comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types) |
+| R30                | post_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, post_id->post **NN**, notification_type **CK** notification_type **IN** post_notification_types) |
+| R31                | group_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, group_id->group **NN**, notification_type **CK** notification_type **IN** group_notification_types) |
 
 
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:  
 
-| Domain Name | Domain Specification           |
-| ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
+| Domain Name                | Domain Specification                                                     |
+| ---------------------------| -------------------------------------------------------------------------|
+| today                      | DATE DEFAULT CURRENT_DATE                                                |
+| comment_notification_types | ENUM(‘mention_comment’, ‘liked_comment’, ‘new_commentt’, ‘reply_comment’)|
+| post_notification_types    | ENUM(‘new_like’, ‘mention_description’)                                  |
+| group_notification_types   | ENUM(‘group_invite’, ‘group_join’, ‘group_leave’, ‘group_ban’, ‘group_owner’) |
+| follow_notification_types  | ENUM(‘follow_request’, ‘follow_accept’)                                  |
 
 ### 3. Schema validation
 
