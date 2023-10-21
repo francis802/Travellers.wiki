@@ -35,11 +35,11 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 - **BR14**: In post, media and text cant both be null.
 
-- **BR15**: When deleting a group it also deletes its subgroups, posts, and notifications.
+- **BR15**: When deleting a group it also deletes its subgroups, posts and notifications.
 
 - **BR16**: When deleting a post it also deletes its comments, likes and notifications.
 
-- **BR17**: When deleting a comment it also deletes its likes, and notifications.
+- **BR17**: When deleting a comment it also deletes its likes and notifications.
 
 
 ---
@@ -1643,5 +1643,5 @@ GROUP2346, 21/10/2023
  
 * Francisco Campos, up202108735@fe.up.pt (Editor)
 * José Henrique Pinheiro, up202108879@fe.up.pt
-* António Romão, up202108704@fe.up.pt
+* António Romão, up202108704@fe.up.pt (Editor)
 * Rui Teixeira, email
