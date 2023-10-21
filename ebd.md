@@ -421,7 +421,7 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP2346, 21/10/2023
  
 * Francisco Campos, up202108735@fe.up.pt (Editor)
 * José Henrique Pinheiro, up202108879@fe.up.pt
