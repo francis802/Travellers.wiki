@@ -100,42 +100,42 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | Users                |
+| **TABLE R01**   | users                |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0101          | {id} → {email, username, name, country, password, profile_photo, profile_private, is_deleted}   |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R02**   | Admin                |
+| **TABLE R02**   | admin                |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0201          | *none*               |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R03**   | Banned               |
+| **TABLE R03**   | banned               |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0301          | *none*               |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R04**   | Unban_Request        |
+| **TABLE R04**   | unban_Request        |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0401          | {id} → {title, description, banned_user_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R05**   | Common_Help          |
+| **TABLE R05**   | common_Help          |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0501          | {id} → {title, description, user_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R06**   | FAQ                  |
+| **TABLE R06**   | faq                  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
@@ -143,175 +143,175 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | FD0602          | {question} → {id, answer, last_edited, author_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R07**   | Report               |
+| **TABLE R07**   | report               |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD0701          | {id} → {description, evaluater_id, reporter_id, infractor_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R08**   | Requests             |
+| **TABLE R08**   | requests             |
 | --------------  | -------------------  |
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
 | FD0801          | *none*|
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R09**   | Follows              |
+| **TABLE R09**   | rollows              |
 | --------------  | -------------------  |
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
 | FD0901          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R10**   | Blocks               |
+| **TABLE R10**   | blocks               |
 | --------------  | -------------------  |
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
 | FD1001          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R11**   | Like_Post            |
+| **TABLE R11**   | like_lost            |
 | --------------  | -------------------  |
 | **Keys**        | { user_id, post_id } |
 | **Functional Dependencies:** |         |
 | FD1101          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R12**   | Post                 |
+| **TABLE R12**   | post                 |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1201          | {id} → {date, edited, text, media, author_id, group_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R13**   | Tag                  |
+| **TABLE R13**   | tag                  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1301          | {id} → {hashtag}     |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R14**   | Post_Tag             |
+| **TABLE R14**   | post_tag             |
 | --------------  | -------------------  |
 | **Keys**        | { post_id, tag_id }  |
 | **Functional Dependencies:** |         |
 | FD1401          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R15**   | Message              |
+| **TABLE R15**   | message              |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1501          | {id} → {time, content, sender_id, receiver_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R16**   | Comment              |
+| **TABLE R16**   | comment              |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1601          | {id} → {text, date, post_id, author_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R17**   | Like_Comment         |
+| **TABLE R17**   | like_comment         |
 | --------------  | -------------------  |
 | **Keys**        | { user_id, comment_id } |
 | **Functional Dependencies:** |         |
 | FD1701          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R18**   | Groups               |
+| **TABLE R18**   | groups               |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD1801          | {id} → {name, banner_pic} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R19**   | Subgroup             |
+| **TABLE R19**   | subgroup             |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD1901          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R20**   | Owner                |
+| **TABLE R20**   | owner                |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2001          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R21**   | Members              |
+| **TABLE R21**   | members              |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2101          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R22**   | Group_Invitation     |
+| **TABLE R22**   | group_invitation     |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2201          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R23**   | Report_Notification  |
+| **TABLE R23**   | report_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2301          | id → {opened, time, admin_id, user_id, report_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R24**   | Common_Help_Notification |
+| **TABLE R24**   | common_help_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2401          | id → {opened, time, admin_id, user_id, common_help_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R25**   | Appeal_Notification  |
+| **TABLE R25**   | appeal_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2501          | id → {opened, time, admin_id, user_id, unban_request_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R26**   | Group_Creation_Notification |
+| **TABLE R26**   | group_creation_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2601          | id → {opened, time, admin_id, user_id, group_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R27**   | Follow_Notification  |
+| **TABLE R27**   | follow_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2701          | id → {opened, time, sender_id, notified_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R28**   | New_Message_Notification |
+| **TABLE R28**   | new_message_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2801          | id → {opened, time, sender_id, notified_id, message_id} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R29**   | Comment_Notification |
+| **TABLE R29**   | comment_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD2901          | id → {opened, time, sender_id, notified_id, comment_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R30**   | Post_Notification    |
+| **TABLE R30**   | post_notification    |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
 | FD3001          | id → {opened, time, sender_id, notified_id, post_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R31**   | Group_Notification   |
+| **TABLE R31**   | group_notification   |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
