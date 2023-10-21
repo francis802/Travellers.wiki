@@ -47,7 +47,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | user(<ins>id</ins>, username **UK**, name, country, email **UK**, password, profile_photo, profile_private **DF** false, is_deleted **DF** false) |
+| R01                | users(<ins>id</ins>, username **UK**, name, country, email **UK**, password, profile_photo, profile_private **DF** false, is_deleted **DF** false) |
 | R02                | admin(<ins>id</ins>->user)                       |
 | R03                | banned(<ins>id</ins>->user)                      |
 | R04                | unban_request(<ins>id</ins>, title **NN**, description **NN**, banned_user_id->banned **NN**)|
@@ -64,10 +64,10 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | R15                | message(<ins>id</ins>, time **CK** time <= today, content **NN**, sender_id->user **NN**, receiver_id->user **NN**)  |
 | R16                | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date <= today, post_id->post **NN**, author_id->user **NN**) |
 | R17                | like_comment(<ins>user_id</ins>->user, <ins>comment_id</ins>->comment) |
-| R18                | group(<ins>id</ins>, name **NN**, banner_pic)    |
+| R18                | groups(<ins>id</ins>, name **NN**, banner_pic)    |
 | R19                | subgroup(<ins>id</ins>->group, group_id->group **NN**)  |
 | R20                | owner(<ins>id</ins>->user, <ins>group_id</ins>->group)      |
-| R21                | member(<ins>id</ins>->user, <ins>group_id</ins>->group)     |
+| R21                | members(<ins>id</ins>->user, <ins>group_id</ins>->group)     |
 | R22                | group_invitation(<ins>id</ins>->user, <ins>group_id</ins>->group) |
 | R23                | report_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, report_id->report **NN**)|
 | R24                | common_help_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, common_help_id->common_help **NN**) |
@@ -100,7 +100,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | User                 |
+| **TABLE R01**   | Users                |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
@@ -220,7 +220,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | FD1701          | *none* |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R18**   | Group                |
+| **TABLE R18**   | Groups               |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
@@ -241,7 +241,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | FD2001          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R21**   | Member               |
+| **TABLE R21**   | Members              |
 | --------------  | -------------------  |
 | **Keys**        | { id, group_id }     |
 | **Functional Dependencies:** |         |
@@ -333,13 +333,201 @@ Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational s
  
 > A study of the predicted system load (database load).
 > Estimate of tuples at each relation.
+<table>
+<tr>
+<td>Identifier</td>
+<td>Relation Name</td>
+<td>Order of magnitude</td>
+<td>Estimated growth</td>
+</tr>
+<tr>
+<td>RS01</td>
+<td>users</td>
+<td>10 k</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS02</td>
+<td>admin</td>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RS03</td>
+<td>banned</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS04</td>
+<td>unban_request</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS05</td>
+<td>common_help</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>RS06</td>
+<td>faq</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS07</td>
+<td>report</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS08</td>
+<td>requests</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS09</td>
+<td>follows</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS10</td>
+<td>blocks</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS11</td>
+<td>like_post</td>
+<td>1k</td>
+<td>1k</td>
+</tr>
+<tr>
+<td>RS12</td>
+<td>post</td>
+<td>10k</td>
+<td>1k</td>
+</tr>
+<tr>
+<td>RS13</td>
+<td>tag</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<td>RS14</td>
+<td>post_tag</td>
+<td>1k</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS15</td>
+<td>message</td>
+<td>100k</td>
+<td>1k</td>
+</tr>
+<tr>
+<tr>
+<td>RS16</td>
+<td>comment</td>
+<td>10k</td>
+<td>1k</td>
+</tr>
+<td>RS17</td>
+<td>like_coment</td>
+<td>1k</td>
+<td>1k</td>
+</tr>
+<tr>
+<td>RS18</td>
+<td>groups</td>
+<td>1k</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS19</td>
+<td>subgroup</td>
+<td>1k</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS20</td>
+<td>owner</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS21</td>
+<td>members</td>
+<td>10k</td>
+<td>100</td>
+</tr>
+<tr>
+<td>RS22</td>
+<td>group_invitation</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS23</td>
+<td>report_notification</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS24</td>
+<td>common_help_notification</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS25</td>
+<td>apeal_notification</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS26</td>
+<td>group_creation_notification</td>
+<td>1k</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS27</td>
+<td>follow_notification</td>
+<td>100</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS28</td>
+<td>new_message_notification</td>
+<td>100k</td>
+<td>1k</td>
+</tr>
+<tr>
+<td>RS29</td>
+<td>comment_notification</td>
+<td>1k</td>
+<td>100</td>
+</tr>
+<tr>
+<td>RS30</td>
+<td>post_notification</td>
+<td>1k</td>
+<td>100</td>
+</tr>
+<tr>
+<td>RS31</td>
+<td>group_notification</td>
+<td>1k</td>
+<td>100</td>
+</tr>
+</table>
+Table X: Travellers workload
 
-| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
-| ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
 
 
 ### 2. Proposed Indices
@@ -348,30 +536,1054 @@ Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational s
  
 > Indices proposed to improve performance of the identified queries.
 
-| **Index**           | IDX01                                  |
+| **Index**           | IDX01                                 |
 | ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| **Relation**        | post    |
+| **Attribute**       | author   |
+| **Type**            | Hash              |
+| **Cardinality**     | medium |
+| **Clustering**      | No                |
+| **Justification**   | Posts are the main object in a social network and therefore their table will be quite large. So, for each post it is frequent to search for the author, done by exact match in those ids. The update frequency is extremely rare and cardinality is medium so it's a good candidate for hash tables.|
+| **SQL code**        | `CREATE INDEX post_author_id ON pPost USING hash (author);`|
 
+
+**Table X:** Post author index
+
+| **Index**           | IDX02                                 |
+| ---                 | ---                                    |
+| **Relation**        | post    |
+| **Attribute**       | group   |
+| **Type**            | Hash              |
+| **Cardinality**     | medium |
+| **Clustering**      | No                |
+| **Justification**   | Our social network is based on groups, and a post can only exist if it is associated with one.Therefore, for each post is frequent and needed search for the author, done by exact match in those ids.The update frequency is low and cardinality is medium so it's a good candidate for hash tables.|
+| **SQL code**        | `CREATE INDEX post_group_id ON pPost USING hash (group);`|
+
+**Table X:** Post group index
+
+| **Index**           | IDX03                                 |
+| ---                 | ---                                    |
+| **Relation**        | members    |
+| **Attribute**       | id   |
+| **Type**            | Hash              |
+| **Cardinality**     | medium |
+| **Clustering**      | No                |
+| **Justification**   | In our application, posts are only allowed if they are associated with a group. To do this, the user must be a member of those groups. It will therefore be imperative to know which groups the user is a member of in order to build their feed and make posts, and this is checked by matching the user's id exactly in this table. The update frequency is low and the cardinality is medium, so it's a good candidate for hash tables.|
+| **SQL code**        | `CREATE INDEX member_id ON members USING hash (notifiedID);`|
+
+
+**Table X:** Member id index
 
 #### 2.2. Full-text Search Indices 
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
 
-| **Index**           | IDX01                                  |
-| ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+<table>
+<tr>
+<td>
 
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>IDX04</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index relation</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>users</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index attributes</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>name, username</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index type</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>GIN</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Clustering</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>No</div>
+</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Justification</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<span dir="">To provide full-text search feature to look for users based on maching names or usernames.The type of this index is GIN because no frequent changes are expected in these fields.
+</span>
+</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>SQL code</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<span dir="">-- Add column to users to store computed ts_vectors.</span>
+
+<span dir="">ALTER TABLE users</span>
+
+<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+
+<span dir="">-- Create a function to automatically update ts_vectors.</span>
+
+<span dir="">CREATE FUNCTION users_search_update() RETURNS TRIGGER AS $$</span>
+
+<span dir="">BEGIN</span>
+
+<span dir=""> IF TG_OP = 'INSERT' THEN</span>
+
+<span dir="">        NEW.tsvectors = (</span>
+
+<span dir="">         setweight(to_tsvector('portuguese', NEW.username), 'A') ||</span>
+
+<span dir="">         setweight(to_tsvector('portuguese', NEW.name), 'B')</span>
+
+<span dir="">        );</span>
+
+<span dir=""> END IF;</span>
+
+<span dir=""> IF TG_OP = 'UPDATE' THEN</span>
+
+<span dir="">         IF (NEW.username <> OLD.username OR NEW.name <> OLD.name) THEN</span>
+
+<span dir="">           NEW.tsvectors = (</span>
+
+<span dir="">             setweight(to_tsvector('portuguese', NEW.username), 'A') ||</span>
+
+<span dir="">             setweight(to_tsvector('portuguese', NEW.name), 'B')</span>
+
+<span dir="">           );</span>
+
+<span dir="">          END IF;</span>
+
+<span dir=""> END IF;</span>
+
+<span dir=""> RETURN NEW;</span>
+
+<span dir="">END $$</span>
+
+<span dir="">LANGUAGE plpgsql;</span>
+
+<span dir="">-- Create a trigger before insert or update on users</span>
+
+<span dir="">CREATE TRIGGER users_search_update</span>
+
+<span dir=""> BEFORE INSERT OR UPDATE ON users</span>
+
+<span dir=""> FOR EACH ROW</span>
+
+<span dir=""> EXECUTE PROCEDURE users_search_update();</span>
+
+<span dir="">-- Create a GIN index for ts_vectors.</span>
+
+<span dir="">CREATE INDEX search_users ON users USING GIN (tsvectors);</span>
+</td>
+</tr>
+</table>
+
+**Table X:** Member id index
+
+<table>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>IDX05</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index relation</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>post</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index attributes</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>text</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index type</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>GIN</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Clustering</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>No</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Justification</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<span dir="">To provide full-text search feature to look for posts based on maching texts.The type of this index is GIN because no changes are expected in these fields.</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>SQL code</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<span dir="">-- Add column to post to store computed ts_vectors.</span>
+
+<span dir="">ALTER TABLE post</span>
+
+<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+
+<span dir="">-- Create a function to automatically update ts_vectors.</span>
+
+<span dir="">CREATE FUNCTION post_search_update() RETURNS TRIGGER AS $$</span>
+
+<span dir="">BEGIN</span>
+
+<span dir="">  IF TG_OP = 'INSERT' THEN</span>
+
+<span dir="">        NEW.tsvectors = to_tsvector('portuguese', NEW.text);</span>
+
+<span dir="">  END IF;</span>
+
+<span dir="">  IF TG_OP = 'UPDATE' THEN</span>
+
+<span dir="">      IF (NEW.text <> OLD.text) THEN</span>
+
+<span dir="">           NEW.tsvectors = to_tsvector('portuguese', NEW.text);</span>
+
+<span dir="">      END IF;</span>
+
+<span dir=""> END IF;</span>
+
+<span dir="">   RETURN NEW;</span>
+
+<span dir="">END $$</span>
+
+<span dir="">LANGUAGE plpgsql;</span>
+
+<span dir="">-- Create a trigger before insert or update on post</span>
+
+<span dir="">CREATE TRIGGER post_search_update</span>
+
+<span dir=""> BEFORE INSERT OR UPDATE ON post</span>
+
+<span dir=""> FOR EACH ROW</span>
+
+<span dir=""> EXECUTE PROCEDURE post_search_update();</span>
+
+<span dir="">-- Create a GIN index for ts_vectors.</span>
+
+<span dir="">CREATE INDEX search_post ON post USING GIN (tsvectors);</span>
+
+</div></td>
+</tr>
+</table>
+
+**Table X:** Post text index
+
+<table>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+<div>Index</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>IDX06</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index relation</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>groups</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index attributes</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>name</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index type</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>GIN</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Clustering</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>No</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Justification</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<span dir="">To provide full-text search feature to look for groups based on maching name. The type of this index is GIN because no changes are expected in these fields..</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>SQL code</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<span dir="">-- Add column to post to store computed ts_vectors.</span>
+
+<span dir="">ALTER TABLE groups</span>
+
+<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+
+<span dir="">-- Create a function to automatically update ts_vectors.</span>
+
+<span dir="">CREATE FUNCTION groups_search_update() RETURNS TRIGGER AS $$</span>
+
+<span dir="">BEGIN</span>
+
+<span dir="">  IF TG_OP = 'INSERT' THEN</span>
+
+<span dir="">        NEW.tsvectors = to_tsvector('portuguese', NEW.name);</span>
+
+<span dir="">  END IF;</span>
+
+<span dir="">  IF TG_OP = 'UPDATE' THEN</span>
+
+<span dir="">      IF (NEW.name <> OLD.name) THEN</span>
+
+<span dir="">           NEW.tsvectors = to_tsvector('portuguese', NEW.name);</span>
+
+<span dir="">      END IF;</span>
+
+<span dir=""> END IF;</span>
+
+<span dir="">   RETURN NEW;</span>
+
+<span dir="">END $$</span>
+
+<span dir="">LANGUAGE plpgsql;</span>
+
+<span dir="">-- Create a trigger before insert or update on groups</span>
+
+<span dir="">CREATE TRIGGER groups_search_update</span>
+
+<span dir=""> BEFORE INSERT OR UPDATE ON groups</span>
+
+<span dir=""> FOR EACH ROW</span>
+
+<span dir=""> EXECUTE PROCEDURE groups_search_update();</span>
+
+<span dir="">-- Create a GIN index for ts_vectors.</span>
+
+<span dir="">CREATE INDEX search_groups ON groups USING GIN (tsvectors);</span>
+
+</div></td>
+</tr>
+</table>
+
+**Table X:** Groups name index
+
+<table>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+<div>Index</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>IDX07</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index relation</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>tag</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index attributes</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>hashtag</td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Index type</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>GIN</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Clustering</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>No</div>
+</div>
+</div>
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>Justification</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<span dir="">To provide full-text search feature to look for tags based on maching hashtags.The type of this index is GIN because no changes are expected in these fields.</span>
+
+</div></td>
+</tr>
+<tr>
+<td>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>
+
+<div>SQL code</div>
+</div>
+</div>
+</div>
+</div>
+</div></td>
+<td>
+
+<div>
+
+<span dir="">-- Add column to post to store computed ts_vectors.</span>
+
+<span dir="">ALTER TABLE tag</span>
+
+<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+
+<span dir="">-- Create a function to automatically update ts_vectors.</span>
+
+<span dir="">CREATE FUNCTION tag_search_update() RETURNS TRIGGER AS $$</span>
+
+<span dir="">BEGIN</span>
+
+<span dir="">  IF TG_OP = 'INSERT' THEN</span>
+
+<span dir="">        NEW.tsvectors = to_tsvector('portuguese', NEW.hashtag);</span>
+
+<span dir="">  END IF;</span>
+
+<span dir="">  IF TG_OP = 'UPDATE' THEN</span>
+
+<span dir="">      IF (NEW.hashtag <> OLD.hashtag) THEN</span>
+
+<span dir="">           NEW.tsvectors = to_tsvector('portuguese', NEW.hashtag);</span>
+
+<span dir="">      END IF;</span>
+
+<span dir=""> END IF;</span>
+
+<span dir="">   RETURN NEW;</span>
+
+<span dir="">END $$</span>
+
+<span dir="">LANGUAGE plpgsql;</span>
+
+<span dir="">-- Create a trigger before insert or update on tag</span>
+
+<span dir="">CREATE TRIGGER tag_search_update</span>
+
+<span dir=""> BEFORE INSERT OR UPDATE ON tag</span>
+
+<span dir=""> FOR EACH ROW</span>
+
+<span dir=""> EXECUTE PROCEDURE tag_search_update();</span>
+
+<span dir="">-- Create a GIN index for ts_vectors.</span>
+
+<span dir="">CREATE INDEX search_tag ON tag USING GIN (tsvectors);</span>
+
+</div></td>
+</tr>
+</table>
+
+**Table X:** Tag hashtag index
 
 ### 3. Triggers
  
