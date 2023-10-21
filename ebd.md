@@ -4,7 +4,7 @@
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artifact goals.
+In this artifact, we developed a class diagram for the social network *Travellers*, to have a more structured and abstract look of the project's database. While doing it, we came with aditional Business Rules, to keep the integrity of the project.
 
 ### 1. Class diagram
 The following UML diagram consists of the modeling of the *Travellers* database, and its respective attributes, associations and restrictions:
@@ -41,7 +41,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artifact goals.
+In this artifact, we developed the Relational Schema of *Travellers*, based on the database previously designed in A4. Our team also defined domains for our project, and validated the schema, so we could normalize any redundancy present in the system.
 
 ### 1. Relational Schema 
 
@@ -327,7 +327,7 @@ Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational s
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+In this artifact, we estimated the database workload present on *Travellers*, so we could be aware of which aspects should be optimized and define Indeces for our project. To keep data integrity within the project, we also defined Triggers and Transactions, and provided a justification for their use in the social network.
 
 ### 1. Database Workload
  
