@@ -65,10 +65,10 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | R16                | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date <= today, post_id->post **NN**, author_id->user **NN**) |
 | R17                | like_comment(<ins>user_id</ins>->user, <ins>comment_id</ins>->comment) |
 | R18                | groups(<ins>id</ins>, name **NN**, banner_pic)    |
-| R19                | subgroup(<ins>id</ins>->group, group_id->group **NN**)  |
-| R20                | owner(<ins>id</ins>->user, <ins>group_id</ins>->group)      |
-| R21                | members(<ins>id</ins>->user, <ins>group_id</ins>->group)     |
-| R22                | group_invitation(<ins>id</ins>->user, <ins>group_id</ins>->group) |
+| R19                | subgroup(<ins>subgroup_id</ins>->group, group_id->group **NN**)  |
+| R20                | owner(<ins>user_id</ins>->user, <ins>group_id</ins>->group)      |
+| R21                | members(<ins>user_id</ins>->user, <ins>group_id</ins>->group)     |
+| R22                | group_invitation(<ins>user_id</ins>->user, <ins>group_id</ins>->group) |
 | R23                | report_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, report_id->report **NN**)|
 | R24                | common_help_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, common_help_id->common_help **NN**) |
 | R25                | appeal_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, unban_request_id->unban_request **NN**) |
@@ -157,7 +157,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | FD0801          | *none*|
 | **NORMAL FORM** | BCNF                 |
 
-| **TABLE R09**   | rollows              |
+| **TABLE R09**   | follows              |
 | --------------  | -------------------  |
 | **Keys**        | { user1_id, user2_id }|
 | **Functional Dependencies:** |         |
@@ -229,28 +229,28 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 | **TABLE R19**   | subgroup             |
 | --------------  | -------------------  |
-| **Keys**        | { id, group_id }     |
+| **Keys**        | { subgroup_id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD1901          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R20**   | owner                |
 | --------------  | -------------------  |
-| **Keys**        | { id, group_id }     |
+| **Keys**        | { user_id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2001          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R21**   | members              |
 | --------------  | -------------------  |
-| **Keys**        | { id, group_id }     |
+| **Keys**        | { user_id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2101          | *none*  |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R22**   | group_invitation     |
 | --------------  | -------------------  |
-| **Keys**        | { id, group_id }     |
+| **Keys**        | { user_id, group_id }     |
 | **Functional Dependencies:** |         |
 | FD2201          | *none*  |
 | **NORMAL FORM** | BCNF                 |
@@ -259,63 +259,63 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2301          | id → {opened, time, admin_id, user_id, report_id} |
+| FD2301          | {id} → {opened, time, admin_id, user_id, report_id} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R24**   | common_help_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2401          | id → {opened, time, admin_id, user_id, common_help_id} |
+| FD2401          | {id} → {opened, time, admin_id, user_id, common_help_id} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R25**   | appeal_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2501          | id → {opened, time, admin_id, user_id, unban_request_id} |
+| FD2501          | {id} → {opened, time, admin_id, user_id, unban_request_id} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R26**   | group_creation_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2601          | id → {opened, time, admin_id, user_id, group_id} |
+| FD2601          | {id} → {opened, time, admin_id, user_id, group_id} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R27**   | follow_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2701          | id → {opened, time, sender_id, notified_id, notification_type} |
+| FD2701          | {id} → {opened, time, sender_id, notified_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R28**   | new_message_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2801          | id → {opened, time, sender_id, notified_id, message_id} |
+| FD2801          | {id} → {opened, time, sender_id, notified_id, message_id} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R29**   | comment_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2901          | id → {opened, time, sender_id, notified_id, comment_id, notification_type} |
+| FD2901          | {id} → {opened, time, sender_id, notified_id, comment_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R30**   | post_notification    |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD3001          | id → {opened, time, sender_id, notified_id, post_id, notification_type} |
+| FD3001          | {id} → {opened, time, sender_id, notified_id, post_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R31**   | group_notification   |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD3101          | id → {opened, time, sender_id, notified_id, group_id, notification_type} |
+| FD3101          | {id} → {opened, time, sender_id, notified_id, group_id, notification_type} |
 | **NORMAL FORM** | BCNF                 |
 
 
