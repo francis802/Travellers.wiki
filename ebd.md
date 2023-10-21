@@ -58,7 +58,7 @@ In this artifact, we developed the Relational Schema of *Travellers*, based on t
 | R09                | follows(<ins>user1_id</ins>->user, <ins>user2_id</ins>->user) |
 | R10                | blocks(<ins>user1_id</ins>->user, <ins>user2_id</ins>->user) |
 | R11                | like_post(<ins>user_id</ins>->user, <ins>post_id</ins>->post)|
-| R12                | post(<ins>id</ins>, date **NN** **CK** date <= today, edited **NN** **DF** false, text **NN**, media, author_id->user **NN**, group_id->group **NN**) |
+| R12                | post(<ins>id</ins>, date **NN** **CK** date <= today, edited **NN** **DF** false, text, media, author_id->user **NN**, group_id->group **NN**) |
 | R13                | tag(<ins>id</ins>, hashtag **NN**)               |
 | R14                | post_tag(<ins>post_id</ins>->post, <ins>tag_id</ins>->tag) |
 | R15                | message(<ins>id</ins>, time **CK** time <= today, content **NN**, sender_id->user **NN**, receiver_id->user **NN**)  |
