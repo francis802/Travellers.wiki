@@ -58,7 +58,7 @@ In this artifact, we developed the Relational Schema of *Travellers*, based on t
 | R09                | follows(<ins>user1_id</ins>->user, <ins>user2_id</ins>->user) |
 | R10                | blocks(<ins>user1_id</ins>->user, <ins>user2_id</ins>->user) |
 | R11                | like_post(<ins>user_id</ins>->user, <ins>post_id</ins>->post)|
-| R12                | post(<ins>id</ins>, date **NN** **CK** date <= today, edited **NN** **DF** false, text, media, author_id->user **NN**, group_id->group **NN**) |
+| R12                | post(<ins>id</ins>, date **NN** **CK** date <= today, text, media, author_id->user **NN**, group_id->group **NN**, edited **NN** **DF** false) |
 | R13                | tag(<ins>id</ins>, hashtag **NN**)               |
 | R14                | post_tag(<ins>post_id</ins>->post, <ins>tag_id</ins>->tag) |
 | R15                | message(<ins>id</ins>, time **CK** time <= today, content **NN**, sender_id->user **NN**, receiver_id->user **NN**)  |
@@ -69,15 +69,15 @@ In this artifact, we developed the Relational Schema of *Travellers*, based on t
 | R20                | owner(<ins>user_id</ins>->user, <ins>group_id</ins>->group)      |
 | R21                | members(<ins>user_id</ins>->user, <ins>group_id</ins>->group)     |
 | R22                | group_invitation(<ins>user_id</ins>->user, <ins>group_id</ins>->group) |
-| R23                | report_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, report_id->report **NN**)|
-| R24                | common_help_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, common_help_id->common_help **NN**) |
-| R25                | appeal_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, unban_request_id->unban_request **NN**) |
-| R26                | group_creation_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, group_id->group **NN**)|
-| R27                | follow_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, notification_type **CK** notification_type **IN** follow_notification_types)                     |
-| R28                | new_message_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, message_id->message **NN**) |
-| R29                | comment_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, comment_id->comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types) |
-| R30                | post_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, post_id->post **NN**, notification_type **CK** notification_type **IN** post_notification_types) |
-| R31                | group_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, group_id->group **NN**, notification_type **CK** notification_type **IN** group_notification_types) |
+| R23                | report_notification(<ins>id</ins>, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, report_id->report **NN**, opened **NN** **DF** false)|
+| R24                | common_help_notification(<ins>id</ins>, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, common_help_id->common_help **NN**, opened **NN** **DF** false) |
+| R25                | appeal_notification(<ins>id</ins>, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, unban_request_id->unban_request **NN**, opened **NN** **DF** false) |
+| R26                | group_creation_notification(<ins>id</ins>, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, group_id->group **NN**, opened **NN** **DF** false,)|
+| R27                | follow_notification(<ins>id</ins>, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, notification_type **CK** notification_type **IN** follow_notification_types, opened **NN** **DF** false)                     |
+| R28                | new_message_notification(<ins>id</ins>, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, message_id->message **NN**, opened **NN** **DF** false) |
+| R29                | comment_notification(<ins>id</ins>, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, comment_id->comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types, opened **NN** **DF** false) |
+| R30                | post_notification(<ins>id</ins>, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, post_id->post **NN**, notification_type **CK** notification_type **IN** post_notification_types, opened **NN** **DF** false) |
+| R31                | group_notification(<ins>id</ins>, time **NN** **CK** time <= today, sender_id->user **NN**, notified_id->user **NN**, group_id->group **NN**, notification_type **CK** notification_type **IN** group_notification_types, opened **NN** **DF** false) |
 
 **Legend:**
 - UK = UNIQUE KEY
@@ -182,7 +182,7 @@ In this artifact, we developed the Relational Schema of *Travellers*, based on t
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD1201          | {id} → {date, edited, text, media, author_id, group_id} |
+| FD1201          | {id} → {date, text, media, author_id, group_id, edited} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R13**   | tag                  |
@@ -259,63 +259,63 @@ In this artifact, we developed the Relational Schema of *Travellers*, based on t
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2301          | {id} → {opened, time, admin_id, user_id, report_id} |
+| FD2301          | {id} → {time, admin_id, user_id, report_id, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R24**   | common_help_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2401          | {id} → {opened, time, admin_id, user_id, common_help_id} |
+| FD2401          | {id} → {time, admin_id, user_id, common_help_id, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R25**   | appeal_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2501          | {id} → {opened, time, admin_id, user_id, unban_request_id} |
+| FD2501          | {id} → {time, admin_id, user_id, unban_request_id, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R26**   | group_creation_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2601          | {id} → {opened, time, admin_id, user_id, group_id} |
+| FD2601          | {id} → {time, admin_id, user_id, group_id, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R27**   | follow_notification  |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2701          | {id} → {opened, time, sender_id, notified_id, notification_type} |
+| FD2701          | {id} → {time, sender_id, notified_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R28**   | new_message_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2801          | {id} → {opened, time, sender_id, notified_id, message_id} |
+| FD2801          | {id} → {time, sender_id, notified_id, message_id, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R29**   | comment_notification |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD2901          | {id} → {opened, time, sender_id, notified_id, comment_id, notification_type} |
+| FD2901          | {id} → {time, sender_id, notified_id, comment_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R30**   | post_notification    |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD3001          | {id} → {opened, time, sender_id, notified_id, post_id, notification_type} |
+| FD3001          | {id} → {time, sender_id, notified_id, post_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 | **TABLE R31**   | group_notification   |
 | --------------  | -------------------  |
 | **Keys**        | { id }               |
 | **Functional Dependencies:** |         |
-| FD3101          | {id} → {opened, time, sender_id, notified_id, group_id, notification_type} |
+| FD3101          | {id} → {time, sender_id, notified_id, group_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF                 |
 
 
