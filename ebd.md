@@ -66,9 +66,9 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 | R17                | like_comment(<ins>user_id</ins>->user, <ins>comment_id</ins>->comment) |
 | R18                | group(<ins>id</ins>, name **NN**, banner_pic)    |
 | R19                | subgroup(<ins>id</ins>->group, group_id->group **NN**)  |
-| R20                | owner(<ins>id</ins>->user, group_id->group **NN**)      |
-| R21                | member(<ins>id</ins>->user, group_id->group **NN**)     |
-| R22                | group_invitation(<ins>id</ins>->user, group_id->group **NN**) |
+| R20                | owner(<ins>id</ins>->user, <ins>group_id</ins>->group)      |
+| R21                | member(<ins>id</ins>->user, <ins>group_id</ins>->group)     |
+| R22                | group_invitation(<ins>id</ins>->user, <ins>group_id</ins>->group) |
 | R23                | report_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, report_id->report **NN**)|
 | R24                | common_help_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, common_help_id->common_help **NN**) |
 | R25                | appeal_notification(<ins>id</ins>, opened **NN** **DF** false, time **NN** **CK** time <= today, admin_id->admin **NN**, user_id->user **NN**, unban_request_id->unban_request **NN**) |
