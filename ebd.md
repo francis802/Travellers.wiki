@@ -9,7 +9,7 @@ In this artifact, we developed a class diagram for the social network *Traveller
 ### 1. Class diagram
 The following UML diagram consists of the modeling of the *Travellers* database, and its respective attributes, associations and restrictions:
 
-![UML_LBAW](uploads/5f379878b72c1d2905bd2054b0edfe0c/UML_LBAW.png)
+![UML_LBAW](uploads/8de6e8d9a992db0ffede3c21dd5107c8/UML_LBAW.png)
 
 ### 2. Additional Business Rules
  
