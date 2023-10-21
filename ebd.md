@@ -33,6 +33,8 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 - **BR13**: Users cannot request to join a group they are already a part of.
 
+- **BR14**: In post, media and text cant both be null.
+
 
 ---
 
