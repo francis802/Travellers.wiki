@@ -23,17 +23,15 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 
 - **BR08**: Users cannot follow themselves.
 
-- **BR09**: Users may only post to groups they belong to
+- **BR09**: The owner of a group is automatically a member of that group.
 
-- **BR10**: The owner of a group is automatically a member of that group.
+- **BR10**: Users cannot request to follow someone they are already following.
 
-- **BR11**: Users cannot request to follow someone they are already following.
-
-- **BR12**: Users cannot request to follow themselves.
+- **BR11**: Users cannot request to follow themselves.
 
 - **BR12**: Follow requests can only be sent to private profiles.
 
-- **BR14**: Users cannot request to join a group they are already a part of.
+- **BR13**: Users cannot request to join a group they are already a part of.
 
 
 ---
