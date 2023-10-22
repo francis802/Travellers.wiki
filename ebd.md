@@ -1598,7 +1598,7 @@ CREATE INDEX search_tag ON tag USING GIN (tsvectors);
 
 `CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1651,7 +1651,7 @@ EXECUTE PROCEDURE verify_post_likes();`
 
 CREATE FUNCTION verify_comment_likes() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1665,7 +1665,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -1704,7 +1704,7 @@ EXECUTE PROCEDURE verify_comment_likes();
 
 CREATE FUNCTION verify_group_post() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1720,7 +1720,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -1759,7 +1759,7 @@ EXECUTE PROCEDURE verify_group_post();
 
 CREATE FUNCTION verify_self_follow() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1773,7 +1773,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -1812,7 +1812,7 @@ EXECUTE PROCEDURE verify_self_follow();
 
 CREATE FUNCTION group_owner() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1822,7 +1822,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -1861,7 +1861,7 @@ EXECUTE PROCEDURE group_owner;
 
 CREATE FUNCTION verify_follow_request() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1877,7 +1877,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -1916,7 +1916,7 @@ EXECUTE PROCEDURE verify_follow_request();
 
 CREATE FUNCTION verify_self_follow_request() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1930,7 +1930,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -1969,7 +1969,7 @@ EXECUTE PROCEDURE verify_self_follow_request();
 
 CREATE FUNCTION verify_priv_follow_request() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -1985,7 +1985,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -2024,7 +2024,7 @@ EXECUTE PROCEDURE verify_priv_follow_request();
 
 CREATE FUNCTION verify_group_invite() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -2040,7 +2040,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -2079,7 +2079,7 @@ EXECUTE PROCEDURE verify_group_invite();
 
 CREATE FUNCTION delete_group() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -2095,7 +2095,7 @@ RETURN OLD;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -2134,7 +2134,7 @@ EXECUTE PROCEDURE delete_group();
 
 <br>CREATE FUNCTION delete_post() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -2148,7 +2148,7 @@ RETURN OLD;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
@@ -2187,7 +2187,7 @@ EXECUTE PROCEDURE delete_post();
 
 CREATE FUNCTION delete_comment() RETURNS TRIGGER AS
 
-$BODY$
+\$BODY\$
 
 BEGIN
 
@@ -2199,7 +2199,7 @@ RETURN OLD;
 
 END
 
-$BODY$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
