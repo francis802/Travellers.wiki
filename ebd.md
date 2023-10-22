@@ -2247,7 +2247,20 @@ EXECUTE PROCEDURE delete_comment();
 
 ### A.2. Database population
 
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+```sql
+INSERT INTO users (username, name, country, email, password, profile_photo)
+VALUES
+    ('francisco.campos03', 'Francisco Campos', 'Portugal', 'francisco.campos@gmail.com', 'p@ssw0rd1', 'https://picsum.photos/1000'),
+    ('antonio.romao03', 'António Romão', 'Portugal', 'antonio.romao@gmail.com', 'p@ssw0rd2', 'https://picsum.photos/1000'),
+    ('jonh-doe2346', 'Jonh Doe', 'United States', 'jonh.doe@gmail.com', 'p@ssw0rd3', 'https://picsum.photos/1000'),
+    ('jane-doe2346', 'Jane Doe', 'United States', 'jane.doe@gmail.com', 'p@ssw0rd4', 'https://picsum.photos/1000'),
+    ('hackerman', 'Hackerman', 'India', 'hacker.man@hack.hk', 'p@ssw0rd5', 'https://picsum.photos/1000');
+
+INSERT INTO admins (user_id)
+VALUES
+    (1),
+    (2);
+```
 
 ---
 
