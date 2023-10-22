@@ -532,7 +532,7 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 </tr>
 </table>
 
- Table X: Travellers workload
+Table X: Travellers workload
 
 ### 2\. Proposed Indices
 
@@ -548,9 +548,7 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 | **Cardinality** | medium |
 | **Clustering** | No |
 | **Justification** | Posts are the main object in a social network and therefore their table will be quite large. So, for each post it is frequent to search for the author, done by exact match in those ids. The update frequency is extremely rare and cardinality is medium so it's a good candidate for hash tables. |
-| **SQL code** | `CREATE INDEX post_author_id ON pPost USING hash (author);` |
-
-**Table X:** Post author index
+| **SQL code** | `CREATE INDEX post_author_id ON post USING hash (author_id);` |
 
 | **Index** | IDX02 |
 |-----------|-------|
@@ -560,21 +558,17 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 | **Cardinality** | medium |
 | **Clustering** | No |
 | **Justification** | Our social network is based on groups, and a post can only exist if it is associated with one.Therefore, for each post is frequent and needed search for the author, done by exact match in those ids.The update frequency is low and cardinality is medium so it's a good candidate for hash tables. |
-| **SQL code** | `CREATE INDEX post_group_id ON pPost USING hash (group);` |
-
-**Table X:** Post group index
+| **SQL code** | `CREATE INDEX post_group_id ON post USING hash (group_id);` |
 
 | **Index** | IDX03 |
 |-----------|-------|
-| **Relation** | members |
-| **Attribute** | id |
+| **Relation** | post_notification |
+| **Attribute** | notified_id |
 | **Type** | Hash |
 | **Cardinality** | medium |
 | **Clustering** | No |
-| **Justification** | In our application, posts are only allowed if they are associated with a group. To do this, the user must be a member of those groups. It will therefore be imperative to know which groups the user is a member of in order to build their feed and make posts, and this is checked by matching the user's id exactly in this table. The update frequency is low and the cardinality is medium, so it's a good candidate for hash tables. |
-| **SQL code** | `CREATE INDEX member_id ON members USING hash (notifiedID);` |
-
-**Table X:** Member id index
+| **Justification** | This table is expected to be large and several queries related to this kind of notifications need to frequently find out the user notified, done by exact match of user id and this attribute.The update frequency is low and cardinality is medium so it's a good candidate for hash tables. |
+| **SQL code** | `CREATE INDEX post_notified_id ON members USING hash (notified_id);` |
 
 #### 2.2. Full-text Search Indices
 
@@ -796,70 +790,68 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 </div></td>
 <td>
 
-<span dir="">-- Add column to users to store computed ts_vectors.</span>
+\-- Add column to users to store computed ts_vectors.
 
-<span dir="">ALTER TABLE users</span>
+ALTER TABLE users
 
-<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+ADD COLUMN tsvectors TSVECTOR;
 
-<span dir="">-- Create a function to automatically update ts_vectors.</span>
+\-- Create a function to automatically update ts_vectors.
 
-<span dir="">CREATE FUNCTION users_search_update() RETURNS TRIGGER AS $$</span>
+CREATE FUNCTION users_search_update() RETURNS TRIGGER AS $$
 
-<span dir="">BEGIN</span>
+BEGIN
 
-<span dir="">IF TG_OP = 'INSERT' THEN</span>
+IF TG_OP = 'INSERT' THEN
 
-<span dir="">NEW.tsvectors = (</span>
+NEW.tsvectors = (
 
-<span dir="">setweight(to_tsvector('portuguese', NEW.username), 'A') ||</span>
+setweight(to_tsvector('portuguese', NEW.username), 'A') ||
 
-<span dir="">setweight(to_tsvector('portuguese', NEW.name), 'B')</span>
+setweight(to_tsvector('portuguese', NEW.name), 'B')
 
-<span dir="">);</span>
+);
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">IF TG_OP = 'UPDATE' THEN</span>
+IF TG_OP = 'UPDATE' THEN
 
-<span dir="">IF (NEW.username \<\> OLD.username OR NEW.name \<\> OLD.name) THEN</span>
+IF (NEW.username \<\> OLD.username OR NEW.name \<\> OLD.name) THEN
 
-<span dir="">NEW.tsvectors = (</span>
+NEW.tsvectors = (
 
-<span dir="">setweight(to_tsvector('portuguese', NEW.username), 'A') ||</span>
+setweight(to_tsvector('portuguese', NEW.username), 'A') ||
 
-<span dir="">setweight(to_tsvector('portuguese', NEW.name), 'B')</span>
+setweight(to_tsvector('portuguese', NEW.name), 'B')
 
-<span dir="">);</span>
+);
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">RETURN NEW;</span>
+RETURN NEW;
 
-<span dir="">END $$</span>
+END $$
 
-<span dir="">LANGUAGE plpgsql;</span>
+LANGUAGE plpgsql;
 
-<span dir="">-- Create a trigger before insert or update on users</span>
+\-- Create a trigger before insert or update on users
 
-<span dir="">CREATE TRIGGER users_search_update</span>
+CREATE TRIGGER users_search_update
 
-<span dir="">BEFORE INSERT OR UPDATE ON users</span>
+BEFORE INSERT OR UPDATE ON users
 
-<span dir="">FOR EACH ROW</span>
+FOR EACH ROW
 
-<span dir="">EXECUTE PROCEDURE users_search_update();</span>
+EXECUTE PROCEDURE users_search_update();
 
-<span dir="">-- Create a GIN index for ts_vectors.</span>
+\-- Create a GIN index for ts_vectors.
 
-<span dir="">CREATE INDEX search_users ON users USING GIN (tsvectors);</span>
+CREATE INDEX search_users ON users USING GIN (tsvectors);
 </td>
 </tr>
 </table>
-
-**Table X:** Member id index
 
 <table>
 <tr>
@@ -1048,61 +1040,56 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 </div></td>
 <td>
 
-<div>
+\-- Add column to post to store computed ts_vectors.
 
-<span dir="">-- Add column to post to store computed ts_vectors.</span>
+ALTER TABLE post
 
-<span dir="">ALTER TABLE post</span>
+ADD COLUMN tsvectors TSVECTOR;
 
-<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+\-- Create a function to automatically update ts_vectors.
 
-<span dir="">-- Create a function to automatically update ts_vectors.</span>
+CREATE FUNCTION post_search_update() RETURNS TRIGGER AS $$
 
-<span dir="">CREATE FUNCTION post_search_update() RETURNS TRIGGER AS $$</span>
+BEGIN
 
-<span dir="">BEGIN</span>
+IF TG_OP = 'INSERT' THEN
 
-<span dir="">IF TG_OP = 'INSERT' THEN</span>
+NEW.tsvectors = to_tsvector('portuguese', NEW.text);
 
-<span dir="">NEW.tsvectors = to_tsvector('portuguese', NEW.text);</span>
+END IF;
 
-<span dir="">END IF;</span>
+IF TG_OP = 'UPDATE' THEN
 
-<span dir="">IF TG_OP = 'UPDATE' THEN</span>
+IF (NEW.text \<\> OLD.text) THEN
 
-<span dir="">IF (NEW.text \<\> OLD.text) THEN</span>
+NEW.tsvectors = to_tsvector('portuguese', NEW.text);
 
-<span dir="">NEW.tsvectors = to_tsvector('portuguese', NEW.text);</span>
+END IF;
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">END IF;</span>
+RETURN NEW;
 
-<span dir="">RETURN NEW;</span>
+END $$
 
-<span dir="">END $$</span>
+LANGUAGE plpgsql;
 
-<span dir="">LANGUAGE plpgsql;</span>
+\-- Create a trigger before insert or update on post
 
-<span dir="">-- Create a trigger before insert or update on post</span>
+CREATE TRIGGER post_search_update
 
-<span dir="">CREATE TRIGGER post_search_update</span>
+BEFORE INSERT OR UPDATE ON post
 
-<span dir="">BEFORE INSERT OR UPDATE ON post</span>
+FOR EACH ROW
 
-<span dir="">FOR EACH ROW</span>
+EXECUTE PROCEDURE post_search_update();
 
-<span dir="">EXECUTE PROCEDURE post_search_update();</span>
+\-- Create a GIN index for ts_vectors.
 
-<span dir="">-- Create a GIN index for ts_vectors.</span>
-
-<span dir="">CREATE INDEX search_post ON post USING GIN (tsvectors);</span>
-
-</div></td>
+CREATE INDEX search_post ON post USING GIN (tsvectors);
+</td>
 </tr>
 </table>
-
-**Table X:** Post text index
 
 <table>
 <tr>
@@ -1291,61 +1278,56 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 </div></td>
 <td>
 
-<div>
+\-- Add column to post to store computed ts_vectors.
 
-<span dir="">-- Add column to post to store computed ts_vectors.</span>
+ALTER TABLE groups
 
-<span dir="">ALTER TABLE groups</span>
+ADD COLUMN tsvectors TSVECTOR;
 
-<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+\-- Create a function to automatically update ts_vectors.
 
-<span dir="">-- Create a function to automatically update ts_vectors.</span>
+CREATE FUNCTION groups_search_update() RETURNS TRIGGER AS $$
 
-<span dir="">CREATE FUNCTION groups_search_update() RETURNS TRIGGER AS $$</span>
+BEGIN
 
-<span dir="">BEGIN</span>
+IF TG_OP = 'INSERT' THEN
 
-<span dir="">IF TG_OP = 'INSERT' THEN</span>
+NEW.tsvectors = to_tsvector('portuguese', NEW.name);
 
-<span dir="">NEW.tsvectors = to_tsvector('portuguese', NEW.name);</span>
+END IF;
 
-<span dir="">END IF;</span>
+IF TG_OP = 'UPDATE' THEN
 
-<span dir="">IF TG_OP = 'UPDATE' THEN</span>
+IF (NEW.name \<\> OLD.name) THEN
 
-<span dir="">IF (NEW.name \<\> OLD.name) THEN</span>
+NEW.tsvectors = to_tsvector('portuguese', NEW.name);
 
-<span dir="">NEW.tsvectors = to_tsvector('portuguese', NEW.name);</span>
+END IF;
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">END IF;</span>
+RETURN NEW;
 
-<span dir="">RETURN NEW;</span>
+END $$
 
-<span dir="">END $$</span>
+LANGUAGE plpgsql;
 
-<span dir="">LANGUAGE plpgsql;</span>
+\-- Create a trigger before insert or update on groups
 
-<span dir="">-- Create a trigger before insert or update on groups</span>
+CREATE TRIGGER groups_search_update
 
-<span dir="">CREATE TRIGGER groups_search_update</span>
+BEFORE INSERT OR UPDATE ON groups
 
-<span dir="">BEFORE INSERT OR UPDATE ON groups</span>
+FOR EACH ROW
 
-<span dir="">FOR EACH ROW</span>
+EXECUTE PROCEDURE groups_search_update();
 
-<span dir="">EXECUTE PROCEDURE groups_search_update();</span>
+\-- Create a GIN index for ts_vectors.
 
-<span dir="">-- Create a GIN index for ts_vectors.</span>
-
-<span dir="">CREATE INDEX search_groups ON groups USING GIN (tsvectors);</span>
-
-</div></td>
+CREATE INDEX search_groups ON groups USING GIN (tsvectors);
+</td>
 </tr>
 </table>
-
-**Table X:** Groups name index
 
 <table>
 <tr>
@@ -1536,59 +1518,57 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 
 <div>
 
-<span dir="">-- Add column to post to store computed ts_vectors.</span>
+\-- Add column to post to store computed ts_vectors.
 
-<span dir="">ALTER TABLE tag</span>
+ALTER TABLE tag
 
-<span dir="">ADD COLUMN tsvectors TSVECTOR;</span>
+ADD COLUMN tsvectors TSVECTOR;
 
-<span dir="">-- Create a function to automatically update ts_vectors.</span>
+\-- Create a function to automatically update ts_vectors.
 
-<span dir="">CREATE FUNCTION tag_search_update() RETURNS TRIGGER AS $$</span>
+CREATE FUNCTION tag_search_update() RETURNS TRIGGER AS $$
 
-<span dir="">BEGIN</span>
+BEGIN
 
-<span dir="">IF TG_OP = 'INSERT' THEN</span>
+IF TG_OP = 'INSERT' THEN
 
-<span dir="">NEW.tsvectors = to_tsvector('portuguese', NEW.hashtag);</span>
+NEW.tsvectors = to_tsvector('portuguese', NEW.hashtag);
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">IF TG_OP = 'UPDATE' THEN</span>
+IF TG_OP = 'UPDATE' THEN
 
-<span dir="">IF (NEW.hashtag \<\> OLD.hashtag) THEN</span>
+IF (NEW.hashtag \<\> OLD.hashtag) THEN
 
-<span dir="">NEW.tsvectors = to_tsvector('portuguese', NEW.hashtag);</span>
+NEW.tsvectors = to_tsvector('portuguese', NEW.hashtag);
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">END IF;</span>
+END IF;
 
-<span dir="">RETURN NEW;</span>
+RETURN NEW;
 
-<span dir="">END $$</span>
+END $$
 
-<span dir="">LANGUAGE plpgsql;</span>
+LANGUAGE plpgsql;
 
-<span dir="">-- Create a trigger before insert or update on tag</span>
+\-- Create a trigger before insert or update on tag
 
-<span dir="">CREATE TRIGGER tag_search_update</span>
+CREATE TRIGGER tag_search_update
 
-<span dir="">BEFORE INSERT OR UPDATE ON tag</span>
+BEFORE INSERT OR UPDATE ON tag
 
-<span dir="">FOR EACH ROW</span>
+FOR EACH ROW
 
-<span dir="">EXECUTE PROCEDURE tag_search_update();</span>
+EXECUTE PROCEDURE tag_search_update();
 
-<span dir="">-- Create a GIN index for ts_vectors.</span>
+\-- Create a GIN index for ts_vectors.
 
-<span dir="">CREATE INDEX search_tag ON tag USING GIN (tsvectors);</span>
+CREATE INDEX search_tag ON tag USING GIN (tsvectors);
 
 </div></td>
 </tr>
 </table>
-
-**Table X:** Tag hashtag index
 
 ### 3\. Triggers
 
@@ -1647,60 +1627,592 @@ EXECUTE PROCEDURE verify_post_likes();
 </tr>
 </table>
 
-| **Trigger** | TRIGGER02 |
-|-------------|-----------|
-| **Description** | Users may only like a comment once (BR06) |
-| `SQL code` |  |
+<table>
+<tr>
+<th>
 
-| **Trigger** | TRIGGER03 |
-|-------------|-----------|
-| **Description** | Users may only post to groups they are members of (BR07) |
-| `SQL code` |  |
+**Trigger**
+</th>
+<th>TRIGGER02</th>
+</tr>
+<tr>
+<td>
 
-| **Trigger** | TRIGGER04 |
-|-------------|-----------|
-| **Description** | Users cannot follow themselves (BR08) |
-| `SQL code` |  |
+**Description**
+</td>
+<td>Users may only like a comment once (BR06)</td>
+</tr>
+<tr>
+<td>
 
-| **Trigger** | TRIGGER05 |
-|-------------|-----------|
-| **Description** | The owner of a group is automatically a member of that group (BR09) |
-| `SQL code` |  |
+`SQL code`
+</td>
+<td>
 
-| **Trigger** | TRIGGER06 |
-|-------------|-----------|
-| **Description** | Users cannot request to follow someone they are already following (BR10) |
-| `SQL code` |  |
+CREATE FUNCTION verify_comment_likes() RETURNS TRIGGER AS
 
-| **Trigger** | TRIGGER07 |
-|-------------|-----------|
-| **Description** | Users cannot request to follow themselves (BR11) |
-| `SQL code` |  |
+$BODY$
 
-| **Trigger** | TRIGGER08 |
-|-------------|-----------|
-| **Description** | Follow requests can only be sent to private profiles (BR12) |
-| `SQL code` |  |
+BEGIN
 
-| **Trigger** | TRIGGER09 |
-|-------------|-----------|
-| **Description** | Users cannot be invited to join a group they are already a part of (BR13) |
-| `SQL code` |  |
+IF EXISTS (SELECT \* FROM like_comment WHERE NEW.user_id = user_id AND NEW.comment_id = comment_id) THEN
 
-| **Trigger** | TRIGGER10 |
-|-------------|-----------|
-| **Description** | When deleting a group it also deletes its subgroups, posts and notifications (BR15) |
-| `SQL code` |  |
+RAISE EXCEPTION "Users may only like a comment once";
 
-| **Trigger** | TRIGGER11 |
-|-------------|-----------|
-| **Description** | When deleting a post it also deletes its comments, likes and notifications (BR16) |
-| `SQL code` |  |
+END IF;
 
-| **Trigger** | TRIGGER12 |
-|-------------|-----------|
-| **Description** | When deleting a comment it also deletes its likes and notifications (BR17) |
-| `SQL code` |  |
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_comment_likes
+
+BEFORE INSERT OR UPDATE ON like_comment
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_comment_likes();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER03</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Users may only post to groups they are members of (BR07)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION verify_group_post() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+IF NOT EXISTS (SELECT \* FROM members WHERE NEW.author_id = user_id AND NEW.group_id = group_id)
+
+AND NEW.group_id IS NOT NULL THEN
+
+RAISE EXCEPTION "Users may only post to groups they are members of";
+
+END IF;
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_group_post
+
+BEFORE INSERT OR UPDATE ON post
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_group_post();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER04</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Users cannot follow themselves (BR08)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION verify_self_follow() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+IF NEW.user1_id = NEW.user2_id THEN
+
+RAISE EXCEPTION "Users cannot follow themselves";
+
+END IF;
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_self_follow
+
+BEFORE INSERT OR UPDATE ON follows
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_self_follow();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER05</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>The owner of a group is automatically a member of that group (BR09)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION group_owner() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+INSERT INTO members (user_id, group_id) VALUES (NEW.user_id, NEW.group_id)
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER group_owner
+
+AFTER INSERT ON owner
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE group_owner;
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER06</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Users cannot request to follow someone they are already following (BR10)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION verify_follow_request() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+IF EXISTS
+
+ (SELECT \* FROM follows WHERE NEW.user1_id = user1_id AND NEW.user2_id = user2_id) THEN
+
+RAISE EXCEPTION "Users cannot request to follow someone they are already following";
+
+END IF;
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_follow_request
+
+BEFORE INSERT ON requests
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_follow_request();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER07</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Users cannot request to follow themselves (BR11)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION verify_self_follow_request() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+IF NEW.user1_id = NEW.user2_id THEN
+
+RAISE EXCEPTION "Users cannot request to follow themselves";
+
+END IF;
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_self_follow_request
+
+BEFORE INSERT OR UPDATE ON requests
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_self_follow_request();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER08</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Follow requests can only be sent to private profiles (BR12)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION verify_priv_follow_request() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+IF EXISTS
+
+ (SELECT \* FROM users WHERE NEW.user2_id = id AND profile_private = false) THEN
+
+RAISE EXCEPTION "Follow requests can only be sent to private profiles";
+
+END IF;
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_follow_request
+
+BEFORE INSERT OR UPDATE ON requests
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_priv_follow_request();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER09</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Users cannot be invited to join a group they are already a part of (BR13)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION verify_group_invite() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+IF EXISTS
+
+ (SELECT \* FROM members WHERE NEW.user_id = user_id AND NEW.group_id = group_id) THEN
+
+RAISE EXCEPTION "Users cannot be invited to join a group they are already a part of";
+
+END IF;
+
+RETURN NEW;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_group_invite
+
+BEFORE INSERT ON group_invitation
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE verify_group_invite();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER10</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>When deleting a group it also deletes its subgroups, posts and notifications (BR15)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION delete_group() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+DELETE FROM subgroup WHERE OLD.id = subgroup.group_id;
+
+DELETE FROM post WHERE OLD.id = post.group_id;
+
+DELETE FROM group_invitation WHERE OLD.id = group_invitation.group_id;
+
+DELETE FROM group_notification WHERE OLD.id = group_notification.group_id;
+
+RETURN OLD;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER delete_group
+
+BEFORE DELETE ON groups
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE delete_group();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER11</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>When deleting a post it also deletes its comments, likes and notifications (BR16)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+<br>CREATE FUNCTION delete_post() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+DELETE FROM comments WHERE OLD.id = comments.post_id;
+
+DELETE FROM like_post WHERE OLD.id = like_post.post_id;
+
+DELETE FROM post_notification WHERE OLD.id = post_notification.post_id;
+
+RETURN OLD;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER delete_post
+
+BEFORE DELETE ON post
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE delete_post();
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER12</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>When deleting a comment it also deletes its likes and notifications (BR17)</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+CREATE FUNCTION delete_comment() RETURNS TRIGGER AS
+
+$BODY$
+
+BEGIN
+
+DELETE FROM like_comment WHERE OLD.id = like_comment.comment_id;
+
+DELETE FROM comment_notification WHERE OLD.id = comment_notification.comment_id;
+
+RETURN OLD;
+
+END
+
+$BODY$
+
+LANGUAGE plpgsql;
+
+CREATE TRIGGER delete_comment
+
+BEFORE DELETE ON comments
+
+FOR EACH ROW
+
+EXECUTE PROCEDURE delete_comment();
+</td>
+</tr>
+</table>
 
 ### 4\. Transactions
 
