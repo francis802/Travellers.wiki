@@ -93,8 +93,6 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 
 ### 3\. Schema validation
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
-
 | **TABLE R01** | users |
 |---------------|-------|
 | **Keys** | { id } |
@@ -330,8 +328,6 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 
 ### 1\. Database Workload
 
-> A study of the predicted system load (database load). Estimate of tuples at each relation.
-
 <table>
 <tr>
 <td>Identifier</td>
@@ -430,20 +426,6 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 <td>1k</td>
 </tr>
 <tr>
-<td>
-
-</td>
-<td>
-
-</td>
-<td>
-
-</td>
-<td>
-
-</td>
-</tr>
-<tr>
 <td>RS16</td>
 <td>comment</td>
 <td>10k</td>
@@ -487,54 +469,60 @@ In this artifact, we estimated the database workload present on _Travellers_, so
 </tr>
 <tr>
 <td>RS23</td>
-<td>report_notification</td>
+<td>group_creation</td>
 <td>10</td>
 <td>10</td>
 </tr>
 <tr>
 <td>RS24</td>
-<td>common_help_notification</td>
+<td>report_notification</td>
 <td>10</td>
 <td>10</td>
 </tr>
 <tr>
 <td>RS25</td>
-<td>apeal_notification</td>
+<td>common_help_notification</td>
 <td>10</td>
 <td>10</td>
 </tr>
 <tr>
 <td>RS26</td>
+<td>apeal_notification</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RS27</td>
 <td>group_creation_notification</td>
 <td>1k</td>
 <td>10</td>
 </tr>
 <tr>
-<td>RS27</td>
+<td>RS28</td>
 <td>follow_notification</td>
 <td>100</td>
 <td>10</td>
 </tr>
 <tr>
-<td>RS28</td>
+<td>RS29</td>
 <td>new_message_notification</td>
 <td>100k</td>
 <td>1k</td>
 </tr>
 <tr>
-<td>RS29</td>
+<td>RS30</td>
 <td>comment_notification</td>
 <td>1k</td>
 <td>100</td>
 </tr>
 <tr>
-<td>RS30</td>
+<td>RS31</td>
 <td>post_notification</td>
 <td>1k</td>
 <td>100</td>
 </tr>
 <tr>
-<td>RS31</td>
+<td>RS32</td>
 <td>group_notification</td>
 <td>1k</td>
 <td>100</td>
@@ -546,8 +534,6 @@ Table X: Travellers workload
 ### 2\. Proposed Indices
 
 #### 2.1. Performance Indices
-
-> Indices proposed to improve performance of the identified queries.
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -585,219 +571,54 @@ Table X: Travellers workload
 
 <table>
 <tr>
-<td>
+<th>
 
-<div>
+**Index**
+</th>
+<th>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>IDX04</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**IDX04**
+</th>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index relation</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Index relation**
+</td>
 <td>users</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index attributes</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>name, username</div></td>
+**Index attributes**
+</td>
+<td>name, username</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index type</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>GIN</div>
-</div>
-</div></td>
+**Index type**
+</td>
+<td>GIN</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Clustering</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>No</div>
-</div>
-</div>
-</div>
-</div></td>
+**Clustering**
+</td>
+<td>No</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Justification</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Justification**
+</td>
 <td>
-
-<span dir="">To provide full-text search feature to look for users based on maching names or usernames.The type of this index is GIN because no frequent changes are expected in these fields.</span>
+To provide full-text search feature to look for users based on maching names or usernames.The type of this index is GIN because no frequent changes are expected in these fields.
 </td>
 </tr>
 <tr>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>SQL code</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
+<td colspan="2">
 
 \-- Add column to users to store computed ts_vectors.
 
@@ -1581,8 +1402,6 @@ CREATE INDEX search_tag ON tag USING GIN (tsvectors);
 
 ### 3\. Triggers
 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
-
 <table>
 <tr>
 <th>
@@ -1599,13 +1418,10 @@ CREATE INDEX search_tag ON tag USING GIN (tsvectors);
 <td>Users may only like a post once (BR05)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
-`CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
+```sql
+CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
 
 \$BODY\$
 
@@ -1631,7 +1447,8 @@ BEFORE INSERT OR UPDATE ON like_post
 
 FOR EACH ROW
 
-EXECUTE PROCEDURE verify_post_likes();`
+EXECUTE PROCEDURE verify_post_likes();
+```
 </td>
 </tr>
 </table>
@@ -1652,12 +1469,9 @@ EXECUTE PROCEDURE verify_post_likes();`
 <td>Users may only like a comment once (BR06)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_comment_likes() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -1685,6 +1499,7 @@ BEFORE INSERT OR UPDATE ON like_comment
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_comment_likes();
+```
 </td>
 </tr>
 </table>
@@ -1705,12 +1520,9 @@ EXECUTE PROCEDURE verify_comment_likes();
 <td>Users may only post to groups they are members of (BR07)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_group_post() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -1740,6 +1552,7 @@ BEFORE INSERT OR UPDATE ON post
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_group_post();
+```
 </td>
 </tr>
 </table>
@@ -1760,12 +1573,9 @@ EXECUTE PROCEDURE verify_group_post();
 <td>Users cannot follow themselves (BR08)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_self_follow() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -1793,6 +1603,7 @@ BEFORE INSERT OR UPDATE ON follows
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_self_follow();
+```
 </td>
 </tr>
 </table>
@@ -1813,12 +1624,9 @@ EXECUTE PROCEDURE verify_self_follow();
 <td>The owner of a group is automatically a member of that group (BR09)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION group_owner() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -1842,6 +1650,7 @@ AFTER INSERT ON owner
 FOR EACH ROW
 
 EXECUTE PROCEDURE group_owner;
+```
 </td>
 </tr>
 </table>
@@ -1862,12 +1671,9 @@ EXECUTE PROCEDURE group_owner;
 <td>Users cannot request to follow someone they are already following (BR10)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_follow_request() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -1897,6 +1703,7 @@ BEFORE INSERT ON requests
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_follow_request();
+```
 </td>
 </tr>
 </table>
@@ -1917,12 +1724,9 @@ EXECUTE PROCEDURE verify_follow_request();
 <td>Users cannot request to follow themselves (BR11)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_self_follow_request() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -1950,6 +1754,7 @@ BEFORE INSERT OR UPDATE ON requests
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_self_follow_request();
+```
 </td>
 </tr>
 </table>
@@ -1970,12 +1775,9 @@ EXECUTE PROCEDURE verify_self_follow_request();
 <td>Follow requests can only be sent to private profiles (BR12)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_priv_follow_request() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -2005,6 +1807,7 @@ BEFORE INSERT OR UPDATE ON requests
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_priv_follow_request();
+```
 </td>
 </tr>
 </table>
@@ -2025,12 +1828,9 @@ EXECUTE PROCEDURE verify_priv_follow_request();
 <td>Users cannot be invited to join a group they are already a part of (BR13)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION verify_group_invite() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -2060,6 +1860,7 @@ BEFORE INSERT ON group_invitation
 FOR EACH ROW
 
 EXECUTE PROCEDURE verify_group_invite();
+```
 </td>
 </tr>
 </table>
@@ -2080,12 +1881,9 @@ EXECUTE PROCEDURE verify_group_invite();
 <td>When deleting a group it also deletes its subgroups, posts and notifications (BR15)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION delete_group() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -2115,6 +1913,7 @@ BEFORE DELETE ON groups
 FOR EACH ROW
 
 EXECUTE PROCEDURE delete_group();
+```
 </td>
 </tr>
 </table>
@@ -2135,13 +1934,10 @@ EXECUTE PROCEDURE delete_group();
 <td>When deleting a post it also deletes its comments, likes and notifications (BR16)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
-<br>CREATE FUNCTION delete_post() RETURNS TRIGGER AS
+```sql
+CREATE FUNCTION delete_post() RETURNS TRIGGER AS
 
 \$BODY\$
 
@@ -2168,6 +1964,7 @@ BEFORE DELETE ON post
 FOR EACH ROW
 
 EXECUTE PROCEDURE delete_post();
+```
 </td>
 </tr>
 </table>
@@ -2188,12 +1985,9 @@ EXECUTE PROCEDURE delete_post();
 <td>When deleting a comment it also deletes its likes and notifications (BR17)</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-`SQL code`
-</td>
-<td>
-
+```sql
 CREATE FUNCTION delete_comment() RETURNS TRIGGER AS
 
 \$BODY\$
@@ -2219,6 +2013,7 @@ BEFORE DELETE ON comments
 FOR EACH ROW
 
 EXECUTE PROCEDURE delete_comment();
+```
 </td>
 </tr>
 </table>
