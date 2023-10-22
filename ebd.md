@@ -10,7 +10,7 @@ In this artifact, we developed a class diagram for the social network _Traveller
 
 The following UML diagram consists of the modeling of the _Travellers_ database, and its respective attributes, associations and restrictions:
 
-![UML_LBAW](uploads/8de6e8d9a992db0ffede3c21dd5107c8/UML_LBAW.png)
+![UML_LBAW](uploads/5e408d12be3efb7e9fb9037a9af17668/UML_LBAW.png)
 
 ### 2\. Additional Business Rules
 
@@ -29,6 +29,7 @@ In the ER Component we defined 4 business rules. After the modeling of the datab
 - **BR15**: When deleting a group it also deletes its subgroups, posts and notifications.
 - **BR16**: When deleting a post it also deletes its comments, likes and notifications.
 - **BR17**: When deleting a comment it also deletes its likes and notifications.
+- **BR18**: Admins will get randomly allocated to admin issues (such as reports, help requests and group creation requests).
 
 ---
 
