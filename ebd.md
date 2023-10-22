@@ -1001,7 +1001,7 @@ BEGIN
 
 IF EXISTS (SELECT \* FROM like_post WHERE NEW.user_id = user_id AND NEW.post_id = post_id) THEN
 
-RAISE EXCEPTION "Users may only like a post once";
+RAISE EXCEPTION 'Users may only like a post once';
 
 END IF;
 
@@ -1052,7 +1052,7 @@ BEGIN
 
 IF EXISTS (SELECT \* FROM like_comment WHERE NEW.user_id = user_id AND NEW.comment_id = comment_id) THEN
 
-RAISE EXCEPTION "Users may only like a comment once";
+RAISE EXCEPTION 'Users may only like a comment once';
 
 END IF;
 
@@ -1105,7 +1105,7 @@ IF NOT EXISTS (SELECT \* FROM members WHERE NEW.author_id = user_id AND NEW.grou
 
 AND NEW.group_id IS NOT NULL THEN
 
-RAISE EXCEPTION "Users may only post to groups they are members of";
+RAISE EXCEPTION 'Users may only post to groups they are members of';
 
 END IF;
 
@@ -1156,7 +1156,7 @@ BEGIN
 
 IF NEW.user1_id = NEW.user2_id THEN
 
-RAISE EXCEPTION "Users cannot follow themselves";
+RAISE EXCEPTION 'Users cannot follow themselves';
 
 END IF;
 
@@ -1205,7 +1205,7 @@ CREATE FUNCTION group_owner() RETURNS TRIGGER AS
 
 BEGIN
 
-INSERT INTO members (user_id, group_id) VALUES (NEW.user_id, NEW.group_id)
+INSERT INTO members (user_id, group_id) VALUES (NEW.user_id, NEW.group_id);
 
 RETURN NEW;
 
@@ -1256,7 +1256,7 @@ IF EXISTS
 
 (SELECT \* FROM follows WHERE NEW.user1_id = user1_id AND NEW.user2_id = user2_id) THEN
 
-RAISE EXCEPTION "Users cannot request to follow someone they are already following";
+RAISE EXCEPTION 'Users cannot request to follow someone they are already following';
 
 END IF;
 
@@ -1307,7 +1307,7 @@ BEGIN
 
 IF NEW.user1_id = NEW.user2_id THEN
 
-RAISE EXCEPTION "Users cannot request to follow themselves";
+RAISE EXCEPTION 'Users cannot request to follow themselves';
 
 END IF;
 
@@ -1360,7 +1360,7 @@ IF EXISTS
 
 (SELECT \* FROM users WHERE NEW.user2_id = id AND profile_private = false) THEN
 
-RAISE EXCEPTION "Follow requests can only be sent to private profiles";
+RAISE EXCEPTION 'Follow requests can only be sent to private profiles';
 
 END IF;
 
@@ -1372,7 +1372,7 @@ END
 
 LANGUAGE plpgsql;
 
-CREATE TRIGGER verify_follow_request
+CREATE TRIGGER verify_priv_follow_request
 
 BEFORE INSERT OR UPDATE ON requests
 
@@ -1413,7 +1413,7 @@ IF EXISTS
 
 (SELECT \* FROM members WHERE NEW.user_id = user_id AND NEW.group_id = group_id) THEN
 
-RAISE EXCEPTION "Users cannot be invited to join a group they are already a part of";
+RAISE EXCEPTION 'Users cannot be invited to join a group they are already a part of';
 
 END IF;
 
