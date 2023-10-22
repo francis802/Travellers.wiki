@@ -2255,8 +2255,7 @@ EXECUTE PROCEDURE delete_comment();
 
 Changes made to the first submission:
 
-1. Item 1
-2. ..
+1. First Delivery Done
 
 ---
 
