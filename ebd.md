@@ -1597,62 +1597,62 @@ Table X: Travellers workload
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users may only like a post once (BR05) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER02                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users may only like a comment once (BR06) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER03                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users may only post to groups they are members of (BR07) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER04                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users cannot follow themselves (BR08) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER05                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | The owner of a group is automatically a member of that group (BR09) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER06                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users cannot request to follow someone they are already following (BR10) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER07                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users cannot request to follow themselves (BR11) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER08                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Follow requests can only be sent to private profiles (BR12) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER09                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | Users cannot be invited to join a group they are already a part of (BR13) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER10                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | When deleting a group it also deletes its subgroups, posts and notifications (BR15) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER11                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | When deleting a post it also deletes its comments, likes and notifications (BR16) |
 | `SQL code`                                             ||
 
 | **Trigger**      | TRIGGER12                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
+| **Description**  | When deleting a comment it also deletes its likes and notifications (BR17) |
 | `SQL code`                                             ||
 
 ### 4. Transactions
