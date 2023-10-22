@@ -252,70 +252,70 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |---------------|------------------|
 | **Keys** | { user_id, group_id } |
 | **Functional Dependencies:** |  |
-| FD2201 | _none_ |
+| FD2301 | _none_ |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R24** | report_notification |
 |---------------|---------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2301 | {id} → {time, admin_id, user_id, report_id, opened} |
+| FD2401 | {id} → {time, admin_id, user_id, report_id, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R25** | common_help_notification |
 |---------------|--------------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2401 | {id} → {time, admin_id, user_id, common_help_id, opened} |
+| FD2501 | {id} → {time, admin_id, user_id, common_help_id, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R26** | appeal_notification |
 |---------------|---------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2501 | {id} → {time, admin_id, user_id, unban_request_id, opened} |
+| FD2601 | {id} → {time, admin_id, user_id, unban_request_id, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R27** | group_creation_notification |
 |---------------|-----------------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2601 | {id} → {time, admin_id, user_id, group_id, opened} |
+| FD2701 | {id} → {time, admin_id, user_id, group_id, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R28** | follow_notification |
 |---------------|---------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2701 | {id} → {time, sender_id, notified_id, notification_type, opened} |
+| FD2801 | {id} → {time, sender_id, notified_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R29** | new_message_notification |
 |---------------|--------------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2801 | {id} → {time, sender_id, notified_id, message_id, opened} |
+| FD2901 | {id} → {time, sender_id, notified_id, message_id, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R30** | comment_notification |
 |---------------|----------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2901 | {id} → {time, sender_id, notified_id, comment_id, notification_type, opened} |
+| FD3001 | {id} → {time, sender_id, notified_id, comment_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R32** | post_notification |
 |---------------|-------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD3001 | {id} → {time, sender_id, notified_id, post_id, notification_type, opened} |
+| FD3101 | {id} → {time, sender_id, notified_id, post_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R32** | group_notification |
 |---------------|--------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD3101 | {id} → {time, sender_id, notified_id, group_id, notification_type, opened} |
+| FD3201 | {id} → {time, sender_id, notified_id, group_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
 Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational schema presented above is also in the BCNF and, therefore, the schema does not need to be further normalized.
@@ -563,22 +563,14 @@ Table X: Travellers workload
 | **Cardinality** | medium |
 | **Clustering** | No |
 | **Justification** | This table is expected to be large and several queries related to this kind of notifications need to frequently find out the user notified, done by exact match of user id and this attribute.The update frequency is low and cardinality is medium so it's a good candidate for hash tables. |
-| **SQL code** | `CREATE INDEX post_notified_id ON members USING hash (notified_id);` |
+| **SQL code** | `CREATE INDEX post_notified_id ON post_notification USING hash (notified_id);` |
 
 #### 2.2. Full-text Search Indices
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
-
 <table>
 <tr>
-<th>
-
-**Index**
-</th>
-<th>
-
-**IDX04**
-</th>
+<th>Index</th>
+<th>IDX04</th>
 </tr>
 <tr>
 <td>
@@ -620,6 +612,7 @@ To provide full-text search feature to look for users based on maching names or 
 <tr>
 <td colspan="2">
 
+```sql
 \-- Add column to users to store computed ts_vectors.
 
 ALTER TABLE users
@@ -679,197 +672,56 @@ EXECUTE PROCEDURE users_search_update();
 \-- Create a GIN index for ts_vectors.
 
 CREATE INDEX search_users ON users USING GIN (tsvectors);
+```
 </td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>IDX05</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+<th>Index</th>
+<th>IDX05</th>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index relation</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Index relation**
+</td>
 <td>post</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index attributes</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Index attributes**
+</td>
 <td>text</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index type</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>GIN</div>
-</div></td>
+**Index type**
+</td>
+<td>>GIN</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Clustering</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>No</div>
-</div>
-</div>
-</div></td>
+**Clustering**
+<td>No</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Justification</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Justification**
+</td>
 <td>
-
-<div>
-
-<span dir="">To provide full-text search feature to look for posts based on maching texts.The type of this index is GIN because no changes are expected in these fields.</span>
-
-</div></td>
+To provide full-text search feature to look for posts based on maching texts.The type of this index is GIN because no changes are expected in these fields.
+</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>SQL code</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
+```sql
 \-- Add column to post to store computed ts_vectors.
 
 ALTER TABLE post
@@ -917,197 +769,58 @@ EXECUTE PROCEDURE post_search_update();
 \-- Create a GIN index for ts_vectors.
 
 CREATE INDEX search_post ON post USING GIN (tsvectors);
+```
 </td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>IDX06</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+<th>Index</th>
+<th>IDX06</th>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index relation</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Index relation**
+</td>
 <td>groups</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index attributes</div>
+**Index attributes**
 </div>
-</div>
-</div>
-</div>
-</div></td>
+</td>
 <td>name</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index type</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>GIN</div>
-</div></td>
+**Index type**
+</td>
+<td>>GIN</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Clustering</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>No</div>
-</div>
-</div>
-</div></td>
+**Clustering**
+</td>
+<td>No</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Justification</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Justification**
+</td>
 <td>
-
-<div>
-
-<span dir="">To provide full-text search feature to look for groups based on maching name. The type of this index is GIN because no changes are expected in these fields..</span>
-
-</div></td>
+To provide full-text search feature to look for groups based on maching name. The type of this index is GIN because no changes are expected in these fields.
+</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>SQL code</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
+```sql
 \-- Add column to post to store computed ts_vectors.
 
 ALTER TABLE groups
@@ -1155,199 +868,57 @@ EXECUTE PROCEDURE groups_search_update();
 \-- Create a GIN index for ts_vectors.
 
 CREATE INDEX search_groups ON groups USING GIN (tsvectors);
+```
 </td>
 </tr>
 </table>
 
 <table>
 <tr>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>IDX07</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+<th>Index</th>
+<th>IDX07</th>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index relation</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Index relation**
+</td>
 <td>tag</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index attributes</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Index attributes**
+</td>
 <td>hashtag</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Index type</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>GIN</div>
-</div></td>
+**Index type**
+</td>
+<td>GIN</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Clustering</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
-<div>
-
-<div>
-
-<div>No</div>
-</div>
-</div>
-</div></td>
+**Clustering**
+</td>
+<td>No</td>
 </tr>
 <tr>
 <td>
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>Justification</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
+**Justification**
+</td>
 <td>
-
-<div>
-
-<span dir="">To provide full-text search feature to look for tags based on maching hashtags.The type of this index is GIN because no changes are expected in these fields.</span>
-
-</div></td>
+To provide full-text search feature to look for tags based on maching hashtags.The type of this index is GIN because no changes are expected in these fields.
+</td>
 </tr>
 <tr>
-<td>
+<td colspan="2">
 
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>
-
-<div>SQL code</div>
-</div>
-</div>
-</div>
-</div>
-</div></td>
-<td>
-
-<div>
-
+```sql
 \-- Add column to post to store computed ts_vectors.
 
 ALTER TABLE tag
@@ -1395,6 +966,7 @@ EXECUTE PROCEDURE tag_search_update();
 \-- Create a GIN index for ts_vectors.
 
 CREATE INDEX search_tag ON tag USING GIN (tsvectors);
+```
 
 </div></td>
 </tr>
