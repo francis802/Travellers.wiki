@@ -57,7 +57,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R15 | message(<ins>id</ins>, time **CK** time \<= today, content **NN**, sender_id-\>user **NN**, receiver_id-\>user **NN**) |
 | R16 | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date \<= today, post_id-\>post **NN**, author_id-\>user **NN**) |
 | R17 | like_comment(<ins>user_id</ins>-\>user, <ins>comment_id</ins>-\>comment) |
-| R18 | groups(<ins>id</ins>, name **NN**, banner_pic) |
+| R18 | groups(<ins>id</ins>, name **NN**, description **NN**, banner_pic) |
 | R19 | subgroup(<ins>subgroup_id</ins>-\>group, group_id-\>group **NN**) |
 | R20 | owner(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R21 | members(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
@@ -217,7 +217,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |---------------|--------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD1801 | {id} → {name, banner_pic} |
+| FD1801 | {id} → {name, description, banner_pic} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R19** | subgroup |
