@@ -545,40 +545,35 @@ Table X: Travellers workload
 | **Index**           | IDX01                                 |
 | ---                 | ---                                    |
 | **Relation**        | post    |
-| **Attribute**       | author   |
+| **Attribute**       | author_id   |
 | **Type**            | Hash              |
 | **Cardinality**     | medium |
 | **Clustering**      | No                |
 | **Justification**   | Posts are the main object in a social network and therefore their table will be quite large. So, for each post it is frequent to search for the author, done by exact match in those ids. The update frequency is extremely rare and cardinality is medium so it's a good candidate for hash tables.|
-| **SQL code**        | `CREATE INDEX post_author_id ON pPost USING hash (author);`|
+| **SQL code**        | `CREATE INDEX post_author_id ON post USING hash (author_id);`|
 
-
-**Table X:** Post author index
 
 | **Index**           | IDX02                                 |
 | ---                 | ---                                    |
 | **Relation**        | post    |
-| **Attribute**       | group   |
+| **Attribute**       | group_id   |
 | **Type**            | Hash              |
 | **Cardinality**     | medium |
 | **Clustering**      | No                |
 | **Justification**   | Our social network is based on groups, and a post can only exist if it is associated with one.Therefore, for each post is frequent and needed search for the author, done by exact match in those ids.The update frequency is low and cardinality is medium so it's a good candidate for hash tables.|
-| **SQL code**        | `CREATE INDEX post_group_id ON pPost USING hash (group);`|
+| **SQL code**        | `CREATE INDEX post_group_id ON post USING hash (group_id);`|
 
-**Table X:** Post group index
 
 | **Index**           | IDX03                                 |
 | ---                 | ---                                    |
-| **Relation**        | members    |
-| **Attribute**       | id   |
-| **Type**            | Hash              |
+| **Relation**        | post_notification    |
+| **Attribute**       | notified_id   |
+| **Type**            | Hash             |
 | **Cardinality**     | medium |
 | **Clustering**      | No                |
-| **Justification**   | In our application, posts are only allowed if they are associated with a group. To do this, the user must be a member of those groups. It will therefore be imperative to know which groups the user is a member of in order to build their feed and make posts, and this is checked by matching the user's id exactly in this table. The update frequency is low and the cardinality is medium, so it's a good candidate for hash tables.|
-| **SQL code**        | `CREATE INDEX member_id ON members USING hash (notifiedID);`|
+| **Justification**   | This table is expected to be large. .|
+| **SQL code**        | `CREATE INDEX post_notified_id ON members USING hash (notified_id);`|
 
-
-**Table X:** Member id index
 
 #### 2.2. Full-text Search Indices 
 
@@ -862,7 +857,7 @@ Table X: Travellers workload
 </tr>
 </table>
 
-**Table X:** Member id index
+
 
 <table>
 <tr>
@@ -1105,7 +1100,6 @@ Table X: Travellers workload
 </tr>
 </table>
 
-**Table X:** Post text index
 
 <table>
 <tr>
@@ -1347,8 +1341,6 @@ Table X: Travellers workload
 </tr>
 </table>
 
-**Table X:** Groups name index
-
 <table>
 <tr>
 <td>
@@ -1589,7 +1581,6 @@ Table X: Travellers workload
 </tr>
 </table>
 
-**Table X:** Tag hashtag index
 
 ### 3. Triggers
  
@@ -1597,76 +1588,7 @@ Table X: Travellers workload
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
-| **Description**  | Users may only like a post once (BR05) |
-| `SQL code`                                             |CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
-$BODY$
-BEGIN
-    IF EXISTS (SELECT * FROM like_post WHERE NEW.user_id = user_id AND NEW.post_id = post_id) THEN
-        RAISE EXCEPTION "Users may only like a post once";
-    END IF;
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER verify_post_likes
-    BEFORE INSERT OR UPDATE ON like_post
-    FOR EACH ROW
-    EXECUTE PROCEDURE verify_post_likes();|
-
-| **Trigger**      | TRIGGER02                              |
-| ---              | ---                                    |
-| **Description**  | Users may only like a comment once (BR06) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER03                              |
-| ---              | ---                                    |
-| **Description**  | Users may only post to groups they are members of (BR07) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER04                              |
-| ---              | ---                                    |
-| **Description**  | Users cannot follow themselves (BR08) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER05                              |
-| ---              | ---                                    |
-| **Description**  | The owner of a group is automatically a member of that group (BR09) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER06                              |
-| ---              | ---                                    |
-| **Description**  | Users cannot request to follow someone they are already following (BR10) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER07                              |
-| ---              | ---                                    |
-| **Description**  | Users cannot request to follow themselves (BR11) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER08                              |
-| ---              | ---                                    |
-| **Description**  | Follow requests can only be sent to private profiles (BR12) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER09                              |
-| ---              | ---                                    |
-| **Description**  | Users cannot be invited to join a group they are already a part of (BR13) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER10                              |
-| ---              | ---                                    |
-| **Description**  | When deleting a group it also deletes its subgroups, posts and notifications (BR15) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER11                              |
-| ---              | ---                                    |
-| **Description**  | When deleting a post it also deletes its comments, likes and notifications (BR16) |
-| `SQL code`                                             ||
-
-| **Trigger**      | TRIGGER12                              |
-| ---              | ---                                    |
-| **Description**  | When deleting a comment it also deletes its likes and notifications (BR17) |
+| **Description**  | Trigger description, including reference to the business rules involved |
 | `SQL code`                                             ||
 
 ### 4. Transactions
