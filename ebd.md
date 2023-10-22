@@ -1615,7 +1615,7 @@ When a comment in a user's post is made, the user is notified of it.
 **Justification**
 </td>
 <td>
-In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be deliverd). The isolation level is Repeatable Read, because, otherwise, an update of not could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update of comment_id_seq could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
 </td>
 </tr>
 <tr>
@@ -1639,7 +1639,7 @@ INSERT INTO comments (text, date, post_id, author_id)
     VALUES ($text, $date, $post_id, $author_id);
 
 INSERT INTO comment_notification (time, sender_id, notified_id, comment_id, notification_type)
-    VALUES ($time, $sender_id, $notified_id, currval('comment_id_seq'), 'new_comment');
+    VALUES (current_timestamp, $author_id, $notified_id, currval('comment_id_seq'), 'new_comment');
 
 END TRANSACTION;
 ```
@@ -1670,7 +1670,7 @@ When a user replies to someone's comment, the user that made the original commen
 **Justification**
 </td>
 <td>
-In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be deliverd). The isolation level is Repeatable Read, because, otherwise, an update of comment_id_seq could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update of comment_id_seq could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
 </td>
 </tr>
 <tr>
@@ -1694,7 +1694,449 @@ INSERT INTO comments (text, date, post_id, author_id)
     VALUES ($text, $date, $post_id, $author_id);
 
 INSERT INTO comment_notification (time, sender_id, notified_id, comment_id, notification_type)
-    VALUES ($time, $sender_id, $notified_id, currval('comment_id_seq'), 'reply_comment');
+    VALUES (current_timestamp, $sender_id, $notified_id, currval('comment_id_seq'), 'reply_comment');
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN03</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a some user likes other user's post, the user that published the post is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update of post_id_seq could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO like_post (user_id, post_id) VALUES ($senderID, $post_id);
+
+INSERT INTO post_notification (time, sender_id, notified_id, post_id, notification_type)
+    VALUES (current_timestamp, $senderID, $notifiedID, $postID, 'new_like');
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN04</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user likes someone's comment, the user that made the original comment is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO like_comment (user_id, comment_id) VALUES ($senderID, $comment_id);
+
+INSERT INTO comment_notification (time, sender_id, notified_id, comment_id, notification_type)
+    VALUES (current_timestamp, $senderID, $notifiedID, $commentID, 'liked_comment');
+COMMIT;
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN05</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user asks to follow another user, the user that is asked to be followed is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO requests (user1_id, user2_id) VALUES ($senderID, $notifiedID)
+
+INSERT INTO follow_notification (time, sender_id, notified_id, notification_type)
+    VALUES (current_timestamp, $senderID, $notifiedID, 'follow_request');
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN06</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user is invited to be part of a group, the invited user is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO group_invitation (user_id, group_id) VALUES ($notifiedID, $groupID);
+
+INSERT INTO group_notification (time, sender_id, notified_id, group_id, notification_type)
+    VALUES (current_timestamp, $senderID, $notifiedID, $groupID, 'group_invite');
+
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN07</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user reports another user, an admin is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO report (description, evaluater_id, reporter_id, infractor_id)
+    VALUES ($reportID->description, $adminID, $reportID, $userID);
+
+INSERT INTO report_notification (time, admin_id, user_id, report_id)
+    VALUES (current_timestamp, $adminID, $reportID, $reportID);
+
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN08</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user fills the form to ask for help related to the website, and admin is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO common_help (title, description, user_id)
+    VALUES ($commonHelpID->title, $commonHelpID->description, $userID);
+
+INSERT INTO common_help_notification (time, admin_id, user_id, common_help_id)
+    VALUES (current_timestamp, $adminID, $userID, $commonHelpID);
+
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN09</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a banned user tries to appeal for the removal of his ban situation, an admin is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO unban_request (title, description, banned_user_id)
+    VALUES ($unbanRequestID->title, $unbanRequestID->description, $userID);
+
+INSERT INTO appeal_notification (time, admin_id, user_id, unban_request_id)
+    VALUES (current_timestamp, $adminID, $userID, $unbanRequestID);
+
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN10</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user wants to propose the creation of a group, and admin is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be delivered). The isolation level is Repeatable Read, because, otherwise, an update could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO groups (name, description, banner_pic)
+    VALUES ($name, $description, $banner_pic);
+
+INSERT INTO group_creation_notification (time, admin_id, user_id, group_id
+    VALUES (current_timestamp, $adminID, $userID, $groupID);
+
 
 END TRANSACTION;
 ```
