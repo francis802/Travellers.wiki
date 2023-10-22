@@ -1592,11 +1592,115 @@ EXECUTE PROCEDURE delete_comment();
 
 ### 4\. Transactions
 
-| SQL Reference | Transaction Name |
-|---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN01</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a comment in a user's post is made, the user is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be deliverd). The isolation level is Repeatable Read, because, otherwise, an update of not could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO comments (text, date, post_id, author_id)
+    VALUES ($text, $date, $post_id, $author_id);
+
+INSERT INTO comment_notification (time, sender_id, notified_id, comment_id, notification_type)
+    VALUES ($time, $sender_id, $notified_id, currval('comment_id_seq'), 'new_comment');
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<th>
+
+**Transaction**
+</th>
+<th>TRAN02</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>
+When a user replies to someone's comment, the user that made the original comment is notified of it.
+</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+In order to maintain consistency, it's necessary to use a transaction to ensure that all the code executes without errors. If an error occurs, a ROLLBACK is issued (e.g. when the notifaction fails to be deliverd). The isolation level is Repeatable Read, because, otherwise, an update of comment_id_seq could happen, due to an insert in the table work committed by a concurrent transaction, and as a result, inconsistent data would be stored.
+</td>
+</tr>
+<tr>
+<td>
+
+**Isolation Level**
+</td>
+<td>
+REPEATABLE READ
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+
+INSERT INTO comments (text, date, post_id, author_id)
+    VALUES ($text, $date, $post_id, $author_id);
+
+INSERT INTO comment_notification (time, sender_id, notified_id, comment_id, notification_type)
+    VALUES ($time, $sender_id, $notified_id, currval('comment_id_seq'), 'reply_comment');
+
+END TRANSACTION;
+```
+</td>
+</tr>
+</table>
 
 ## Annex A. SQL Code
 
