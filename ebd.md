@@ -532,15 +532,13 @@ In this artifact, we estimated the database workload present on *Travellers*, so
 <td>100</td>
 </tr>
 </table>
-Table X: Travellers workload
-
 
 
 ### 2. Proposed Indices
 
 #### 2.1. Performance Indices
  
-> Indices proposed to improve performance of the identified queries.
+> Certain queries typically have extended execution times. By using performance indexes, we can enhance the efficiency of SELECT queries, although this may lead to longer execution times for INSERT, UPDATE, and DELETE operations. Nonetheless, specific tables can experience improved search speed. The subsequent tables exhibit the performance indexes employed:
 
 | **Index**           | IDX01                                 |
 | ---                 | ---                                    |
@@ -571,13 +569,13 @@ Table X: Travellers workload
 | **Type**            | Hash             |
 | **Cardinality**     | medium |
 | **Clustering**      | No                |
-| **Justification**   | This table is expected to be large. .|
+| **Justification**   | This table is expected to be large and several queries related to this kind of notifications need to frequently find out the user notified, done by exact match of user id and this attribute.The update frequency is low and cardinality is medium so it's a good candidate for hash tables.|
 | **SQL code**        | `CREATE INDEX post_notified_id ON members USING hash (notified_id);`|
 
 
 #### 2.2. Full-text Search Indices 
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
+> In accordance with the project's requirements, we need to develop indexes for full-text search. Therefore, in order to enhance the efficiency of text searches, we have implemented Full-Text Search (FTS) indexes on the tables and attributes that are expected to be the most frequently queried. 
 
 <table>
 <tr>
@@ -1262,7 +1260,7 @@ Table X: Travellers workload
 
 <div>
 
-<span dir="">To provide full-text search feature to look for groups based on maching name. The type of this index is GIN because no changes are expected in these fields..</span>
+<span dir="">To provide full-text search feature to look for groups based on maching name. The type of this index is GIN because no changes are expected in these fields.</span>
 
 </div></td>
 </tr>
