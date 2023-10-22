@@ -1596,7 +1596,7 @@ CREATE INDEX search_tag ON tag USING GIN (tsvectors);
 </td>
 <td>
 
-CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
+`CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
 
 $BODY$
 
@@ -1622,7 +1622,7 @@ BEFORE INSERT OR UPDATE ON like_post
 
 FOR EACH ROW
 
-EXECUTE PROCEDURE verify_post_likes();
+EXECUTE PROCEDURE verify_post_likes();`
 </td>
 </tr>
 </table>
