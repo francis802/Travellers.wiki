@@ -1598,7 +1598,21 @@ Table X: Travellers workload
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
 | **Description**  | Users may only like a post once (BR05) |
-| `SQL code`                                             ||
+| `SQL code`                                             |CREATE FUNCTION verify_post_likes() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM like_post WHERE NEW.user_id = user_id AND NEW.post_id = post_id) THEN
+        RAISE EXCEPTION "Users may only like a post once";
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER verify_post_likes
+    BEFORE INSERT OR UPDATE ON like_post
+    FOR EACH ROW
+    EXECUTE PROCEDURE verify_post_likes();|
 
 | **Trigger**      | TRIGGER02                              |
 | ---              | ---                                    |
