@@ -1612,7 +1612,7 @@ RETURN NEW;
 
 END
 
-$BODY$
+$`BO`$
 
 LANGUAGE plpgsql;
 
@@ -1867,7 +1867,7 @@ BEGIN
 
 IF EXISTS
 
- (SELECT \* FROM follows WHERE NEW.user1_id = user1_id AND NEW.user2_id = user2_id) THEN
+(SELECT \* FROM follows WHERE NEW.user1_id = user1_id AND NEW.user2_id = user2_id) THEN
 
 RAISE EXCEPTION "Users cannot request to follow someone they are already following";
 
@@ -1975,7 +1975,7 @@ BEGIN
 
 IF EXISTS
 
- (SELECT \* FROM users WHERE NEW.user2_id = id AND profile_private = false) THEN
+(SELECT \* FROM users WHERE NEW.user2_id = id AND profile_private = false) THEN
 
 RAISE EXCEPTION "Follow requests can only be sent to private profiles";
 
@@ -2030,7 +2030,7 @@ BEGIN
 
 IF EXISTS
 
- (SELECT \* FROM members WHERE NEW.user_id = user_id AND NEW.group_id = group_id) THEN
+(SELECT \* FROM members WHERE NEW.user_id = user_id AND NEW.group_id = group_id) THEN
 
 RAISE EXCEPTION "Users cannot be invited to join a group they are already a part of";
 
