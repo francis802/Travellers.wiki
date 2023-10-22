@@ -1600,6 +1600,61 @@ Table X: Travellers workload
 | **Description**  | Trigger description, including reference to the business rules involved |
 | `SQL code`                                             ||
 
+| **Trigger**      | TRIGGER02                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER03                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER04                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER05                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER06                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER07                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER08                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER09                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER10                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER11                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
+| **Trigger**      | TRIGGER12                              |
+| ---              | ---                                    |
+| **Description**  | Trigger description, including reference to the business rules involved |
+| `SQL code`                                             ||
+
 ### 4. Transactions
  
 > Transactions needed to assure the integrity of the data.  
