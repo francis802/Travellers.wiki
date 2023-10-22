@@ -2264,5 +2264,5 @@ GROUP2346, 21/10/2023
 
 * Francisco Campos, up202108735@fe.up.pt (Editor)
 * José Henrique Pinheiro, up202108879@fe.up.pt
-* António Romão, up202108704@fe.up.pt (Editor)
+* António Romão, up202108704@fe.up.pt
 * Rui Teixeira, email
