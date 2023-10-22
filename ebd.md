@@ -1612,7 +1612,7 @@ RETURN NEW;
 
 END
 
-$`BO`$
+\$BODY\$
 
 LANGUAGE plpgsql;
 
