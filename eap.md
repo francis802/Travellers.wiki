@@ -18,8 +18,14 @@
 
 
 ### 2. Permissions
-
-> Define the permissions used by each module, necessary to access its data and features.  
+| Identifier | Name | Description |
+|------------|------|-------------|
+|PUB | Public | Users without privileges. |
+| USR | User | Authenticated users. |
+| OWN | Owner | Users that own information (posts, comments, profile). |
+| GOWN | Group Owner | Users that own a group. |
+| ADM | Administrator | System administrators. |
+| BND |Banned| Banned users. |
 
 ### 3. OpenAPI Specification
 
