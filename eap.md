@@ -7,8 +7,15 @@
 > Brief presentation of the artifact's goals.
 
 ### 1. Overview
+| Modules | Description |
+|---------|-------------|
+| M01: Authentication | Web resources associated with user authentication and registration, with features such as login/logout and registration. |
+| M02: Users | Web assets associated with access to user details, including their home page, profile page and editing of profile data, chats with other users and management of personal notifications. |
+| M03: Administration | Web resources associated with applying the terms of service, blocking and unblocking users, deleting comments, updating static pages and managing groups.|
+| M04: Posts | Web resources associated with posts such as their creation, editing, deletion and visualization.|
+| M05:Search | Web resources that correspond to search functionalities, including the search for users, groups and comments with different types of privileges.|
+| M06: Groups | Web resources associated with creating, editing and deleting groups/subgroups and relationships between them. |
 
-> Identify and overview the modules that will be part of the application.  
 
 ### 2. Permissions
 
