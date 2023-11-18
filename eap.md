@@ -1276,8 +1276,6 @@ The User Stories developed for the Vertical Prototype are present down below:
 | US23                 | Create Post            | High                       | As a traveller, I want to create and publish posts so that I can share my thoughts, content, and updates with others on the platform, facilitating communication and engagement.
 | US24                 | Edit Post              | High                       | As a traveller, I want the ability to edit a post that I've previously made so that I can update the content or correct any errors, ensuring that my posts remain accurate and relevant.
 | US25                 | Delete Post            | High                       | As a traveller, I want the option to delete a post that I've created so that I can remove content that is no longer relevant or that I wish to take down, maintaining control over my posts.
-| US53                 | Edit Group Information | High                       |As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
-| US54                 | Remove member          | High                       |As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
 
 
 #### 1.2. Implemented Web Resources
