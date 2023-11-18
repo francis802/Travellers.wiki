@@ -4,7 +4,7 @@
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artifact's goals.
+The artifact defines modules, specifying web resource functionalities in a web project. It introduces permission levels (such as User and Administrator) and provides an OpenAPI Specification for standardized RESTful API documentation, guiding developers in resource integration and ensuring consistency.
 
 ### 1. Overview
 | Modules | Description |
@@ -1252,54 +1252,94 @@ paths:
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artifact goals.
+The vertical prototype aims to demonstrate key functionalities and interactions of Travellers. It provides a focused representation of the user experience and is great for feedback on essential components early in the development process.
 
 ### 1. Implemented Features
 
 #### 1.1. Implemented User Stories
 
-> Identify the user stories that were implemented in the prototype.  
+The User Stories developed for the Vertical Prototype are present down below:
 
 | User Story reference | Name                   | Priority                   | Description                   |
 | -------------------- | ---------------------- | -------------------------- | ----------------------------- |
-| US01                 | Name of the user story | Priority of the user story | Description of the user story |
+| US09                 | Registration           | High                       | As a visitor, I want to be able to register for an account in the system by providing my information, including a valid email address and a secure password, to create a new account and access the system's services.
+| US10                 | Log-in                 | High                       | As a visitor, I want the ability to log into the system by providing my credentials so that I can access my account and its features securely.
+| US14                 | View my profile        | High                       | As a traveller, I want the ability to view my profile information so that I can see and review the details associated with my account, such as my personal information and settings.
+| US15                 | Edit profile           | High                       | As a traveller, I want to be able to edit my profile details so that I can keep my information up-to-date and accurate, including my personal information, contact details, and preferences.
+| US16                 | Exact Match Search     | High                       | As a traveller, I want to perform an exact match search so that I can find specific items or information that exactly match the criteria I provide, ensuring precise and accurate search results.
+| US17                 | Full-text Search       | High                       | As a traveller, I want the capability to perform a full-text search so that I can find items or information based on keywords or phrases, allowing for broader and more comprehensive search results.
+| US18                 | View Public Timeline   | High                       | As a traveller, I want the ability to view the public timeline of activities or posts within the system so that I can stay updated on what's happening and engage with content from other users.
+| US19                 | View Public Profiles   | High                       | As a traveller, I want to be able to view public profiles of other users so that I can learn more about their activities, interests, and contributions within the system, facilitating better connections and engagement.
+| US20                 | Search for Public Users| High                       | As a traveller, I want the ability to search for public users within the system so that I can discover and connect with other users who share similar interests or expertise, enhancing my networking and interaction capabilities.
+| US21                 | View Personalized Timeline| High                    | As a traveller, I want to view a personalized timeline so that I can see posts and updates that match my interests and connections within the system, ensuring a more engaging and relevant experience.
+| US22                 | View User Profiles     | High                       | As a traveller, I want to be able to view user profiles so that I can learn more about other users, their activities, and interests, allowing me to connect and engage effectively.
+| US23                 | Create Post            | High                       | As a traveller, I want to create and publish posts so that I can share my thoughts, content, and updates with others on the platform, facilitating communication and engagement.
+| US24                 | Edit Post              | High                       | As a traveller, I want the ability to edit a post that I've previously made so that I can update the content or correct any errors, ensuring that my posts remain accurate and relevant.
+| US25                 | Delete Post            | High                       | As a traveller, I want the option to delete a post that I've created so that I can remove content that is no longer relevant or that I wish to take down, maintaining control over my posts.
+| US53                 | Edit Group Information | High                       |As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
+| US54                 | Remove member          | High                       |As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
 
-...
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.  
+The Web Resources developed for the Vertical Prototype are present down below:
 
-> Module M01: Module Name  
+##### Module M01: Authentication 
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
 | R01: Web resource name | URL to access the web resource |
 
-...
+##### Module M02: Users
 
-> Module M02: Module Name  
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Web resource name | URL to access the web resource |
 
-...
+##### Module M03: Administration
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Web resource name | URL to access the web resource |
+
+##### Module M04: Posts
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Web resource name | URL to access the web resource |
+
+##### Module M05:Search
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Web resource name | URL to access the web resource |
+
+##### Module M06: Groups
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Web resource name | URL to access the web resource |
+
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
-> Link to the prototype source code in the group's git repository.  
+The prototype is available at https://lbaw2346.lbaw.fe.up.pt
+
+> Credentials necessary to test all features.  
+
+The Travellers code is available in the following link:
+https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/tree/main
 
 
 ---
 
-
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
+1. First Delivery Done
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP2346, 18/11/2023
  
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Francisco Campos, up202108735@fe.up.pt (Editor)
+* José Henrique Pinheiro, up202108879@fe.up.pt
+* António Romão, up202108704@fe.up.pt
