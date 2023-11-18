@@ -11,7 +11,7 @@ The artifact defines modules, specifying web resource functionalities in a web p
 |---------|-------------|
 | M01: Authentication | Web resources associated with user authentication and registration, with features such as login/logout and registration. |
 | M02: Users | Web assets associated with access to user details, including their home page, profile page and editing of profile data, chats with other users and management of personal notifications. |
-| M03: Administration | Web resources associated with applying the terms of service, blocking and unblocking users, deleting comments, updating static pages and managing groups.|
+| M03: Administration | Web resources associated with applying the terms of service, blocking and unblocking users, deleting and editing post/comments, updating static pages and managing groups.|
 | M04: Posts | Web resources associated with posts such as their creation, editing, deletion and visualization.|
 | M05:Search | Web resources that correspond to search functionalities, including the search for users, groups and comments with different types of privileges.|
 | M06: Groups | Web resources associated with creating, editing and deleting groups/subgroups and relationships between them. |
@@ -83,13 +83,14 @@ paths:
             schema:
               type: object
               properties:
-                username:
+                email:
                   type: string
+                  format: email
                 password:
                   type: string
                   format: password
               required:
-                - username 
+                - email 
                 - password
       responses:
         '302':
@@ -100,8 +101,8 @@ paths:
                 type: string
               examples:
                 302Success:
-                  description: 'Successful login. Redirecting to user feed.'
-                  value: '' # TODO
+                  description: 'Successful login. Redirecting to user homepage.'
+                  value: '/home'
                 302Error:
                   description: 'Failed login. Redirecting again to login form.'
                   value: '/login'
@@ -181,20 +182,50 @@ paths:
                 type: string
               examples:
                 302Success:
-                  description: 'Successful registration. Redirecting to user feed.'
-                  value: '' 
+                  description: 'Successful registration. Redirecting to user homepage.'
+                  value: '/home' 
                 302Failure:
                   description: 'Failed registration. Redirecting again to register form.'
                   value: '/register'
 
 
 ################### POSTS ###################
+#### Post Page ####
+
+  /post/{id}:
+    get:
+      operationId: R201
+      summary: 'R201: View Post page'
+      description: 'Show the Post page, Access: USR, ADM, OWN
+      tags:
+        - 'M04: Posts'
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: True
+
+      responses:
+        '200':
+          description: 'OK. Show the post page'
+        '302':
+          description: 'Redirect if user is not logged in or post doesnt exists'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                302Failure:
+                  description: 'Failure'
+
 
 #### Creation ####
   /post/create:
     post:
-      operationId: R201
-      summary: 'R201: Create Post'
+      operationId: R202
+      summary: 'R202: Create Post action'
       description: 'Creates a new post. Access: USR'
       tags:
         - 'M04: Posts'
@@ -224,14 +255,16 @@ paths:
               examples:
                 302Success:
                   description: 'Successful post creation. Redirecting to user feed.'
+                  value: '/post/{id}'
                 302Failure:
                   description: 'Failed post creation. Redirecting again to post creation form.'
+                  value: '/post/create'
 
 #### Deletion ####
   /post/delete:
     post:
-      operationId: R202
-      summary: 'R202: Delete Post'
+      operationId: R203
+      summary: 'R203: Delete Post'
       description: 'Deletes a post. Access: OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -242,22 +275,24 @@ paths:
             schema:
               type: object
               properties:
-                post_id:
+                id:
                   type: integer
               required:
-                - post_id
+                - id
       responses:
         '200':
-          description: 'OK. Redirecting to user feed.'
+          description: 'OK. Redirecting to user homepage.'
+          value: '/home'
         '403':
-          description: 'Forbidden. Redirecting to user feed.'
+          description: 'Forbidden. Redirecting to user homepage.'
+          value: '/home'
 
 
 #### Edition ####
   /post/edit:
     post:
-      operationId: R203
-      summary: 'R203: Edit Post'
+      operationId: R204
+      summary: 'R204: Edit Post'
       description: 'Edits a post. Access: OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -268,7 +303,7 @@ paths:
             schema:
               type: object
               properties:
-                post_id:
+                id:
                   type: integer
                 content:
                   type: string
@@ -278,7 +313,7 @@ paths:
                 group_id:
                   type: integer
               required:
-                - post_id
+                - id
                 - group_id
       responses:
         '200':
@@ -290,8 +325,8 @@ paths:
 #### Like ####
   /post/like:
     post:
-      operationId: R204
-      summary: 'R204: Like Post'
+      operationId: R205
+      summary: 'R205: Like Post'
       description: 'Likes a post. Access: USR, OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -302,10 +337,10 @@ paths:
             schema:
               type: object
               properties:
-                post_id:
+                id:
                   type: integer
               required:
-                - post_id
+                - id
       responses:
         '200':
           description: 'Like successfully.'
@@ -316,8 +351,8 @@ paths:
 #### Unlike ####
   /post/unlike:
     post:
-      operationId: R205
-      summary: 'R205: Unlike Post'
+      operationId: R206
+      summary: 'R206: Unlike Post'
       description: 'Unlikes a post. Access: USR, OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -328,10 +363,10 @@ paths:
             schema:
               type: object
               properties:
-                post_id:
+                id:
                   type: integer
               required:
-                - post_id
+                - id
       responses:
         '200':
           description: 'Unlike successfully.'
@@ -377,7 +412,8 @@ paths:
         '200':
           description: 'OK. Show Group UI'
         '302':
-          description: 'Not Found. Redirecting to user feed.'
+          description: 'Not Found. Redirecting to user homepage.'
+          value:'/home'
 
 
 #### Group Creation ####
@@ -439,7 +475,8 @@ paths:
                 - group_id
       responses:
         '200':
-          description: 'Deletion complete.'
+          description: 'Deletion complete. Redirect to user homepage.'
+          value:'/home'
         '401':
           description: 'Unauthorized. You are not allowed to delete.'
 
@@ -462,7 +499,8 @@ paths:
         '200':
           description: 'OK. Show Group Edit UI'
         '302':
-          description: 'Unauthorized. You are not allowed to edit.'
+          description: 'Unauthorized. You are not allowed to edit. Redirect to group page.'
+          value: '/group/{id}'
 
 #### Group Edition ####
   /group/edit:
@@ -503,7 +541,7 @@ paths:
     post:
       operationId: R406
       summary: 'R406: Give Group Ownership Action'
-      description: 'Processes the group ownership form submission. Access: GOWN, ADM'
+      description: 'Processes the group ownership. Access: GOWN, ADM'
       tags:
         - 'M06: Groups'
       requestBody:
@@ -530,8 +568,10 @@ paths:
               examples:
                 302Success:
                   description: 'Successful. Redirecting to group page with new owner.'
+                  value: '/group/{id}'
                 302Failure:
                   description: 'Failed. Redirecting again to group page withou changes.'
+                  value: '/group/{id}'
 
 #### Group Join ####
   /group/join:
@@ -698,17 +738,17 @@ paths:
                 confirm_password:
                   type: string
                   format: password
-                picture:
+                profile_photo:
                   type: string
                   format: binary
-                is_public:
+                profile_private:
                   type: boolean
               required:
                 - name
                 - username
                 - email
                 - description
-                - is_public
+                - profile_private
       responses:
         '302':
           description: 'Redirect after processing the edit profile info.'
@@ -749,8 +789,8 @@ paths:
   /user/deleteProfile:
     post:
       operationId: R505
-      summary: 'R505: Delete Profile'
-      description: 'Processes the profile deletion in the profile page. Access: OWN, ADM'
+      summary: 'R505: Delete an User'
+      description: 'Processes the user deletion in the profile page. Access: OWN, ADM'
       tags:
         - 'M02: Users'
 
@@ -820,10 +860,10 @@ paths:
             schema:
               type: object
               properties:
-                user_id:
+                id:
                   type: integer
               required:
-                - user_id
+                - id
       responses:
         '200':
           description: 'Follow successfully.'
@@ -845,10 +885,10 @@ paths:
             schema:
               type: object
               properties:
-                user_id:
+                id:
                   type: integer
               required:
-                - user_id
+                - id
       responses:
         '200':
           description: 'Unfollow successfully.'
@@ -870,10 +910,10 @@ paths:
             schema:
               type: object
               properties:
-                user_id:
+                id:
                   type: integer
               required:
-                - user_id
+                - id
       responses:
         '200':
           description: 'Removes follower successfully.'
@@ -895,10 +935,10 @@ paths:
             schema:
               type: object
               properties:
-                user_id:
+                id:
                   type: integer
               required:
-                - user_id
+                - id
       responses:
         '200':
           description: 'Follow request successfully.'
@@ -920,10 +960,10 @@ paths:
             schema:
               type: object
               properties:
-                user_id:
+                id:
                   type: integer
               required:
-                - user_id
+                - id
       responses:
         '200':
           description: 'Accept follow request successfully.'
@@ -945,10 +985,10 @@ paths:
             schema:
               type: object
               properties:
-                user_id:
+                id:
                   type: integer
               required:
-                - user_id
+                - id
       responses:
         '200':
           description: 'Decline follow request successfully.'
@@ -969,6 +1009,11 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id    
       responses:
         '200':
           description: 'Cancel follow request successfully.'
@@ -1090,6 +1135,7 @@ paths:
                   type: string
               required:
                 - user_id
+                - content
       responses:
         '302':
           description: 'Redirect after processing the message sent.'
@@ -1286,19 +1332,26 @@ The Web Resources developed for the Vertical Prototype are present down below:
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R101: Login Form | GET /login |
+| R102: Login Action | POST /login |
+| R103: Logout Action | GET /logout |
+| R104: Register Form | GET /register |
+| R105: Register Action | POST /register |
 
 ##### Module M02: Users
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R501: User View Profile | GET /user/{id} |
+| R502: Home PAge | GET /home |
+| R503: Edit Profile Action | POST /user/edit |
+| R504: Edit Profile Page | GET /user/edit |
 
 ##### Module M03: Administration
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R601: Admin Page | GET /admin |
 
 ##### Module M04: Posts
 
