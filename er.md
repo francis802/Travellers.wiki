@@ -130,8 +130,8 @@ Table 4: Traveller user stories
 
 |<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
 |-|-|-|-|
-|US53|Edit Group Information|High|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
-|US54|Remove member|High|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
+|US53|Edit Group Information|Medium|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
+|US54|Remove member|Medium|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
 |US55|Add to group|Medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
 |US56|Remove post from group|Medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
 |US57|Give Ownership|Medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
@@ -280,7 +280,10 @@ This document provides an overview of the Travellers' information structure, aid
 
 ## Revision history
 
-1. First Delivery Done
+1. 30/09/2023
+- First Delivery Done
+2. 18/11/2023
+- User Stories US53 and US54 changed priority from High to Medium, since they are not essencial for the vertical prototype
 
 ***
 GROUP2346, 30/09/2023
