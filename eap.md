@@ -1323,7 +1323,12 @@ The Web Resources developed for the Vertical Prototype are present down below:
 
 The prototype is available at https://lbaw2346.lbaw.fe.up.pt
 
-> Credentials necessary to test all features.  
+#### Credentials:
+- francisco.campos@gmail.com/p@ssw0rd1 (admin)
+- antonio.romao@gmail.com/p@ssw0rd2 (admin)
+- henrique.pinheiro@gmail.com/p@ssw0rd3 (admin)
+- jane.doe@gmail.com/p@ssw0rd4 (regular user)
+
 
 The Travellers code is available in the following link:
 https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/tree/main
