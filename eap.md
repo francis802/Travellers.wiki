@@ -293,7 +293,7 @@ paths:
      get:
       operationId: R204
       summary: 'R204: Edit Post Page.'
-      description: 'Shows the edit post page of the post. Access: OWN'
+      description: 'Shows the edit post page of the post. Access: OWN, ADM'
       tags:
         - 'M04: Posts'
 
