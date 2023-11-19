@@ -2839,6 +2839,7 @@ Changes made to the first submission:
 - First Delivery Done
 2. 18/11/2023
 - Changed populate.sql so that user passwords are hashed
+- Added ON DELETE CASCADE to foreign keys referencing Post to allow post deletion
 
 ---
 
