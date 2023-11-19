@@ -290,9 +290,30 @@ paths:
 
 #### Edition ####
   /post/edit:
-    post:
+     get:
       operationId: R204
-      summary: 'R204: Edit Post'
+      summary: 'R204: Edit Post Page.'
+      description: 'Shows the edit post page of the post. Access: OWN'
+      tags:
+        - 'M04: Posts'
+
+      responses:
+        '200':
+          description: 'Ok. You can now edit. Show edit post UI.'
+        '401':
+          description: 'Unauthorized. You cannot edit this post.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                401Success:
+                  description: 'Unauthorized. Redirect to post page.'
+                  value: '/post/{id}'
+
+    post:
+      operationId: R205
+      summary: 'R205: Edit Post'
       description: 'Edits a post. Access: OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -325,8 +346,8 @@ paths:
 #### Like ####
   /post/like:
     post:
-      operationId: R205
-      summary: 'R205: Like Post'
+      operationId: R206
+      summary: 'R206: Like Post'
       description: 'Likes a post. Access: USR, OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -351,8 +372,8 @@ paths:
 #### Unlike ####
   /post/unlike:
     post:
-      operationId: R206
-      summary: 'R206: Unlike Post'
+      operationId: R207
+      summary: 'R207: Unlike Post'
       description: 'Unlikes a post. Access: USR, OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -1343,7 +1364,7 @@ The Web Resources developed for the Vertical Prototype are present down below:
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
 | R501: User View Profile | GET /user/{id} |
-| R502: Home PAge | GET /home |
+| R502: Home Page | GET /home |
 | R503: Edit Profile Action | POST /user/edit |
 | R504: Edit Profile Page | GET /user/edit |
 
@@ -1357,13 +1378,17 @@ The Web Resources developed for the Vertical Prototype are present down below:
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R201 Post Page | GET /post/{id} |
+| R202 Create Post Action | POST /post/creation |
+| R203 Delet Post Action | POST /post/delete |
+| R204 Edit Post Page| POST /post/edit |
+| R205 Edit Post Action| POST /post/edit |
 
 ##### Module M05:Search
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R301 Search Page | GET /home/search |
 
 ##### Module M06: Groups
 
