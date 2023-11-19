@@ -1379,10 +1379,11 @@ The Web Resources developed for the Vertical Prototype are present down below:
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
 | R201 Post Page | GET /post/{id} |
-| R202 Create Post Action | POST /post/creation |
-| R203 Delet Post Action | POST /post/delete |
-| R204 Edit Post Page| POST /post/edit |
-| R205 Edit Post Action| POST /post/edit |
+| R202 Create Post Page | GET /post/create |
+| R202 Create Post Action | POST /post/create |
+| R203 Delet Post Action | POST /post/{id}/delete |
+| R204 Edit Post Page| GET /post/{id}/edit |
+| R205 Edit Post Action| POST /post/{id}/edit |
 
 ##### Module M05:Search
 
@@ -1392,9 +1393,7 @@ The Web Resources developed for the Vertical Prototype are present down below:
 
 ##### Module M06: Groups
 
-| Web Resource Reference | URL                            |
-| ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+For the vertical prototype, no Group Web Resources were implemented
 
 
 ### 2. Prototype
