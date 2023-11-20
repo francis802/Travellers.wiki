@@ -54,6 +54,7 @@ tags:
   - name: 'M04: Posts'
   - name: 'M05: Search'
   - name: 'M06: Groups'
+  - name: 'M07: API'
 
 paths:
 
@@ -287,12 +288,31 @@ paths:
           description: 'Forbidden. Redirecting to user homepage.'
           value: '/home'
 
+  /api/post/{id}/delete:
+    delete:
+      operationId: R204
+      summary: 'R204 : Delete Post'
+      description: 'Deletes a Post. Access: USR, ADM'
+      tags:
+        - 'M04: Posts'
+      parameters:
+        - in: query
+          name: id
+          description: 'Post Delete'
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: 'Success. Returns an ID of the user with that username'
+        '403':
+          description: 'Forbiden. You need to be logged in first'
 
 #### Edition ####
   /post/edit:
      get:
-      operationId: R204
-      summary: 'R204: Edit Post Page.'
+      operationId: R205
+      summary: 'R205: Edit Post Page.'
       description: 'Shows the edit post page of the post. Access: OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -312,8 +332,8 @@ paths:
                   value: '/post/{id}'
 
     post:
-      operationId: R205
-      summary: 'R205: Edit Post'
+      operationId: R206
+      summary: 'R206: Edit Post'
       description: 'Edits a post. Access: OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -346,8 +366,8 @@ paths:
 #### Like ####
   /post/like:
     post:
-      operationId: R206
-      summary: 'R206: Like Post'
+      operationId: R207
+      summary: 'R207: Like Post'
       description: 'Likes a post. Access: USR, OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -372,8 +392,8 @@ paths:
 #### Unlike ####
   /post/unlike:
     post:
-      operationId: R207
-      summary: 'R207: Unlike Post'
+      operationId: R208
+      summary: 'R208: Unlike Post'
       description: 'Unlikes a post. Access: USR, OWN, ADM'
       tags:
         - 'M04: Posts'
@@ -409,7 +429,29 @@ paths:
         '200':
           description: 'OK. Show Search UI'
 
+#### Search User ####
+/api/user:
 
+    get:
+      operationId: R202
+      summary: 'R202 : Search users'
+      description: 'Search users. Access: USR, ADM'
+      tags:
+        - 'M05: Search'
+
+      parameters:
+        - in: query
+          name: search
+          description: 'Search content (full text search)'
+          schema:
+            type: string
+          required: true
+
+      responses:
+        '200':
+          description: 'Success. Returns HTML containing a list of users '
+        '403':
+          description: 'Forbiden. You need to be logged in first'
 
 
 ################### GROUPS ###################
@@ -1312,6 +1354,30 @@ paths:
         '403':
           description: 'Forbidden.'
 
+################### API ###################
+
+#### User Verify #####
+  /api/userVerify:
+    get:
+      operationId: R701
+      summary: 'R701 : Verify username'
+      description: 'Verify if username exists. Access: USR, ADM'
+      tags:
+        - 'M07: API'
+      parameters:
+        - in: query
+          name: username
+          description: 'Username verify'
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: 'Success. Returns an ID of the user with that username'
+        '403':
+          description: 'Forbiden. You need to be logged in first'
+
+
 ```
 
 ---
@@ -1382,14 +1448,16 @@ The Web Resources developed for the Vertical Prototype are present down below:
 | R202 Create Post Page | GET /post/create |
 | R202 Create Post Action | POST /post/create |
 | R203 Delet Post Action | POST /post/{id}/delete |
-| R204 Edit Post Page| GET /post/{id}/edit |
-| R205 Edit Post Action| POST /post/{id}/edit |
+| R204 Delete Post | DELETE /api/post/{id}/delete |
+| R205 Edit Post Page| GET /post/{id}/edit |
+| R206 Edit Post Action| POST /post/{id}/edit |
 
 ##### Module M05:Search
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
 | R301 Search Page | GET /home/search |
+| R302 Search Users | GET /api/user |
 
 ##### Module M06: Groups
 
