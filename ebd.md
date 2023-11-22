@@ -59,7 +59,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R16 | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date \<= today, post_id-\>post **NN**, author_id-\>user **NN**) |
 | R17 | like_comment(<ins>user_id</ins>-\>user, <ins>comment_id</ins>-\>comment) |
 | R18 | groups(<ins>id</ins>, country_id-\>country **NN**, description **NN**, banner_pic, approved **DF** false, subgroup_id-\>groups) |
-| R19 | country(<ins>id</ins>, name **NN** **UK**, city_id-\>country) |
+| R19 | country(<ins>id</ins>, name **NN**, city_id-\>country) |
 | R20 | owner(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R21 | members(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R22 | group_invitation(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
@@ -113,7 +113,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | FD0301 | _none_ |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R04** | unban_Request |
+| **TABLE R04** | unban_request |
 |---------------|---------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
@@ -216,14 +216,14 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |---------------|--------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD1801 | {id} → {name, description, banner_pic} |
+| FD1801 | {id} → {country, description, banner_pic} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R19** | subgroup |
+| **TABLE R19** | country |
 |---------------|----------|
-| **Keys** | { subgroup_id, group_id } |
+| **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD1901 | _none_ |
+| FD1901 | {id} -> {name, city} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R20** | owner |
@@ -247,74 +247,67 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | FD2201 | _none_ |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R23** | group_creation |
-|---------------|------------------|
-| **Keys** | { user_id, group_id } |
-| **Functional Dependencies:** |  |
-| FD2301 | _none_ |
-| **NORMAL FORM** | BCNF |
-
-| **TABLE R24** | report_notification |
+| **TABLE R23** | report_notification |
 |---------------|---------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2401 | {id} → {time, admin_id, user_id, report_id, opened} |
+| FD2301 | {id} → {time, notified_id, report_id, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R25** | common_help_notification |
+| **TABLE R24** | common_help_notification |
 |---------------|--------------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2501 | {id} → {time, admin_id, user_id, common_help_id, opened} |
+| FD2401 | {id} → {time, notified_id, common_help_id, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R26** | appeal_notification |
+| **TABLE R25** | appeal_notification |
 |---------------|---------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2601 | {id} → {time, admin_id, user_id, unban_request_id, opened} |
+| FD2501 | {id} → {time, notified_id, unban_request_id, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R27** | group_creation_notification |
+| **TABLE R26** | group_creation_notification |
 |---------------|-----------------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2701 | {id} → {time, admin_id, user_id, group_id, opened} |
+| FD2601 | {id} → {time, notified_id, group_id, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R28** | follow_notification |
+| **TABLE R27** | follow_notification |
 |---------------|---------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2801 | {id} → {time, sender_id, notified_id, notification_type, opened} |
+| FD2701 | {id} → {time, notified_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R29** | new_message_notification |
+| **TABLE R28** | new_message_notification |
 |---------------|--------------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD2901 | {id} → {time, sender_id, notified_id, message_id, opened} |
+| FD2801 | {id} → {time, notified_id, message_id, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R30** | comment_notification |
+| **TABLE R29** | comment_notification |
 |---------------|----------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD3001 | {id} → {time, sender_id, notified_id, comment_id, notification_type, opened} |
+| FD2901 | {id} → {time, notified_id, comment_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R32** | post_notification |
+| **TABLE R30** | post_notification |
 |---------------|-------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD3101 | {id} → {time, sender_id, notified_id, post_id, notification_type, opened} |
+| FD3001 | {id} → {time, notified_id, post_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R32** | group_notification |
+| **TABLE R31** | group_notification |
 |---------------|--------------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD3201 | {id} → {time, sender_id, notified_id, group_id, notification_type, opened} |
+| FD3101 | {id} → {time, notified_id, group_id, notification_type, opened} |
 | **NORMAL FORM** | BCNF |
 
 Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational schema presented above is also in the BCNF and, therefore, the schema does not need to be further normalized.
