@@ -10,7 +10,7 @@ In this artifact, we developed a class diagram for the social network _Traveller
 
 The following UML diagram consists of the modeling of the _Travellers_ database, and its respective attributes, associations and restrictions:
 
-![Travellers_UML](uploads/5a37dfe08cfd26dd6cadccbee472b9c5/Travellers_UML.png)
+![Travellers_Final_UML](uploads/68a30af58349698280dba66479ed92d2/Travellers_Final_UML.png)
 
 ### 2\. Additional Business Rules
 
@@ -72,6 +72,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R29 | comment_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, comment_id-\>comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types, opened **NN** **DF** false) |
 | R30 | post_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, post_id-\>post **NN**, notification_type **CK** notification_type **IN** post_notification_types, opened **NN** **DF** false) |
 | R31 | group_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, group_id-\>group **NN**, notification_type **CK** notification_type **IN** group_notification_types, opened **NN** **DF** false) |
+| R32 | banned_member(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 
 **Legend:**
 
@@ -308,6 +309,13 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
 | FD3101 | {id} → {time, notified_id, group_id, notification_type, opened} |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R32** | banned_member |
+|---------------|---------|
+| **Keys** | { user_id, group_id } |
+| **Functional Dependencies:** |  |
+| FD2101 | _none_ |
 | **NORMAL FORM** | BCNF |
 
 Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational schema presented above is also in the BCNF and, therefore, the schema does not need to be further normalized.
