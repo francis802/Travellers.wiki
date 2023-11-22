@@ -10,7 +10,7 @@ In this artifact, we developed a class diagram for the social network _Traveller
 
 The following UML diagram consists of the modeling of the _Travellers_ database, and its respective attributes, associations and restrictions:
 
-![final_lbaw_uml](uploads/17ffbf4dbf3e67233b209a2d5b92ea7e/final_lbaw_uml.png)
+![FINAL_UML_LBAW](uploads/3391ad5f7cb5cf0dc07e7d953a23d69a/FINAL_UML_LBAW.png)
 
 ### 2\. Additional Business Rules
 
@@ -58,7 +58,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R15 | message(<ins>id</ins>, time **CK** time \<= today, content **NN**, sender_id-\>user **NN**, receiver_id-\>user **NN**) |
 | R16 | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date \<= today, post_id-\>post **NN**, author_id-\>user **NN**) |
 | R17 | like_comment(<ins>user_id</ins>-\>user, <ins>comment_id</ins>-\>comment) |
-| R18 | groups(<ins>id</ins>, country_id-\>country **NN**, description **NN**, banner_pic, approved **DF** NULL, subgroup_id-\>groups) |
+| R18 | groups(<ins>id</ins>, country_id-\>country **NN**, description **NN**, banner_pic, approved **DF** null, subgroup_id-\>groups) |
 | R19 | country(<ins>id</ins>, name **NN**, city_id-\>country) |
 | R20 | owner(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R21 | members(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
