@@ -2833,7 +2833,9 @@ Changes made to the first submission:
 - Changed populate.sql so that user passwords are hashed
 - Added ON DELETE CASCADE to foreign keys referencing Post to allow post deletion
 3. 22/11/2023
-- UML changed to account for the feedback given in class
+- UML changed to account for the feedback given in class (created country class, and removed some unnecessary relations/attributes)
+- Changes to relation schema so they are equal to the changes in the UML
+
 
 ---
 
