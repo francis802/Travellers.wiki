@@ -10,7 +10,7 @@ In this artifact, we developed a class diagram for the social network _Traveller
 
 The following UML diagram consists of the modeling of the _Travellers_ database, and its respective attributes, associations and restrictions:
 
-![lbaw_uml_correct](uploads/9dcecd7e23fba28552c9551d890ec032/lbaw_uml_correct.png)
+![final_lbaw_uml](uploads/17ffbf4dbf3e67233b209a2d5b92ea7e/final_lbaw_uml.png)
 
 ### 2\. Additional Business Rules
 
@@ -48,7 +48,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R05 | common_help(<ins>id</ins>, title **NN**, description **NN**, user_id-\>user **NN**) |
 | R06 | faq(<ins>id</ins>, answer **NN**, question **UK** **NN**, last_edited **NN** **CK** last_edited \<= today, author_id-\>admin) |
 | R07 | report(<ins>id</ins>, description **NN**, evaluater_id-\>admin **NN**, reporter_id-\>user **NN**, infractor_id-\>user **NN**) |
-| R08 | requests(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id, accepted **DF** NULL) |
+| R08 | requests(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
 | R09 | follows(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
 | R10 | blocks(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
 | R11 | like_post(<ins>user_id</ins>-\>user, <ins>post_id</ins>-\>post) |
@@ -63,10 +63,10 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R20 | owner(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R21 | members(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R22 | group_invitation(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
-| R23 | report_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, report_id-\>report **NN**, opened **NN** **DF** false) |
-| R24 | common_help_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, common_help_id-\>common_help **NN**, opened **NN** **DF** false) |
-| R25 | appeal_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, unban_request_id-\>unban_request **NN**, opened **NN** **DF** false) |
-| R26 | group_creation_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, group_id-\>group **NN**, opened **NN** **DF** false,) |
+| R23 | report_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>admin **NN**, report_id-\>report **NN**, opened **NN** **DF** false) |
+| R24 | common_help_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>admin **NN**, common_help_id-\>common_help **NN**, opened **NN** **DF** false) |
+| R25 | appeal_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>admin **NN**, unban_request_id-\>unban_request **NN**, opened **NN** **DF** false) |
+| R26 | group_creation_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>admin **NN**, group_id-\>group **NN**, opened **NN** **DF** false,) |
 | R27 | follow_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, notification_type **CK** notification_type **IN** follow_notification_types, opened **NN** **DF** false) |
 | R28 | new_message_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, message_id-\>message **NN**, opened **NN** **DF** false) |
 | R29 | comment_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, comment_id-\>comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types, opened **NN** **DF** false) |
