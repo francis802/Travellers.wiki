@@ -41,38 +41,37 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | users(<ins>id</ins>, username **UK**, name, country, email **UK**, password, profile_photo, profile_private **DF** false, is_deleted **DF** false) |
+| R01 | users(<ins>id</ins>, username **UK**, name, email **UK**, password, profile_photo, profile_private **DF** false, is_deleted **DF** false, country_id-\>country **NN**) |
 | R02 | admin(<ins>id</ins>-\>user) |
 | R03 | banned(<ins>id</ins>-\>user) |
 | R04 | unban_request(<ins>id</ins>, title **NN**, description **NN**, banned_user_id-\>banned **NN**) |
 | R05 | common_help(<ins>id</ins>, title **NN**, description **NN**, user_id-\>user **NN**) |
 | R06 | faq(<ins>id</ins>, answer **NN**, question **UK** **NN**, last_edited **NN** **CK** last_edited \<= today, author_id-\>admin) |
 | R07 | report(<ins>id</ins>, description **NN**, evaluater_id-\>admin **NN**, reporter_id-\>user **NN**, infractor_id-\>user **NN**) |
-| R08 | requests(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user) |
-| R09 | follows(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user) |
-| R10 | blocks(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user) |
+| R08 | requests(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id, accepted **DF** NULL) |
+| R09 | follows(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
+| R10 | blocks(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
 | R11 | like_post(<ins>user_id</ins>-\>user, <ins>post_id</ins>-\>post) |
 | R12 | post(<ins>id</ins>, date **NN** **CK** date \<= today, text, media, author_id-\>user **NN**, group_id-\>group **NN**, edited **NN** **DF** false) |
-| R13 | tag(<ins>id</ins>, hashtag **NN**) |
+| R13 | tag(<ins>id</ins>, hashtag **NN** **UK**) |
 | R14 | post_tag(<ins>post_id</ins>-\>post, <ins>tag_id</ins>-\>tag) |
 | R15 | message(<ins>id</ins>, time **CK** time \<= today, content **NN**, sender_id-\>user **NN**, receiver_id-\>user **NN**) |
 | R16 | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date \<= today, post_id-\>post **NN**, author_id-\>user **NN**) |
 | R17 | like_comment(<ins>user_id</ins>-\>user, <ins>comment_id</ins>-\>comment) |
-| R18 | groups(<ins>id</ins>, name **NN**, description **NN**, banner_pic) |
-| R19 | subgroup(<ins>subgroup_id</ins>-\>group, group_id-\>group **NN**) |
+| R18 | groups(<ins>id</ins>, country_id-\>country **NN**, description **NN**, banner_pic, approved **DF** false, subgroup_id-\>groups) |
+| R19 | country(<ins>id</ins>, name **NN** **UK**, city_id-\>country) |
 | R20 | owner(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R21 | members(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R22 | group_invitation(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
-| R23 | group_creation(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
-| R24 | report_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, report_id-\>report **NN**, opened **NN** **DF** false) |
-| R25 | common_help_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, common_help_id-\>common_help **NN**, opened **NN** **DF** false) |
-| R26 | appeal_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, unban_request_id-\>unban_request **NN**, opened **NN** **DF** false) |
-| R27 | group_creation_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, group_id-\>group **NN**, opened **NN** **DF** false,) |
-| R28 | follow_notification(<ins>id</ins>, time **NN** **CK** time \<= today, sender_id-\>user **NN**, notified_id-\>user **NN**, notification_type **CK** notification_type **IN** follow_notification_types, opened **NN** **DF** false) |
-| R29 | new_message_notification(<ins>id</ins>, time **NN** **CK** time \<= today, sender_id-\>user **NN**, notified_id-\>user **NN**, message_id-\>message **NN**, opened **NN** **DF** false) |
-| R30 | comment_notification(<ins>id</ins>, time **NN** **CK** time \<= today, sender_id-\>user **NN**, notified_id-\>user **NN**, comment_id-\>comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types, opened **NN** **DF** false) |
-| R31 | post_notification(<ins>id</ins>, time **NN** **CK** time \<= today, sender_id-\>user **NN**, notified_id-\>user **NN**, post_id-\>post **NN**, notification_type **CK** notification_type **IN** post_notification_types, opened **NN** **DF** false) |
-| R32 | group_notification(<ins>id</ins>, time **NN** **CK** time \<= today, sender_id-\>user **NN**, notified_id-\>user **NN**, group_id-\>group **NN**, notification_type **CK** notification_type **IN** group_notification_types, opened **NN** **DF** false) |
+| R23 | report_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, report_id-\>report **NN**, opened **NN** **DF** false) |
+| R24 | common_help_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, common_help_id-\>common_help **NN**, opened **NN** **DF** false) |
+| R25 | appeal_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, unban_request_id-\>unban_request **NN**, opened **NN** **DF** false) |
+| R26 | group_creation_notification(<ins>id</ins>, time **NN** **CK** time \<= today, admin_id-\>admin **NN**, user_id-\>user **NN**, group_id-\>group **NN**, opened **NN** **DF** false,) |
+| R27 | follow_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, notification_type **CK** notification_type **IN** follow_notification_types, opened **NN** **DF** false) |
+| R28 | new_message_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, message_id-\>message **NN**, opened **NN** **DF** false) |
+| R29 | comment_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, comment_id-\>comment **NN**, notification_type **CK** notification_type **IN** comment_notification_types, opened **NN** **DF** false) |
+| R30 | post_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, post_id-\>post **NN**, notification_type **CK** notification_type **IN** post_notification_types, opened **NN** **DF** false) |
+| R31 | group_notification(<ins>id</ins>, time **NN** **CK** time \<= today, notified_id-\>user **NN**, group_id-\>group **NN**, notification_type **CK** notification_type **IN** group_notification_types, opened **NN** **DF** false) |
 
 **Legend:**
 
