@@ -43,11 +43,11 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |--------------------|---------------------------|
 | R01 | users(<ins>id</ins>, username **UK**, name, email **UK**, password, profile_photo, profile_private **DF** false, is_deleted **DF** false, country_id-\>country **NN**) |
 | R02 | admin(<ins>id</ins>-\>user) |
-| R03 | banned(<ins>id</ins>-\>user) |
-| R04 | unban_request(<ins>id</ins>, title **NN**, description **NN**, banned_user_id-\>banned **NN**) |
-| R05 | common_help(<ins>id</ins>, title **NN**, description **NN**, user_id-\>user **NN**) |
+| R03 | banned(<ins>id</ins>-\>user, ban_date **NN** **CK** ban_date <= today) |
+| R04 | unban_request(<ins>id</ins>, title **NN**, description **NN**, date **NN** **CK** ban_date <= today, accept_appeal **DF** null, banned_user_id-\>banned **NN**) |
+| R05 | common_help(<ins>id</ins>, title **NN**, description **NN**, date **NN** **CK** ban_date <= today, user_id-\>user **NN**) |
 | R06 | faq(<ins>id</ins>, answer **NN**, question **UK** **NN**, last_edited **NN** **CK** last_edited \<= today, author_id-\>admin) |
-| R07 | report(<ins>id</ins>, description **NN**, evaluater_id-\>admin **NN**, reporter_id-\>user **NN**, infractor_id-\>user **NN**) |
+| R07 | report(<ins>id</ins>, description **NN**, evaluater_id-\>admin **NN**, reporter_id-\>user **NN**, infractor_id-\>user **NN**, date **NN** **CK** ban_date <= today, ban_infractor **DF** null) |
 | R08 | requests(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
 | R09 | follows(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
 | R10 | blocks(<ins>user1_id</ins>-\>user, <ins>user2_id</ins>-\>user **CK** user1_id <> user2_id) |
@@ -110,21 +110,21 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |---------------|--------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD0301 | _none_ |
+| FD0301 | {id} → {ban_date} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R04** | unban_request |
 |---------------|---------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD0401 | {id} → {title, description, banned_user_id} |
+| FD0401 | {id} → {title, description, banned_user_id, date, accept_appeal} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R05** | common_Help |
 |---------------|-------------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD0501 | {id} → {title, description, user_id} |
+| FD0501 | {id} → {title, description, user_id, date} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R06** | faq |
@@ -139,7 +139,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |---------------|--------|
 | **Keys** | { id } |
 | **Functional Dependencies:** |  |
-| FD0701 | {id} → {description, evaluater_id, reporter_id, infractor_id} |
+| FD0701 | {id} → {description, evaluater_id, reporter_id, infractor_id, date, ban_infractor} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R08** | requests |
