@@ -10,7 +10,7 @@ In this artifact, we developed a class diagram for the social network _Traveller
 
 The following UML diagram consists of the modeling of the _Travellers_ database, and its respective attributes, associations and restrictions:
 
-![UML_LBAW](uploads/54b79e5a9c755a2066b1e532122bc87f/UML_LBAW.png)
+![lbaw_uml_correct](uploads/9dcecd7e23fba28552c9551d890ec032/lbaw_uml_correct.png)
 
 ### 2\. Additional Business Rules
 
@@ -2840,6 +2840,8 @@ Changes made to the first submission:
 2. 18/11/2023
 - Changed populate.sql so that user passwords are hashed
 - Added ON DELETE CASCADE to foreign keys referencing Post to allow post deletion
+3. 22/11/2023
+- UML changed to account for the feedback given in class
 
 ---
 
