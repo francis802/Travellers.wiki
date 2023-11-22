@@ -58,7 +58,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 | R15 | message(<ins>id</ins>, time **CK** time \<= today, content **NN**, sender_id-\>user **NN**, receiver_id-\>user **NN**) |
 | R16 | comment(<ins>id</ins>, text **NN**, date **NN** **CK** date \<= today, post_id-\>post **NN**, author_id-\>user **NN**) |
 | R17 | like_comment(<ins>user_id</ins>-\>user, <ins>comment_id</ins>-\>comment) |
-| R18 | groups(<ins>id</ins>, country_id-\>country **NN**, description **NN**, banner_pic, approved **DF** false, subgroup_id-\>groups) |
+| R18 | groups(<ins>id</ins>, country_id-\>country **NN**, description **NN**, banner_pic, approved **DF** NULL, subgroup_id-\>groups) |
 | R19 | country(<ins>id</ins>, name **NN**, city_id-\>country) |
 | R20 | owner(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
 | R21 | members(<ins>user_id</ins>-\>user, <ins>group_id</ins>-\>group) |
