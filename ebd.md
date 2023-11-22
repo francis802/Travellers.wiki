@@ -315,7 +315,7 @@ In this artifact, we developed the Relational Schema of _Travellers_, based on t
 |---------------|---------|
 | **Keys** | { user_id, group_id } |
 | **Functional Dependencies:** |  |
-| FD2101 | _none_ |
+| FD3201 | _none_ |
 | **NORMAL FORM** | BCNF |
 
 Since all relations are in the Boyce–Codd Normal Form (BCNF), the relational schema presented above is also in the BCNF and, therefore, the schema does not need to be further normalized.
@@ -2841,8 +2841,9 @@ Changes made to the first submission:
 - Changed populate.sql so that user passwords are hashed
 - Added ON DELETE CASCADE to foreign keys referencing Post to allow post deletion
 3. 22/11/2023
-- UML changed to account for the feedback given in class (created country class, and removed some unnecessary relations/attributes)
+- UML changed to account for the feedback given in class (created country class, and removed some unnecessary relations/attributes, given attribute date to report, and Help, boolean added to )
 - Changes to relation schema so they are equal to the changes in the UML
+- Changes to the schema validation to account for the previous changes
 
 
 ---
