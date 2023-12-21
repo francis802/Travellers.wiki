@@ -57,27 +57,14 @@
 > Describe the revisions made to the project since the requirements specification stage.  
 
 
-### 8. Web Resources Specification
+### 8. Implementation Details
 
-> Updated OpenAPI specification in YAML format to describe the final product's web resources.
-
-> Link to the `a9_openapi.yaml` file in the group's repository.
-
-
-```yaml
-openapi: 3.0.0
-
-...
-```
-
-### 9. Implementation Details
-
-#### 9.1. Libraries Used
+#### 8.1. Libraries Used
 
 > Include reference to all the libraries and frameworks used in the product.  
 > Include library name and reference, description of the use, and link to the example where it's used in the product.  
 
-#### 9.2 User Stories
+#### 8.2 User Stories
 
 > This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
 >
