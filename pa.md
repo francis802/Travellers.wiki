@@ -50,17 +50,14 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
->
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/  
+The pdfs below showcase how we evaluate ourselves in terms of accessibility and usability in this project:
+
+> [Accessibility](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/acessibilidade.pdf)
+> [Usability](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/usabilidade.pdf)
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->   
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+The following files are the results of 3 pages of HTML and CSS in our website. 
 
 ### 7. Revisions to the Project
 
