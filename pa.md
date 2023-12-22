@@ -52,8 +52,8 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 The pdfs below showcase how we evaluate ourselves in terms of accessibility and usability in this project:
 
-> [Accessibility](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/acessibilidade.pdf)
-> [Usability](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/usabilidade.pdf)
+- [Accessibility](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/acessibilidade.pdf)
+- [Usability](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/usabilidade.pdf)
 
 ### 6. HTML & CSS Validation
 
@@ -177,10 +177,9 @@ Tag friends in posts, see all the wonders of countries and cities in the world, 
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
+![screenshot](uploads/2ab5465b6be8fb558946eb8450e110b6/screenshot.png)
 
-> - Upload the lbawYYgg.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+[Link to Moodle Here](https://moodle2324.up.pt/mod/assign/view.php?id=27585)
 
 
 ---
