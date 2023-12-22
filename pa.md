@@ -98,8 +98,8 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 |  US23         | Create Post | M04 | High | **Francisco Campo** |  100%  |
 |  US24         | Edit Post | M04 | High | **Francisco Campo** |  100%  |
 |  US25         | Delete Post | M04 | High | **Francisco Campo** |  100%  |
-|  US63         | User Account Administration | Module A | High | **Francisco Campo**, Henrique Pinheiro |  100%  |
-|  US64         | Administrator Account Management | Module A | Medium | **Francisco Campo** |  100%  |
+|  US63         | User Account Administration | M03 | High | **Francisco Campo**, Henrique Pinheiro |  100%  |
+|  US64         | Administrator Account Management | M03 | Medium | **Francisco Campo** |  100%  |
 |  US40         | Comment on Posts | M04 | Medium | **Francisco Campo** |  100%  |
 |  US29         | Comments on Own Posts | M04 | Medium | **Francisco Campo** |  100%  |
 |  US26         | Edit Comment | M04| Medium | **Francisco Campo** |  100%  |
