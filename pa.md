@@ -42,7 +42,15 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
+We provided help to our application in a lot of different ways:
+
+Firstly, the most obvious one, we created an Help Form, where the users could go to ask their questions about any difficulty they faced while navigating through our site. 
+
+To avoid a lot of questions being repeated and overwork our staff, we created a section of FAQs, where we could put a question asked by a user, and its corresponding response, in a central hub for everybody to see. If needed, an admin can write his own FAQ, if he feel it's relevant.
+
+Secondly, we tried to follow contextual help principles, so we could guide the user through the site, and previne the usage of the Help Form. To achieve that, we would use pop-up messages to indicate a successful action done by the user (example: user edit, or post share), or a modal to make sure the user understands the action he is going to take (example: delete post, delete user).
+
+Finally, we treated errors to the system with mechanisms similar to the one's stated before, like pop-up messages.
 
 ### 4. Input Validation
 
