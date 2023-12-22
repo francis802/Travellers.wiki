@@ -53,8 +53,24 @@ Secondly, we tried to follow contextual help principles, so we could guide the u
 Finally, we treated errors to the system with mechanisms similar to the one's stated before, like pop-up messages.
 
 ### 4. Input Validation
+As server-side input validation we used Illuminate\Http\Request, which provides a "validate" function with different types of validation. This was used to validate the inputs of our forms, such as the login/registration form and profile editing. With image uploading, we used the "error" attribute of the $_FILES array to check if an image was uploaded or not.
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+Example:
+```php	
+$request->validate([
+                'name' => 'max:255',
+                'username' => 'unique:users,username,'.$user->id.'|max:255',
+                'email' => 'email|unique:users,email,'.$user->id.'|max:255',
+                'country' => 'max:255'
+            ]);
+```
+
+
+```php	
+!isset($contentFound) && $_FILES["image"]["error"] 
+```
+
+For client-side input validation, the "type" attribute was used. It helps define the type of data expected for an input field and can affect client-side validation since modern browsers try to automatically validate fields based on the type provided.
 
 ### 5. Check Accessibility and Usability
 
