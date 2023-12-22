@@ -84,10 +84,72 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 | US Identifier | Name    | Module | Priority                       | Team Members               | State  |
 | ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | High | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Medium | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Low | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Low | -                 |   0%  | 
+|  US09         | Registration | M01 | High | **Henrique Pinheiro**  |  100%  |
+|  US10         |Log-in | M01| High | **Henrique Pinheiro**  |  100%  |
+|  US14         | View my profile | M02 | High | **Henrique Pinheiro** |  100%  |
+|  US15         | Edit profile | M02| High | **Henrique Pinheiro** |  100%  |
+|  US16         | Exact Match Search | Module A | High | **António Romão** |  100%  |
+|  US17         | Full-text Search | Module A | High | **António Romão** |  100%  |
+|  US18         | View Public Timeline | M02| High | **António Romão** |  100%  |
+|  US19         | View Public Profile | M02 | High | **Henrique Pinheiro** |  100%  |
+|  US20         | Search for Public Users | M02 | High | **António Romão** |  100%  |
+|  US21         | View Personalized Timeline | M02| High | **António Romão** |  100%  |
+|  US22         | View Public Timeline | M02| High | **António Romão** |  100%  |
+|  US23         | Create Post | M04 | High | **Francisco Campo** |  100%  |
+|  US24         | Edit Post | M04 | High | **Francisco Campo** |  100%  |
+|  US25         | Delete Post | M04 | High | **Francisco Campo** |  100%  |
+|  US63         | User Account Administration | Module A | High | **Francisco Campo**, Henrique Pinheiro |  100%  |
+|  US64         | Administrator Account Management | Module A | Medium | **Francisco Campo** |  100%  |
+|  US40         | Comment on Posts | M04 | Medium | **Francisco Campo** |  100%  |
+|  US29         | Comments on Own Posts | M04 | Medium | **Francisco Campo** |  100%  |
+|  US26         | Edit Comment | M04| Medium | **Francisco Campo** |  100%  |
+|  US27         | Delete Comment | M04 | Medium | **Francisco Campo** |  100%  |
+|  US41         | React to Post | M04 | Medium | **Francisco Campo** |  100%  |
+|  US42         | React to Comment | M04 | Medium | **Francisco Campo** |  100%  |
+|  US28         | Likes on Own Post | M04 | Medium | **Francisco Campo** |  100%  |
+|  US43         | Create Group | M06 | Medium | **Henrique Pinheiro** |  100%  |
+|  US53         | Edit Group Information | M06 | Medium | **Henrique Pinheiro** |  100%  |
+|  US54         | Remove member| M06 | Medium | **Henrique Pinheiro** |  100%  |
+|  US57         | Give Ownership | M06 | Medium | **Henrique Pinheiro** |  100%  |
+|  US59         | View Group’s Members | M06 | Medium | **António Romão** |  100%  |
+|  US60         | Post on Group | M04 | Medium | **Henrique Pinheiro** |  100%  |
+|  US61         | Leave Group | M06 | Medium | **Henrique Pinheiro** |  100%  |
+|  US67         | Approve group proposals | M03 | Medium | **Francisco Campo** |  100%  |
+|  US65         | User Account Blocking and Unblocking | M03 | Medium | **Henrique Pinheiro** |  100%  |
+|  US66         | User Account Deletion | M03 | Medium | **Francisco Campo** |  100%  |
+|  US68         | Remove group | M03 | Low | **Francisco Campo** |  100%  |
+|  US32         | Support Profile Picture | M02 | Medium | **Henrique Pinheiro** |  100%  |
+|  US69         | User Membership promotion | M03 | Medium | **Francisco Campo** |  100%  |
+|  US51         | Appeal for Unblock | M02 | Low | **Francisco Campo** |  100%  |
+|  US48         | Tag Friends in Post | M02 | Low | **Francisco Campo** |  100%  |
+|  US46         | Report Abuse | M02 | Medium | **Francisco Campo** |  100%  |
+|  US45         | Local Tag | M06 | Medium | Francisco Campo, Henrique Pinheiro |  50%  |
+|  US39         | Manage Friends | M02 | Medium | **António Romão** |  100%  |
+|  US38         | Manage Received Friend Requests | M02 | Medium | **António Romão** |  100%  |
+|  US37         | Send Friend Requests | M02 | Medium | **António Romão** |  100%  |
+|  US36         | Search for Posts, Comments, Groups and Users | M05 | Medium | **António Romão** |  100%  |
+|  US35         | Search Filters | M05 | Medium | **António Romão** |  100%  |
+|  US34         | Search over Multiple Attributes | M05 | Medium | **António Romão** |  90%  |
+|  US33         | View Personal Notifications | M02 | Medium | **Henrique Pinheiro** |  100%  |
+|  US31         | Delete Account | M03 | Medium | **Francisco Campo** |  100%  |
+|  US30         | Friend Requests | M02 | Medium | **António Romão** |  100%  |
+|  US11         | Password Recovery | M01 | Medium | **António Romão** |  100%  |
+|  US08         | Visit Terms and conditions page | M02 | Low | **Henrique Pinheiro** |  100%  |
+|  US07         | Responsive Design | M02 | Medium | **Henrique Pinheiro** |  75%  |
+|  US06         | Visit FAQ/Help Page | M02 | Medium | **Francisco Campo**, António Romão | 100%  |
+|  US04         | Consult About Us | M02 | Medium | **Henrique Pinheiro** |  100%  |
+|  US03         | Contextual Help | M02 | Medium | **Francisco Campo** |  80%  |
+|  US02         | Contextual Error Messages | M02 | Medium | Francisco Campo, Henrique Pinheiro, António Romão | 80%  |
+|  US01         | Placeholders in Help Form | M02 | Medium | Francisco Campo, Henrique Pinheiro, António Romão |  90%  |
+|  US58         | Request New Location Creation Notification | M02 | Medium | Francisco Campo, Henrique Pinheiro |  100%  |
+|  US70         | Create FAQ's | M03 | Medium | **Francisco Campo** |  100%  |
+|  US71         | Turn help request into FAQ | M03 | Medium | **Francisco Campo** |  100%  |
+|  US72         | Send Messages | M02 | Medium | **Henrique Pinheiro**, Francisco Campos |  100%  |
+|  US73         | Share Post | M02 | Low | **Francisco Campo** |  70%  |
+|  US74         | Tag a user in a comment | M02 | Low | **Henrique Pinheiro** |  100%  |
+|  US75         | Block user | M02 | Low | **Henrique Pinheiro** |  80%  |
+|  US76         | Join Group | M06 | Medium | **Henrique Pinheiro** |  100%  |
+
 
 
 ---
