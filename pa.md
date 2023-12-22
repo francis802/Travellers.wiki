@@ -10,7 +10,7 @@ Tag friends in posts, see all the wonders of countries and cities in the world, 
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository. 
+> Final Release: https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/tags/PA 
 
 Run locally Docker Image:
 
