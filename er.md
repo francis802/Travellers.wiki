@@ -55,7 +55,6 @@ For *Travellers*, consider the following user stories, divided by each main acto
 |US02|Contextual Error Messages|Medium|As a user, I want to receive contextual error messages when I do something wrong in the website, or incomplete/incorrect information, so that I can quickly identify and understand the issues and correct them as needed.
 |US03|Contextual Help|Medium|As a user, I want access to contextual help within the system so that I can receive relevant guidance or information based on my current context or the task I'm trying to accomplish, enhancing my overall user experience and making it easier to use the system effectively.
 |US04|Consult About Us|Medium|As a user, I want to access an "About Us" section in the system so that I can learn more about the organization, its mission, history, and the people behind it, helping me to better understand the context and purpose of the system.
-|US05|Visit Main Features Page|Medium|As a user, I want to view a list of the main features and functionalities of the system so that I can quickly grasp the capabilities it offers and determine if it meets my needs and expectations.
 |US06|Visit FAQ/Help Page|Medium|As a user, I want to access a Frequently Asked Questions (FAQ) section in the system so that I can find answers to common questions and troubleshoot issues on my own, improving my user experience and reducing the need for support.
 |US07|Responsive Design|Medium|As a user, I want the platform to be responsive so that it adapts to different devices and screen sizes, ensuring a seamless and user-friendly experience whether I'm using a computer, tablet, or smartphone.
 |US08|Visit Terms and conditions page|Low|As a user, I want to access and review the terms and conditions of using the platform so that I can understand the rules, guidelines, and legal obligations associated with my use of the service.
@@ -112,7 +111,6 @@ Table 3: Visitor user stories
 |US41|React to Post|Medium|As a traveller, I want to have the option to react to posts, so that I to express my thoughts and feelings on the content.
 |US42|React to Comment|Medium|As a traveller, I want to be able to react to comments on posts so that I can engage with the discussions and express my agreement, disagreement, or appreciation.
 |US43|Create Group|Medium|As a traveller, I want to create groups within the system so that I can gather like-minded individuals around specific topics or interests, fostering communities and discussions.
-|US44|Manage Group Invitations|Medium|As a traveller, I want to manage invitations to join groups so that I can accept or decline them as needed, so that I can participate in the groups that align with my interests.
 |US45|Local Tag|Medium|As a traveller, I want to easily identify locals from a country/city through a tag, so that I can discover places more frequented by people of said country/city.
 |US46|Report Abuse|Medium|As a traveller, I want to be able to report instances of abuse, harassment, or inappropriate content within the system so that I can help maintain a safe and respectful community for all users.
 |US47|View Friends’ Feed|Low|As a traveller, I want to view a feed that displays updates and posts from my friends so that I can stay connected with their activities and updates, even though it is of lower priority.
@@ -121,6 +119,12 @@ Table 3: Visitor user stories
 |US50|Ordering of Results|Low|As a traveller, I want the option to order or sort search results so that I can arrange them in a way that is most useful to me, such as by relevance, date, popularity, or other relevant criteria. This helps me quickly identify the most relevant information.
 |US51|Appeal for Unblock|Low|As a traveller, I want the ability to submit an appeal to unblock my account, so that I can have my access reinstated, provide additional information, or address any issues that led to the blockage.
 |US52|Manage Post Visibility|Low|As a traveller, I want to have the capability to manage the visibility of my posts, controlling who can see them and when, ensuring that I can share content with the right audience at the right time.
+|US72|Send Messages|Medium|As a traveller, I want to be able to send a message to another user so that we can chat.
+|US73|Share Post|low|As a traveller, I want to be able to share posts' link with user so that I can easily share my travel experiences and recommendations with others.
+|US74|Tag a user in a comment|low|As a traveller, I want to tag another user in a comment so that we can plan and coordinate our journeys more effectively.
+|US75|Block user|low|As a traveller, I want to block another so that he/she cannot  access the content of my profile.
+|US76|Join Group|Medium|As a traveller, I want join so that i can see the group's posts on my feed.
+
 
 <div align="center">
 Table 4: Traveller user stories
@@ -132,10 +136,8 @@ Table 4: Traveller user stories
 |-|-|-|-|
 |US53|Edit Group Information|Medium|As a Group Owner, I want to edit informations, the name and the description, of the group, so that it is clearly defined for other travellers.
 |US54|Remove member|Medium|As a Group Owner, I want to remove or block a member, so that they can no longer access the information and post in the group.
-|US55|Add to group|Medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
-|US56|Remove post from group|Medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
 |US57|Give Ownership|Medium|As a Group Owner, I want to assign ownership of my group so that it can be managed by more than one person.
-|US58|Request New Location Creation Notification|Medium|As the Group Owner, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
+|US58|Request New Location Creation Notification|Medium|As the Admin, I want to receive request notifications when someone proposes a new location, so that there are only real locations in the group.
 
 <div align="center">
 Table 5: Group owner user stories
@@ -165,6 +167,8 @@ Table 6: Group Member user stories
 |US67|Approve group proposals|Medium|As an Administrator, I want to be able to approve proposals for new countries or cities submitted by authenticated users, so that I can enable the addition of these locations to the platform.
 |US68|Remove group|Low|As an Administrator, I want the ability to remove a country or city from the platform, so that I'm allowed to eliminate invalid or inappropriate content.
 |US69|User Membership promotion|Low|As an Administrator, I want to be able to promote other user to the status of Admin or Group Owner, so that I can have more human resources taking care of the logistics of the social network.
+|US70|Create FAQ's|Medium|As an Administrator, I want to be able to create a FAQ (Frequently Asked Questions) so that I can provide users with a centralized and easily accessible resource to address common queries.
+|US71|Turn help request into FAQ|Low|As an Administrator, I want to be able to turn a help request into a FAQ (Frequently Asked Questions) so that I can efficiently address recurring user inquiries and contribute to the continuous improvement of the platform's support system.
 
 <div align="center">
 Table 7: Admin user stories
@@ -191,7 +195,8 @@ Table 8: Travellers Business Rules
 |<strong>TR01</strong>|<strong>Availability</strong>|<strong>The system is required to maintain an availability rate of 99 percent within each 24-hour period. This ensures that users can reliably access the system and its services.This ensures reliable user access, minimizes downtime, and builds trust, making it crucial for continuous service availability.</strong>
 |<strong>TR02</strong>|<strong>Performance</strong>|<strong>The system is required to maintain response times shorter than 2 seconds to ensure that user attention is retained. This optimizes user experience, retains attention, and enhances efficiency, making it essential for user satisfaction and efficient resource utilization.</strong>
 |<strong>TR03</strong>|<strong>Robustness</strong>|<strong>The system must be designed and equipped to handle and continue operating seamlessly when runtime errors occur, ensuring uninterrupted service availability. This prevents system crashes, ensures continuous service, safeguards data integrity, and builds user trust, making it vital for system reliability and resilience.</strong>
-|TR04|Scalability|The system must be designed to handle the expected growth in the number of users and their actions, allowing for efficient scaling of resources as the user base expands.
+|TR04|Scalability|The system must be designed to 
+handle the expected growth in the number of users and their actions, allowing for efficient scaling of resources as the user base expands.
 |TR05|Accessibility|The system is mandated to guarantee accessibility to all users, irrespective of disabilities or web browsers used, ensuring that everyone can access its web pages with ease.
 |TR06|Web Application|The Travellers system must be implemented as a web application, utilising dynamic web technologies such as HTML5, JavaScript, CSS3, and PHP. This approach ensures easy access without the need for specific installations, making it accessible from any device with web browsing capabilities.
 |TR07|Portability|The server-side components of the system should be platform-independent, functioning seamlessly across various operating systems like Linux and Mac OS. This flexibility allows a wider user base to access and utilize the Travellers system.
@@ -284,6 +289,22 @@ This document provides an overview of the Travellers' information structure, aid
 - First Delivery Done
 2. 18/11/2023
 - User Stories US53 and US54 changed priority from High to Medium, since they are not essencial for the vertical prototype
+3. 21/12/2023
+- User Stories US70, US71, US72, US73, US74, US75, US76 added
+- User Story US05 removed because wasn't relevant since the site is easy to manipulate.
+- User Story US55 and US44 removed because all groups are open
+- User Story US56 removed because, in Travellers' logic, each post imperatively belongs to a group.
+
+
+|<div align="center">Identifier</div>|<div align="center">Name</div>|<div align="center">Priority</div>|<div align="center">Description</div>|
+|-|-|-|-|
+|US05|Visit Main Features Page|Medium|As a user, I want to view a list of the main features and functionalities of the system so that I can quickly grasp the capabilities it offers and determine if it meets my needs and expectations.
+|US44|Manage Group Invitations|Medium|As a traveller, I want to manage invitations to join groups so that I can accept or decline them as needed, so that I can participate in the groups that align with my interests.
+|US55|Add to group|Medium|As a Group Owner, I want to add someone to the group, so that they can access the information and post in the group.
+|US56|Remove post from group|Medium|As a Group Owner, I want to remove a post from the group, so that its information is no longer visible for other users.
+
+
+
 
 ***
 GROUP2346, 30/09/2023
