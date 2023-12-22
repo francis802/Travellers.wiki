@@ -1,27 +1,35 @@
 # PA: Product and Presentation
 
-> Project vision.
+> Travellers aims to be the global hub where wanderlust meets community. We envision a world where individuals share, connect, and explore together, creating an inclusive space for unforgettable travel experiences.
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+Travellers is a project developed by 3 student's for the Curricular Unit of "Laboratório de Base de Dados e Aplicações Web". It's centered around connecting people with one same interest: Travel. In this social network, we aim to empower the users to share their experiences and comment on others adventures, either publicly through posts, or in private with our messaging system.
+
+Tag friends in posts, see all the wonders of countries and cities in the world, and on top of all, feel safe to do so with our active administration team making sure your experience in the website is as smooth and confortable as possible!
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.  
+> Link to the release with the final version of the source code in the group's Git repository. 
+Run locally Docker Image:
+
+```sh
+$ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHEMA="lbaw2346" -e DB_USERNAME="lbaw2346" -e DB_PASSWORD="MlslTMzR" git.fe.up.pt:5050/lbaw/lbaw2324/lbaw2346
+``` 
 
 ### 2. Usage
 
-> URL to the product: http://lbawYYgg.lbaw.fe.up.pt  
+> URL to the product: http://lbaw2346.lbaw.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
 > Administration URL: URL  
 
-| Username | Password |
-| -------- | -------- |
-| admin    | password |
+|   Email  |           Password          |
+| -------- | --------------------------- |
+| francisco.campos@gmail.com | p@ssw0rd1 |
+| antonio.romao@gmail.com    | p@ssw0rd2 |
+| henrique.pinheiro@gmail.com| p@ssw0rd3 |
 
 #### 2.2. User Credentials
 
