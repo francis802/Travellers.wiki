@@ -57,7 +57,14 @@ The pdfs below showcase how we evaluate ourselves in terms of accessibility and 
 
 ### 6. HTML & CSS Validation
 
-The following files are the results of 3 pages of HTML and CSS in our website. 
+The following files are the results of 3 pages of HTML and CSS in our website
+
+- [HTML 1](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/html1.pdf)
+- [HTML 2](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/html2.pdf)
+- [HTML 3](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/html3.pdf)
+- [CSS 1](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/css1.pdf)
+- [CSS 2](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/css2.pdf)
+- [CSS 3](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/public/pdf/css3.pdf)
 
 ### 7. Revisions to the Project
 
@@ -157,8 +164,6 @@ Even though the EBP wiki isn't fully updated. The [schema.sql](https://git.fe.up
 
 
 ## A10: Presentation
- 
-> This artifact corresponds to the presentation of the product.
 
 ### 1. Product presentation
 
