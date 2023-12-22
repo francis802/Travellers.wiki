@@ -70,7 +70,7 @@ $request->validate([
 !isset($contentFound) && $_FILES["image"]["error"] 
 ```
 
-For client-side input validation, the "type" attribute was used. It helps define the type of data expected for an input field and can affect client-side validation since modern browsers try to automatically validate fields based on the type provided.
+For client-side input validation, the "type" attribute was used. It helps define the type of data expected for an input field and can affect client-side validation since modern browsers try to automatically validate fields based on the type provided. We also used the attribute `required` so we could garantee that there was some information in the fiels before sending it to the server. That was specially useful for attributes in the database that were NOT NULL.
 
 ### 5. Check Accessibility and Usability
 
