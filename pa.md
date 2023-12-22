@@ -64,23 +64,27 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+After the feedback received on the 3 previous deliveries, we made certain changes to the project, which can be found in the wiki's of the correspondent components.
+
+In EAP, we justified why we decided to remove certain user stories (which didn't align with our vision to this project), but also which user stories we added as well.
+
+Even though the EBP wiki isn't fully updated. The [schema.sql](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/sql/schema.sql) and the [populate.sql](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/sql/populate.sql) have all the information of the final version of the database used in the final delivery. The implemented transactions can be found in the Controller code (they are not in the .sql code).
+  
 
 
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
+##### Frameworks
+- Bootstrap: Used mainly for aesthetic purposes, and to helped us standardizing the design theme of the Social Network
+
+##### Libraries
+- [Pusher](https://pusher.com/): Used for real-time comunication with-in the web application. We used it mainly for two purposes: to receive messages in real time, and to update the notifications in realtime as well
+
 
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
->
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
 
 | US Identifier | Name    | Module | Priority                       | Team Members               | State  |
 | ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
@@ -161,11 +165,12 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
->
-> URL to the product: http://lbawYYgg.lbaw.fe.up.pt  
->
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+Travellers is a project developed by 3 student's for the Curricular Unit of "Laboratório de Base de Dados e Aplicações Web". It's centered around connecting people with one same interest: Travel. In this social network, we aim to empower the users to share their experiences and comment on others adventures, either publicly through posts, or in private with our messaging system.
+
+Tag friends in posts, see all the wonders of countries and cities in the world, and on top of all, feel safe to do so with our active administration team making sure your experience in the website is as smooth and confortable as possible!
+
+> URL to the product: http://lbaw2346.lbaw.fe.up.pt  
+
 
 
 ### 2. Video presentation
@@ -181,13 +186,11 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
+1. Delivery Done
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP2346, 21/12/2023
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* António Romão, [up202108704@up.pt](mailto:up202108704@up.pt)
+* Francisco Campos, [up202108735@up.pt](mailto:up202108735@up.pt) (Editor)
+* Henrique Pinheiro, [up202108879@up.pt](mailto:up202108879@up.pt)
