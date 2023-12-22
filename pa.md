@@ -11,6 +11,7 @@ Tag friends in posts, see all the wonders of countries and cities in the world, 
 ### 1. Installation
 
 > Link to the release with the final version of the source code in the group's Git repository. 
+
 Run locally Docker Image:
 
 ```sh
@@ -23,7 +24,6 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
 
 |   Email  |           Password          |
 | -------- | --------------------------- |
@@ -33,10 +33,12 @@ $ docker run -it -p 8000:80 --name=lbaw2346 -e DB_DATABASE="lbaw2346" -e DB_SCHE
 
 #### 2.2. User Credentials
 
-| Type          | Username  | Password |
+| Type          | Email     | Password |
 | ------------- | --------- | -------- |
-| basic account | user 1    | password |
-| news editor   | user 1    | password |
+| Group Owner Japan  | josefina@gmail.com     | p@ssw0rd1 |
+| Group Owner Brazil | jane.doe@gmail.com     | p@ssw0rd4 |
+| Normal User        | sara.sampaio@gmail.com | p@ssw0rd1 |
+| Banned User        | hacker.man@hack.hk     | p@ssw0rd5 |
 
 ### 3. Application Help
 
