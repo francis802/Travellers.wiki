@@ -1,0 +1,1512 @@
+# EAP: Architecture Specification and Prototype
+
+> Travellers aims to be the global hub where wanderlust meets community. We envision a world where individuals share, connect, and explore together, creating an inclusive space for unforgettable travel experiences.
+
+## A7: Web Resources Specification
+
+The artifact defines modules, specifying web resource functionalities in a web project. It introduces permission levels (such as User and Administrator) and provides an OpenAPI Specification for standardized RESTful API documentation, guiding developers in resource integration and ensuring consistency.
+
+### 1. Overview
+| Modules | Description |
+|---------|-------------|
+| M01: Authentication | Web resources associated with user authentication and registration, with features such as login/logout and registration. |
+| M02: Users | Web assets associated with access to user details, including their home page, profile page and editing of profile data, chats with other users and management of personal notifications. |
+| M03: Administration | Web resources associated with applying the terms of service, blocking and unblocking users, deleting and editing post/comments, updating static pages and managing groups.|
+| M04: Posts | Web resources associated with posts such as their creation, editing, deletion and visualization.|
+| M05:Search | Web resources that correspond to search functionalities, including the search for users, groups and comments with different types of privileges.|
+| M06: Groups | Web resources associated with creating, editing and deleting groups/subgroups and relationships between them. |
+
+
+### 2. Permissions
+| Identifier | Name | Description |
+|------------|------|-------------|
+|PUB | Public | Users without privileges. |
+| USR | User | Authenticated users. |
+| OWN | Owner | Users that own information (posts, comments, profile). |
+| GOWN | Group Owner | Users that own a group. |
+| ADM | Administrator | System administrators. |
+| BND |Banned| Banned users. |
+
+### 3. OpenAPI Specification
+
+[Travellers OpenAPI Specification](https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/blob/main/a7_openapi.yaml?ref_type=heads)
+
+```yaml
+openapi: 3.0.0
+
+info:
+  version: '1.0'
+  title: 'LBAW Travellers Web API'
+  description: 'Web Resources Specification (A7) for Travellers'
+
+servers:
+- url: http://lbaw2346.lbaw.fe.up.pt
+  description: Production server
+
+externalDocs:
+  description: Find more info here.
+  url: https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/wikis/eap
+
+tags:
+  - name: 'M01: Authentication'
+  - name: 'M02: Users'
+  - name: 'M03: Administration'
+  - name: 'M04: Posts'
+  - name: 'M05: Search'
+  - name: 'M06: Groups'
+  - name: 'M07: API'
+
+paths:
+
+################### AUTHENTICATION ###################
+
+#### Login ####
+  /login:
+    get:
+      operationId: R101
+      summary: 'R101: Login Form'
+      description: 'Provide login form. Access: PUB'
+      tags:
+        - 'M01: Authentication'
+      responses:
+        '200':
+          description: 'OK. Show Log-in UI'
+    post:
+      operationId: R102
+      summary: 'R102: Login Action'
+      description: 'Processes the login form submission. Access: PUB'
+      tags:
+        - 'M01: Authentication'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+              required:
+                - email 
+                - password
+      responses:
+        '302':
+          description: 'Redirect after processing the login info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful login. Redirecting to user homepage.'
+                  value: '/home'
+                302Error:
+                  description: 'Failed login. Redirecting again to login form.'
+                  value: '/login'
+
+#### Logout ####
+  /logout:
+    post:
+      operationId: R103
+      summary: 'R103: Logout Action'
+      description: 'Logout the current logged-in user. Access: USR, ADM'
+      tags:
+        - 'M01: Authentication'
+      responses:
+        '302':
+          description: 'Redirect after processing logout.'
+          headers:
+            Location:
+              shcema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful logout. Redirecting to login form.'
+                  value: '/login'
+
+#### Register ####
+  /register:
+    get:
+      operationId: R104
+      summary: 'R104: Register Form'
+      description:  'Provide new user registration form. Access: PUB'
+      tags:
+        - 'M01: Authentication'
+      responses:
+        '200':
+          description: 'OK. Show Sign-Up UI'
+    post:
+      operationId: R105
+      summary: 'R105: Register Action'
+      description: 'Processes the new user registration form submission. Access: PUB'
+      tags:
+        - 'M01: Authentication'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                name:
+                  type: string
+                country:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                confirm_password:
+                  type: string
+                  format: password
+              required:
+                - username 
+                - name
+                - country 
+                - email
+                - password 
+                - confirm_password
+      responses:
+        '302':
+          description: 'Redirect after processing the new user info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful registration. Redirecting to user homepage.'
+                  value: '/home' 
+                302Failure:
+                  description: 'Failed registration. Redirecting again to register form.'
+                  value: '/register'
+
+
+################### POSTS ###################
+#### Post Page ####
+
+  /post/{id}:
+    get:
+      operationId: R201
+      summary: 'R201: View Post page'
+      description: 'Show the Post page, Access: USR, ADM, OWN'
+      tags:
+        - 'M04: Posts'
+
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: True
+
+      responses:
+        '200':
+          description: 'OK. Show the post page'
+        '302':
+          description: 'Redirect if user is not logged in or post doesnt exists'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                302Failure:
+                  description: 'Failure'
+
+
+#### Creation ####
+  /post/create:
+    post:
+      operationId: R202
+      summary: 'R202: Create Post action'
+      description: 'Creates a new post. Access: USR'
+      tags:
+        - 'M04: Posts'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                content:
+                  type: string
+                media:
+                  type: string
+                  format: binary
+                group_id:
+                  type: integer
+              required:
+                - group_id
+      responses:
+        '302':
+          description: 'Redirect after processing the new post info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful post creation. Redirecting to user feed.'
+                  value: '/post/{id}'
+                302Failure:
+                  description: 'Failed post creation. Redirecting again to post creation form.'
+                  value: '/post/create'
+      
+    get:
+      operationId: R203
+      summary: 'R203: Create Post Page.'
+      description: 'Shows the create post page. Access: USR'
+      tags:
+        - 'M04: Posts'
+
+      responses:
+        '200':
+          description: 'Ok. You can now create. Show create post UI.'
+        '401':
+          description: 'Unauthorized.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                401Success:
+                  description: 'Unauthorized. Redirect to home page.'
+          
+
+#### Deletion ####
+  /post/delete:
+    post:
+      operationId: R204
+      summary: 'R204: Delete Post'
+      description: 'Deletes a post. Access: OWN, ADM'
+      tags:
+        - 'M04: Posts'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'OK. Redirecting to user homepage.'
+          value: '/home'
+        '403':
+          description: 'Forbidden. Redirecting to user homepage.'
+          value: '/home'
+
+  /api/post/{id}/delete:
+    delete:
+      operationId: R205
+      summary: 'R205: Delete Post'
+      description: 'Deletes a Post. Access: USR, ADM'
+      tags:
+        - 'M04: Posts'
+      parameters:
+        - in: query
+          name: id
+          description: 'Post Delete'
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: 'Success. Returns an ID of the user with that username'
+        '403':
+          description: 'Forbiden. You need to be logged in first'
+
+#### Edition ####
+  /post/{id}/edit:
+    get:
+      operationId: R206
+      summary: 'R206: Edit Post Page.'
+      description: 'Shows the edit post page of the post. Access: OWN, ADM'
+      tags:
+        - 'M04: Posts'
+
+      responses:
+        '200':
+          description: 'Ok. You can now edit. Show edit post UI.'
+        '401':
+          description: 'Unauthorized. You cannot edit this post.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                401Success:
+                  description: 'Unauthorized. Redirect to post page.'
+                  value: '/post/{id}'
+
+    post:
+      operationId: R207
+      summary: 'R207: Edit Post'
+      description: 'Edits a post. Access: OWN, ADM'
+      tags:
+        - 'M04: Posts'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                content:
+                  type: string
+                media:
+                  type: string
+                  format: binary
+                group_id:
+                  type: integer
+              required:
+                - id
+                - group_id
+      responses:
+        '200':
+          description: 'Edit successfully. Redirecting to user feed.'
+        '403':
+          description: 'Forbidden. Redirecting to user feed.'
+
+
+#### Like ####
+  /post/like:
+    post:
+      operationId: R208
+      summary: 'R208: Like Post'
+      description: 'Likes a post. Access: USR, OWN, ADM'
+      tags:
+        - 'M04: Posts'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Like successfully.'
+        '403':
+          description: 'Forbidden.'
+          
+
+#### Unlike ####
+  /post/unlike:
+    post:
+      operationId: R209
+      summary: 'R209: Unlike Post'
+      description: 'Unlikes a post. Access: USR, OWN, ADM'
+      tags:
+        - 'M04: Posts'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Unlike successfully.'
+        '403':
+          description: 'Forbidden.'
+
+
+################### SEARCH ###################
+
+#### Search Page ####
+  /home/search:
+    get:
+      operationId: R301
+      summary: 'R301: Search Page'
+      description: 'Provides the search page. Access: USR, ADM'
+      tags:
+        - 'M05: Search'
+      responses:
+        '200':
+          description: 'OK. Show Search UI'
+
+#### Search User ####
+  /api/user:
+    get:
+      operationId: R202
+      summary: 'R202 : Search users'
+      description: 'Search users. Access: USR, ADM'
+      tags:
+        - 'M05: Search'
+
+      parameters:
+        - in: query
+          name: search
+          description: 'Search content (full text search)'
+          schema:
+            type: string
+          required: true
+
+      responses:
+        '200':
+          description: 'Success. Returns HTML containing a list of users '
+        '403':
+          description: 'Forbiden. You need to be logged in first'
+
+
+################### GROUPS ###################
+
+#### Group Page ####
+  /group/{id}:
+    get:
+      operationId: R401
+      summary: 'R401: Group Page'
+      description: 'Provides the group page. Access: USR, ADM, OWN, GOWN'
+      tags:
+        - 'M06: Groups'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 'Group ID'
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'OK. Show Group UI'
+        '302':
+          description: 'Not Found. Redirecting to user homepage.'
+          value: '/home'
+
+
+#### Group Creation ####
+  /group/create:
+    post:
+      operationId: R402
+      summary: 'R402: Group Creation action'
+      description: 'Processes the group creation form submission. Access: USR'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+                image:
+                  type: string
+                  format: binary
+              required:
+                - name
+      responses:
+        '302':
+          description: 'Redirect after processing the group creation info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful group creation. Redirecting to group'
+                  value: '/group/{id}'
+                302Failure:
+                  description: 'Failed group creation. Redirecting to previous page.'
+
+#### Group Deletion ####
+  /group/delete:
+    post:
+      operationId: R403
+      summary: 'R403: Group Deletion action'
+      description: 'Processes the group deletion form submission. Access: GOWN, ADM'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+              required:
+                - group_id
+      responses:
+        '200':
+          description: 'Deletion complete. Redirect to user homepage.'
+          value: '/home'
+        '401':
+          description: 'Unauthorized. You are not allowed to delete.'
+
+#### Group Edition Page ####
+  /group/{id}/edit:
+    get:
+      operationId: R404
+      summary: 'R404: Group Edit Page'
+      description: 'Provides the group edit page. Access: GOWN, ADM'
+      tags:
+        - 'M06: Groups'
+      parameters:
+        - name: id
+          in: path
+          description: 'Group ID'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'OK. Show Group Edit UI'
+        '302':
+          description: 'Unauthorized. You are not allowed to edit. Redirect to group page.'
+          value: '/group/{id}'
+
+#### Group Edition ####
+  /group/edit:
+    post:
+      operationId: R405
+      summary: 'R405: Group Edit Action'
+      description: 'Processes the group edit form submission. Access: GOWN, ADM'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string                
+      responses:
+        '302':
+          description: 'Redirect after processing the group edit info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful group edit. Redirecting to group.'
+                  value: '/group/{id}'
+                302Failure:
+                  description: 'Failed group edit. Redirecting again to group edit.'
+                  value: '/group/{id}/edit'
+
+#### Group Ownership ####
+  /group/turnIntoOwner:
+    post:
+      operationId: R406
+      summary: 'R406: Give Group Ownership Action'
+      description: 'Processes the group ownership. Access: GOWN, ADM'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+                user_id:
+                  type: integer
+              required:
+                - group_id
+                - user_id
+      responses:
+        '302':
+          description: 'Redirect after processing the group ownership info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful. Redirecting to group page with new owner.'
+                  value: '/group/{id}'
+                302Failure:
+                  description: 'Failed. Redirecting again to group page withou changes.'
+                  value: '/group/{id}'
+
+#### Group Join ####
+  /group/join:
+    post:
+      operationId: R407
+      summary: 'R407: Join Group Action'
+      description: 'Joining group. Access: USR'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+                user_id:
+                  type: integer
+              required:
+                - group_id
+                - user_id
+      responses:
+        '200':
+          description: 'Joining group successfully.'
+        '403':
+          description: 'Forbidden. You cannot join the group.'
+
+#### Group Leave ####
+  /group/leave:
+    post:
+      operationId: R408
+      summary: 'R408: Leave Group Action'
+      description: 'Leaving group. Access: USR'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+                user_id:
+                  type: integer
+              required:
+                - group_id
+                - user_id
+      responses:
+        '200':
+          description: 'Leaving group successfully.'
+        '403':
+          description: 'Forbidden. You cannot leave the group.'
+
+#### Group Remove Member ####
+  /group/removeMember:
+    post:
+      operationId: R409
+      summary: 'R409: Remove Member Action'
+      description: 'Removing member from group. Access: GOWN, ADM'
+      tags:
+        - 'M06: Groups'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+                user_id:
+                  type: integer
+              required:
+                - group_id
+                - user_id
+      responses:
+        '200':
+          description: 'Removing member successfully.'
+        '403':
+          description: 'Forbidden. You cannot remove the member.'
+
+
+################### USERS ###################
+
+#### PROFILE ####
+  /user/{id}:
+    get:
+      operationId: R501
+      summary: 'R501: User View Profile'
+      description: 'Provides the user profile page. Access: USR, ADM, OWN'
+      tags:
+        - 'M02: Users'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 'User ID'
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'OK. Show User Profile UI'
+        '302':
+          description: 'Redirect if user is not logged in or other user does not exists'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                302Failure:
+                  description: 'Failure.'
+
+#### Home Page ####
+  /home:
+    get:
+      operationId: R502
+      summary: 'R502: Home Page'
+      description: 'Provides the home page. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      responses:
+        '200':
+          description: 'OK. Show the individual home page UI'
+        '302':
+          description: 'Redirect after unauthorized request.'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                  302Success:
+                    description: 'You need login first. Redirect to login page.'
+                    value: '/login'
+
+#### Edit Profile ####
+  /user/edit:
+    post:
+      operationId: R503
+      summary: 'R503: Edit Profile Action'
+      description: 'Processes the edited profile. Access: USR'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                username:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                confirm_password:
+                  type: string
+                  format: password
+                profile_photo:
+                  type: string
+                  format: binary
+                profile_private:
+                  type: boolean
+              required:
+                - name
+                - username
+                - email
+                - description
+                - profile_private
+      responses:
+        '302':
+          description: 'Redirect after processing the edit profile info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful edit profile. Redirecting to user profile.'
+                  value: '/user/{id}'
+                302Failure:
+                  description: 'Failed edit profile. Redirecting again to edit profile.'
+                  value: '/user/edit'
+
+#### Edit Profile Page ####
+    get:
+      operationId: R504
+      summary: 'R504: Edit Profile Page'
+      description: 'Provides the edit profile page. Access: OWN, ADM'
+      tags:
+        - 'M02: Users'
+      responses:
+        '200':
+          description: 'OK. Show Edit Profile UI'
+        '401':
+          description: 'Redirect after unauthorized request.'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                  401Success:
+                    description: 'Unouthorized. Redirecting to user profile.'
+                    value: '/user/{id}'
+
+#### Profile Deletion ####
+  /user/deleteProfile:
+    post:
+      operationId: R505
+      summary: 'R505: Delete an User'
+      description: 'Processes the user deletion in the profile page. Access: OWN, ADM'
+      tags:
+        - 'M02: Users'
+
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+              required:
+                - user_id
+      responses:
+        '302':
+          description: 'Redirect after processing the delete profile info.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful delete profile. Redirecting to login page.'
+                  value: '/login'
+                302Failure:
+                  description: 'Failed delete profile. Redirecting again to user profile.'
+                  value: '/user/{id}'
+
+#### User Deletion ####
+  /user/delete:
+    post:
+      operationId: R506
+      summary: 'R506: Delete User'
+      description: 'Processes the user deletion in the admin page. Access: ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+              required:
+                - user_id
+      responses:
+        '200':
+          description: 'Deletion complete.'
+        '401':
+          description: 'Unauthorized. You are not allowed to delete.'
+
+#### Follow ####
+  /user/follow:
+    post:
+      operationId: R507
+      summary: 'R507: Follow user'
+      description: 'Follows an user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Follow successfully.'
+        '403':
+          description: 'Forbidden. You cannot follow the user.'
+
+#### Unfollow ####
+  /user/unfollow:
+    post:
+      operationId: R508
+      summary: 'R508: Unfollow user'
+      description: 'Unfollows an user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Unfollow successfully.'
+        '403':
+          description: 'Forbidden. You cannot unfollow the user.'
+
+#### Remove Follower ####
+  /user/removeFollower:
+    post:
+      operationId: R509
+      summary: 'R509: Remove Follower'
+      description: 'Removes a follower. Access: OWN'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Removes follower successfully.'
+        '403':
+          description: 'Forbidden. You cannot remove the follower.'
+
+#### Follow Request ####
+  /user/followRequest:
+    post:
+      operationId: R510
+      summary: 'R510: Send follow request'
+      description: 'Sends follow request notification to an user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Follow request successfully.'
+        '403':
+          description: 'Forbidden. You cannot follow the user.'
+
+#### Accept Follow Request ####
+  /user/acceptFollowRequest:
+    post:
+      operationId: R511
+      summary: 'R511: Accept follow request'
+      description: 'Accepts follow request from an user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Accept follow request successfully.'
+        '403':
+          description: 'Forbidden. You cannot accept the follow request.'
+
+#### Decline Follow Request ####
+  /user/declineFollowRequest:
+    post:
+      operationId: R512
+      summary: 'R512: Decline follow request'
+      description: 'Declines follow request from an user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        '200':
+          description: 'Decline follow request successfully.'
+        '403':
+          description: 'Forbidden. You cannot decline the follow request.'
+
+#### Cancel Follow Request ####
+  /user/cancelFollowRequest:
+    post:
+      operationId: R513
+      summary: 'R513: Cancel follow request'
+      description: 'Delete the rquetes notification of follow request. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id    
+      responses:
+        '200':
+          description: 'Cancel follow request successfully.'
+        '403':
+          description: 'Forbidden. You cannot cancel the follow request.'
+
+#### Notifications ####
+  /home/notifications:
+    get:
+      operationId: R514
+      summary: 'R514: Notifications Page'
+      description: 'Provides the notifications page. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      responses:
+        '200':
+          description: 'OK. Show Notifications UI'
+        '302':
+          description: 'Redirect after unauthorized request if user is not logged in.'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                  302Success:
+                    description: 'Unouthorized.'
+
+#### Notifications Deletion ####
+  /notification/delete:
+    post:
+      operationId: R515
+      summary: 'R515: Delete Notification'
+      description: 'Processes the notification deletion in the notifications page. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                required:
+                  - id
+      responses:
+        '200':
+          description: 'Deletion complete.'
+        '401':
+          description: 'Unauthorized. You are not allowed to delete.'
+
+#### Messages ####
+  /messages:
+    get:
+      operationId: R516
+      summary: 'R516: Messages Page'
+      description: 'Provides the messages page. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      responses:
+        '200':
+          description: 'OK. Show Messages Page'
+        '302':
+          description: 'Redirect after unauthorized request if user is not logged in.'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                  302Success:
+                    description: 'Unouthorized.'
+  
+#### Message ####
+  /message/{id}:
+    get:
+      operationId: R517
+      summary: 'R517: Messages with a user'
+      description: 'Provides the messages with another user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'OK. Show Messages Page with a user'
+        '302':
+          description: 'Redirect after unauthorized request if user is not logged in.'
+          headers:
+            Location:
+              schema:
+                type: string
+              example:
+                  302Success:
+                    description: 'Unouthorized.'
+
+#### Message Send ####
+  /message/send:
+    post:
+      operationId: R518
+      summary: 'R518: Send Message'
+      description: 'Sends a message to another user. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object  
+              properties:
+                user_id:
+                  type: integer
+                content:
+                  type: string
+              required:
+                - user_id
+                - content
+      responses:
+        '302':
+          description: 'Redirect after processing the message sent.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Message sent successfully.'
+                302Failure:
+                  description: 'Failed. No content found.'
+
+######### Help Page #########
+  /help:
+    get:
+      operationId: R519
+      summary: 'R519: Help static page'
+      description: 'Show Help Page. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      responses:
+        '200':
+          description: 'Show the help page.'
+
+######### About Page #########
+  /about:
+    get:
+      operationId: R520
+      summary: 'R520: About static page'
+      description: 'Show About Page. Access: USR, ADM'
+      tags:
+        - 'M02: Users'
+      responses:
+        '200':
+          description: 'Show the about page.'
+
+################### ADMINISTRATION ###################
+
+#### Admin Page ####
+  /admin:
+    get:
+      operationId: R601
+      summary: 'R601: Admin Page'
+      description: 'Show Admin Page. Access: ADM'
+      tags:
+        - 'M03: Administration'
+      responses:
+        '200':
+          description: 'Show the admin page.'
+        '403':
+          description: 'Unauthorized.'
+
+#### User Block ####
+  /admin/user/block:
+    post:
+      operationId: R602
+      summary: 'R602: Block a user action'
+      description: 'Block a user. Access: ADM'
+      tags:
+        - 'M03: Administration'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+              required:
+                - user_id
+
+      responses:
+        '200':
+          description: 'User blocked successfully.'
+        '401':
+          description: 'Unauthorized.'
+
+#### User Unblock ####
+  /admin/user/unblock:
+
+    post:
+      operationId: R603
+      summary: 'R503: Unblocking a user action'
+      description: 'Unblock a user. Access: ADM'
+      tags:
+        - 'M03: Administration'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+              required:
+                - user_id
+      responses:
+        '200':
+          description: 'Ok. User unblocked.'
+        '401':
+          description: 'Unauthorized. You cannot unblock this user.'
+
+#### Group Accept ####
+  /admin/group/accept:
+    post:
+      operationId: R604
+      summary: 'R604: Accept Group Action'
+      description: 'Accepts a group. Access: ADM'
+      tags:
+        - 'M03: Administration'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+              required:
+                - group_id
+      responses:
+        '200':
+          description: 'Accept successfully.'
+        '403':
+          description: 'Forbidden.'
+
+#### Group Decline ####
+  /admin/group/decline:
+    post:
+      operationId: R605
+      summary: 'R605: Decline Group Action'
+      description: 'Declines a group. Access: ADM'
+      tags:
+        - 'M03: Administration'
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                group_id:
+                  type: integer
+              required:
+                - group_id
+      responses:
+        '200':
+          description: 'Decline successfully.'
+        '403':
+          description: 'Forbidden.'
+
+################### API ###################
+
+#### User Verify #####
+  /api/userVerify:
+    get:
+      operationId: R701
+      summary: 'R701 : Verify username'
+      description: 'Verify if username exists. Access: USR, ADM'
+      tags:
+        - 'M07: API'
+      parameters:
+        - in: query
+          name: username
+          description: 'Username verify'
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: 'Success. Returns an ID of the user with that username'
+        '403':
+          description: 'Forbiden. You need to be logged in first'
+
+```
+
+---
+
+
+## A8: Vertical prototype
+
+The vertical prototype aims to demonstrate key functionalities and interactions of Travellers. It provides a focused representation of the user experience and is great for feedback on essential components early in the development process.
+
+### 1. Implemented Features
+
+#### 1.1. Implemented User Stories
+
+The User Stories developed for the Vertical Prototype are present down below:
+
+| User Story reference | Name                   | Priority                   | Description                   |
+| -------------------- | ---------------------- | -------------------------- | ----------------------------- |
+| US09                 | Registration           | High                       | As a visitor, I want to be able to register for an account in the system by providing my information, including a valid email address and a secure password, to create a new account and access the system's services.
+| US10                 | Log-in                 | High                       | As a visitor, I want the ability to log into the system by providing my credentials so that I can access my account and its features securely.
+| US14                 | View my profile        | High                       | As a traveller, I want the ability to view my profile information so that I can see and review the details associated with my account, such as my personal information and settings.
+| US15                 | Edit profile           | High                       | As a traveller, I want to be able to edit my profile details so that I can keep my information up-to-date and accurate, including my personal information, contact details, and preferences.
+| US16                 | Exact Match Search     | High                       | As a traveller, I want to perform an exact match search so that I can find specific items or information that exactly match the criteria I provide, ensuring precise and accurate search results.
+| US17                 | Full-text Search       | High                       | As a traveller, I want the capability to perform a full-text search so that I can find items or information based on keywords or phrases, allowing for broader and more comprehensive search results.
+| US18                 | View Public Timeline   | High                       | As a traveller, I want the ability to view the public timeline of activities or posts within the system so that I can stay updated on what's happening and engage with content from other users.
+| US19                 | View Public Profiles   | High                       | As a traveller, I want to be able to view public profiles of other users so that I can learn more about their activities, interests, and contributions within the system, facilitating better connections and engagement.
+| US20                 | Search for Public Users| High                       | As a traveller, I want the ability to search for public users within the system so that I can discover and connect with other users who share similar interests or expertise, enhancing my networking and interaction capabilities.
+| US21                 | View Personalized Timeline| High                    | As a traveller, I want to view a personalized timeline so that I can see posts and updates that match my interests and connections within the system, ensuring a more engaging and relevant experience.
+| US22                 | View User Profiles     | High                       | As a traveller, I want to be able to view user profiles so that I can learn more about other users, their activities, and interests, allowing me to connect and engage effectively.
+| US23                 | Create Post            | High                       | As a traveller, I want to create and publish posts so that I can share my thoughts, content, and updates with others on the platform, facilitating communication and engagement.
+| US24                 | Edit Post              | High                       | As a traveller, I want the ability to edit a post that I've previously made so that I can update the content or correct any errors, ensuring that my posts remain accurate and relevant.
+| US25                 | Delete Post            | High                       | As a traveller, I want the option to delete a post that I've created so that I can remove content that is no longer relevant or that I wish to take down, maintaining control over my posts.
+
+
+#### 1.2. Implemented Web Resources
+
+The Web Resources developed for the Vertical Prototype are present down below:
+
+##### Module M01: Authentication 
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R101: Login Form | GET /login |
+| R102: Login Action | POST /login |
+| R103: Logout Action | GET /logout |
+| R104: Register Form | GET /register |
+| R105: Register Action | POST /register |
+
+##### Module M02: Users
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R501: User View Profile | GET /user/{id} |
+| R502: Home Page | GET /home |
+| R503: Edit Profile Action | POST /user/edit |
+| R504: Edit Profile Page | GET /user/edit |
+
+##### Module M03: Administration
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R601: Admin Page | GET /admin |
+
+##### Module M04: Posts
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R201 Post Page | GET /post/{id} |
+| R202 Create Post Action | POST /post/create |
+| R203 Create Post Page | GET /post/create |
+| R204 Delet Post Action | POST /post/{id}/delete |
+| R205 Delete Post | DELETE /api/post/{id}/delete |
+| R206 Edit Post Page| GET /post/{id}/edit |
+| R207 Edit Post Action| POST /post/{id}/edit |
+
+##### Module M05:Search
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R301 Search Page | GET /home/search |
+| R302 Search Users | GET /api/user |
+
+##### Module M06: Groups
+
+For the vertical prototype, no Group Web Resources were implemented
+
+
+### 2. Prototype
+
+The prototype is available at https://lbaw2346.lbaw.fe.up.pt
+
+#### Credentials:
+- francisco.campos@gmail.com/p@ssw0rd1 (admin)
+- antonio.romao@gmail.com/p@ssw0rd2 (admin)
+- henrique.pinheiro@gmail.com/p@ssw0rd3 (admin)
+- jane.doe@gmail.com/p@ssw0rd4 (regular user)
+
+
+The Travellers code is available in the following link:
+https://git.fe.up.pt/lbaw/lbaw2324/lbaw2346/-/tree/main
+
+
+---
+
+## Revision history
+
+1. First Delivery Done
+
+***
+GROUP2346, 18/11/2023
+ 
+* Francisco Campos, up202108735@fe.up.pt (Editor)
+* José Henrique Pinheiro, up202108879@fe.up.pt
+* António Romão, up202108704@fe.up.pt
